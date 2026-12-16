@@ -1,0 +1,122 @@
+[
+ {
+  "id": "A_init_adult",
+  "initOpts": {
+   "tagForChildDirectedTreatment": false,
+   "tagForUnderAgeOfConsent": false
+  },
+  "pass": true
+ },
+ {
+  "id": "A_preload_ids",
+  "interstitial": {
+   "adId": "ca-app-pub-3940256099942544/1033173712",
+   "isTesting": true
+  },
+  "rewarded": {
+   "adId": "ca-app-pub-3940256099942544/5224354917",
+   "isTesting": true
+  },
+  "pass": true
+ },
+ {
+  "id": "A_banner_on_hall",
+  "bannerOpts": {
+   "adId": "ca-app-pub-3940256099942544/6300978111",
+   "adSize": "BANNER",
+   "position": "BOTTOM_CENTER",
+   "margin": 0,
+   "isTesting": true
+  },
+  "mode": "hall",
+  "hallHidden": false,
+  "mockBarDisplay": "none",
+  "reserved": "50px",
+  "pass": true
+ },
+ {
+  "id": "A_adapter_interstitial",
+  "returned": true,
+  "dialogOpen": false,
+  "showInterstitialCalls": 1,
+  "cbDone": true,
+  "pass": true
+ },
+ {
+  "id": "A_adapter_rewarded",
+  "stockBefore": 0,
+  "stockAfter": 1,
+  "showRewardVideoAdCalls": 1,
+  "mockDialogOpen": false,
+  "notice": "助け舟を 1個 もらったよ！",
+  "pass": true
+ },
+ {
+  "id": "A_errors",
+  "count": 0,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "B_init_child",
+  "initOpts": {
+   "tagForChildDirectedTreatment": true,
+   "tagForUnderAgeOfConsent": true,
+   "maxAdContentRating": "General"
+  },
+  "interstitialPreloads": 0,
+  "pass": true
+ },
+ {
+  "id": "B_banner_npa",
+  "bannerOpts": {
+   "adId": "ca-app-pub-3940256099942544/6300978111",
+   "adSize": "BANNER",
+   "position": "BOTTOM_CENTER",
+   "margin": 0,
+   "isTesting": true,
+   "npa": true
+  },
+  "pass": true
+ },
+ {
+  "id": "B_interstitial_blocked",
+  "done": true,
+  "showInterstitialCalls": 0,
+  "pass": true
+ },
+ {
+  "id": "B_errors",
+  "count": 0,
+  "pass": true
+ },
+ {
+  "id": "C_ios",
+  "attCalls": 1,
+  "initOpts": "__undefined__",
+  "interstitial": {
+   "adId": "ca-app-pub-3940256099942544/4411468910",
+   "isTesting": true
+  },
+  "ageGateShown": false,
+  "pass": true
+ },
+ {
+  "id": "C_errors",
+  "count": 0,
+  "pass": true
+ },
+ {
+  "id": "D_web_mock",
+  "returned": true,
+  "dialogOpen": true,
+  "mockBarDisplay": "(default)",
+  "pass": true
+ },
+ {
+  "id": "D_errors",
+  "count": 0,
+  "errors": [],
+  "pass": true
+ }
+]

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+*.ipa
+DerivedData/
+
+# CocoaPods
+Pods/
+
+# Store kit / store assets (kept outside the build repo)
+store-kit/
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
+
+# Local scaffold generation artifact (not app source)
+scaffold-report.json

@@ -1,0 +1,11 @@
+{
+ "appId": "jp.madays.starrysteps",
+ "appName": "ミズーと星色ステップ",
+ "backgroundColor": "#0b1035",
+ "ios": {
+  "backgroundColor": "#0b1035",
+  "contentInset": "always",
+  "limitsNavigationsToAppBoundDomains": true
+ },
+ "webDir": "www"
+}

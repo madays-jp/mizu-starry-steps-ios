@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ミズーと星色ステップ</string>
+    <string name="title_activity_main">ミズーと星色ステップ</string>
+    <string name="package_name">jp.madays.starrysteps</string>
+    <string name="custom_url_scheme">jp.madays.starrysteps</string>
+</resources>

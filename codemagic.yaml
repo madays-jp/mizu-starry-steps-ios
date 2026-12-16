@@ -1,0 +1,171 @@
+# =============================================================================
+# Codemagic ワークフロー — Mizu: Starry Steps (iOS / Capacitor)
+# 生成: store-pipeline scaffold（テンプレ: templates/codemagic.yaml.tmpl）
+# 元型: パターゴルフで実証済みの codemagic.yaml（2026-11-16 提出完了）
+#
+# 前提（登録済み）:
+# - App Store Connect APIキー統合は Codemagic 管理画面に統合名「Codemagic」で
+#   登録済み。このファイルはその統合を名前で参照するだけであり、
+#   認証情報の実値は一切書かない。
+# - アプリ単位の初回セットアップ（アプリ追加・暗号化環境変数グループ等）は
+#   templates/codemagic-setup-checklist.md を参照。
+#
+# 【絶対に守ること】
+# - 審査提出（submit_to_app_store）は両ワークフローとも有効化しない。
+#   提出は「事前チェック必須」の区分のため、TestFlightで実機確認した後に
+#   ユーザーの最終チェックを経て ASC API（pipeline/submit.py）で行う。
+#
+# 署名手順（手動署名方式・2026-11-17 Block Builderで確定）:
+#   前提: environment.ios_signing（distribution_type: app_store ＋
+#   bundle_identifier）の宣言が必須。これが無いと Code signing identities の
+#   証明書・プロファイルがビルドマシンに届かず、add-certificates が
+#   "Did not find any certificates" で失敗する（2026-11-17 実証）。
+#   keychain initialize
+#   → keychain add-certificates（アカウント共通の Code signing identities に
+#     アップロード済みの証明書を使う）
+#   → xcode-project use-profiles（同じく identities にアップロード済みの
+#     プロビジョニングプロファイルを使う）
+# ※ fetch-signing-files は使わない。秘密鍵なしでは "Cannot save Signing
+#   Certificates without certificate private key" で失敗するため（2026-11-17 実証）。
+#   環境変数での鍵渡しも不可（個人アカウントでは .env 一括インポートが使えず、
+#   グローバル変数は Teams プラン専用）。そのため証明書（.p12・パスワードなし）と
+#   プロファイル（.mobileprovision）は Code signing identities へ
+#   ファイルアップロードする。プロファイルは ASC API で作成し、
+#   証明書は台帳1番（チーム標準）を使う。
+#
+# ビルド番号: Codemagic のビルドカウンタ $BUILD_NUMBER を使う。
+# ビルド所要時間は初回ビルドで実測し、状態ファイル（state/starry-steps.json）に記録する。
+# =============================================================================
+
+workflows:
+  ios-build-only:
+    name: iOS Build Only (signed IPA, no upload)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: "jp.madays.starrysteps"
+      vars:
+        BUNDLE_ID: "jp.madays.starrysteps"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm install
+      - name: Capacitor sync
+        script: |
+          npx cap sync ios
+      - name: Set up keychain for code signing
+        script: |
+          keychain initialize
+      - name: Add certificates to keychain
+        script: |
+          keychain add-certificates
+      - name: Apply provisioning profiles to Xcode project
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT" --code-signing-setup-verbose-logging
+      - name: Set build number from Codemagic build counter
+        script: |
+          cd ios/App
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    # publishing セクションなし = App Store Connect へは一切アップロードしない
+
+  ios-release:
+    name: iOS Release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: "jp.madays.starrysteps"
+      vars:
+        BUNDLE_ID: "jp.madays.starrysteps"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm install
+      - name: Capacitor sync
+        script: |
+          npx cap sync ios
+      - name: Set up keychain for code signing
+        script: |
+          keychain initialize
+      - name: Add certificates to keychain
+        script: |
+          keychain add-certificates
+      - name: Apply provisioning profiles to Xcode project
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT" --code-signing-setup-verbose-logging
+      - name: Set build number from Codemagic build counter
+        script: |
+          cd ios/App
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # 審査提出は自動化しない（事前チェック必須の区分）。TestFlight確認後に手動で行う。
+        submit_to_app_store: false
+
+  android-release:
+    name: Android Release (signed AAB, no upload)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - madays-upload
+      java: 21
+      vars:
+        PACKAGE_NAME: "jp.madays.starrysteps"
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm install
+      - name: Capacitor sync (android)
+        script: |
+          npx cap sync android
+      - name: Set Android versionCode from Codemagic build counter
+        script: |
+          perl -pi -e "s/versionCode [0-9]+/versionCode $BUILD_NUMBER/" android/app/build.gradle
+          grep -E 'versionCode' android/app/build.gradle
+      - name: Build signed release AAB
+        script: |
+          export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+          java -version
+          cd android
+          echo "org.gradle.java.home=$JAVA_HOME" >> gradle.properties
+          ./gradlew --stop || true
+          ./gradlew --version
+          javac -version
+          "$JAVA_HOME/bin/javac" -version || echo NO_JAVAC_IN_JAVA_HOME
+          cat ~/.gradle/gradle.properties 2>/dev/null || echo NO_USER_GRADLE_PROPERTIES
+          ./gradlew bundleRelease -Dorg.gradle.java.home="$JAVA_HOME"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    # publishing セクションなし = Google Play へは一切アップロードしない
