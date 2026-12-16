@@ -4473,10 +4473,10 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   var AD_PLATFORM = (window.Capacitor && window.Capacitor.getPlatform)
     ? window.Capacitor.getPlatform() : 'web';
   var AD_UNIT_ID_INTERSTITIAL = AD_PLATFORM === 'android'
-    ? 'ca-app-pub-3940256099942544/1033173712' // Google TEST interstitial (Android) — swap for the production Starry Steps ID when created (titles/starry-steps/admob-ids.md)
-    : 'ca-app-pub-3940256099942544/4411468910'; // Google TEST interstitial (iOS) — swap for production when created
-  var AD_IS_TESTING = true; // Google test unit IDs in use until the production units are created
-  var ADS_ENABLED = true;  // wired with Google test IDs 2026-12-17; production IDs pending AdMob console work
+    ? 'ca-app-pub-4685750159581820/6795301497' // production interstitial (Android) — titles/starry-steps/admob-ids.md
+    : 'ca-app-pub-4685750159581820/9229893148'; // production interstitial (iOS)
+  var AD_IS_TESTING = false; // production unit IDs connected 2026-12-17
+  var ADS_ENABLED = true;  // production IDs connected 2026-12-17
 
   // NOTE (Starry Steps): no cadence in this block. The game itself
   // decides when an interstitial may appear (tryOfflineInterstitial:
@@ -4652,10 +4652,10 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   var AD_PLATFORM = (window.Capacitor && window.Capacitor.getPlatform)
     ? window.Capacitor.getPlatform() : 'web';
   var AD_UNIT_ID_BANNER = AD_PLATFORM === 'android'
-    ? 'ca-app-pub-3940256099942544/6300978111' // Google TEST banner (Android) — swap for production when created
-    : 'ca-app-pub-3940256099942544/2934735716'; // Google TEST banner (iOS) — swap for production when created
-  var AD_IS_TESTING = true; // Google test unit IDs in use until the production units are created
-  var ADS_ENABLED = true;  // wired with Google test IDs 2026-12-17; production IDs pending AdMob console work
+    ? 'ca-app-pub-4685750159581820/5214772303' // production banner (Android)
+    : 'ca-app-pub-4685750159581820/2195700607'; // production banner (iOS)
+  var AD_IS_TESTING = false; // production unit IDs connected 2026-12-17
+  var ADS_ENABLED = true;  // production IDs connected 2026-12-17
   var BANNER_MARGIN = 0; // dp above the bottom edge (the reserved slot below the dock takes care of clearance)
   var BANNER_H = 50; // fixed height of the 'BANNER' (320x50) size = the reserved slot height
 
@@ -4852,9 +4852,9 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
 
   var AD_UNIT_ID_REWARDED = window.MIZU_AD_REWARDED_ID ||
     ((window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android')
-      ? 'ca-app-pub-3940256099942544/5224354917' // Google TEST rewarded (Android) — swap for production when created
-      : 'ca-app-pub-3940256099942544/1712485313'); // Google TEST rewarded (iOS) — swap for production when created
-  var AD_IS_TESTING = true; // Google test unit IDs in use until the production units are created
+      ? 'ca-app-pub-4685750159581820/5331010732' // production rewarded (Android)
+      : 'ca-app-pub-4685750159581820/5023200615'); // production rewarded (iOS)
+  var AD_IS_TESTING = false; // production unit IDs connected 2026-12-17
 
   if (!AD_UNIT_ID_REWARDED) return;
   var Cap = window.Capacitor;

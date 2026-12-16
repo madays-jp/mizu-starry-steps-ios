@@ -34,7 +34,7 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
         <!-- AdMob app ID: PLACEHOLDER (Google sample). Replace with the real Starry Steps Android app ID before release build. -->
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-4685750159581820~6527853978"/>
     </application>
 
     <!-- Permissions -->

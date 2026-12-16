@@ -100,8 +100,8 @@ async function answerAgeGate(page, year) {
       note('A_init_adult', { initOpts: init[0] && init[0].opts, pass: !!init[0] && init[0].opts && init[0].opts.tagForChildDirectedTreatment === false });
       note('A_preload_ids', {
         interstitial: prepI[0] && prepI[0].opts, rewarded: prepR[0] && prepR[0].opts,
-        pass: !!prepI[0] && prepI[0].opts.adId === 'ca-app-pub-3940256099942544/1033173712' && prepI[0].opts.isTesting === true &&
-              !!prepR[0] && prepR[0].opts.adId === 'ca-app-pub-3940256099942544/5224354917' && prepR[0].opts.isTesting === true
+        pass: !!prepI[0] && prepI[0].opts.adId === 'ca-app-pub-4685750159581820/6795301497' && prepI[0].opts.isTesting === false &&
+              !!prepR[0] && prepR[0].opts.adId === 'ca-app-pub-4685750159581820/5331010732' && prepR[0].opts.isTesting === false
       });
       // go to the hall via the game's own navigation
       await page.evaluate(() => showHall());
@@ -113,7 +113,7 @@ async function answerAgeGate(page, year) {
         reserved: document.querySelector('#hall').style.getPropertyValue('--offline-banner-height')
       }));
       note('A_banner_on_hall', { bannerOpts: banner[0] && banner[0].opts, ...hallState,
-        pass: !!banner[0] && banner[0].opts.adId === 'ca-app-pub-3940256099942544/6300978111' && hallState.mockBarDisplay === 'none' && hallState.mode === 'hall' });
+        pass: !!banner[0] && banner[0].opts.adId === 'ca-app-pub-4685750159581820/5214772303' && hallState.mockBarDisplay === 'none' && hallState.mode === 'hall' });
       await page.screenshot({ path: OUT + '/shot-store-hall-android.png' });
       // adapter interstitial: the game's display entry must hit the bridge, not the mock dialog
       const before = (await calls(page, 'showInterstitial')).length;
@@ -177,7 +177,7 @@ async function answerAgeGate(page, year) {
       const prepI = await calls(page, 'prepareInterstitial');
       const gatePresent = await page.evaluate(() => !!document.querySelector('#agegate'));
       note('C_ios', { attCalls: att.length, initOpts: init[0] && init[0].opts, interstitial: prepI[0] && prepI[0].opts, ageGateShown: gatePresent,
-        pass: att.length === 1 && !!init[0] && init[0].opts === '__undefined__' && !!prepI[0] && prepI[0].opts.adId === 'ca-app-pub-3940256099942544/4411468910' && gatePresent === false });
+        pass: att.length === 1 && !!init[0] && init[0].opts === '__undefined__' && !!prepI[0] && prepI[0].opts.adId === 'ca-app-pub-4685750159581820/9229893148' && gatePresent === false });
       note('C_errors', { count: errors.length, pass: errors.length === 0 });
       await ctx.close();
     }

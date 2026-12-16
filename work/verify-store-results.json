@@ -10,23 +10,23 @@
  {
   "id": "A_preload_ids",
   "interstitial": {
-   "adId": "ca-app-pub-3940256099942544/1033173712",
-   "isTesting": true
+   "adId": "ca-app-pub-4685750159581820/6795301497",
+   "isTesting": false
   },
   "rewarded": {
-   "adId": "ca-app-pub-3940256099942544/5224354917",
-   "isTesting": true
+   "adId": "ca-app-pub-4685750159581820/5331010732",
+   "isTesting": false
   },
   "pass": true
  },
  {
   "id": "A_banner_on_hall",
   "bannerOpts": {
-   "adId": "ca-app-pub-3940256099942544/6300978111",
+   "adId": "ca-app-pub-4685750159581820/5214772303",
    "adSize": "BANNER",
    "position": "BOTTOM_CENTER",
    "margin": 0,
-   "isTesting": true
+   "isTesting": false
   },
   "mode": "hall",
   "hallHidden": false,
@@ -70,11 +70,11 @@
  {
   "id": "B_banner_npa",
   "bannerOpts": {
-   "adId": "ca-app-pub-3940256099942544/6300978111",
+   "adId": "ca-app-pub-4685750159581820/5214772303",
    "adSize": "BANNER",
    "position": "BOTTOM_CENTER",
    "margin": 0,
-   "isTesting": true,
+   "isTesting": false,
    "npa": true
   },
   "pass": true
@@ -95,8 +95,8 @@
   "attCalls": 1,
   "initOpts": "__undefined__",
   "interstitial": {
-   "adId": "ca-app-pub-3940256099942544/4411468910",
-   "isTesting": true
+   "adId": "ca-app-pub-4685750159581820/9229893148",
+   "isTesting": false
   },
   "ageGateShown": false,
   "pass": true
