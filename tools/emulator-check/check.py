@@ -49,7 +49,11 @@ class CDP:
             msg = json.loads(self.ws.recv())
             if msg.get("id") == mid: return msg
     def ev(self, expr):
-        msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
+        try:
+            msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
+        except Exception as e:
+            print("CDP lost, reconnecting:", e, flush=True); time.sleep(5); self.connect()
+            msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
         res = msg.get("result", {})
         if "exceptionDetails" in res: raise RuntimeError(json.dumps(res["exceptionDetails"])[:400])
         return res.get("result", {}).get("value")
@@ -127,7 +131,8 @@ def judge_banner(cdp, step):
     # wait for SDK loaded event (logcat) or JS banner event
     loaded = False; dl = time.time() + step.get("bannerWait", 60)
     while time.time() < dl:
-        log = adb("logcat", "-d", "-t", "4000")
+        try: log = adb("logcat", "-d", "-t", "800", timeout=20)
+        except Exception: log = ""
         ev = []
         try: ev = cdp.ev("window.__emuBanner||[]") or []
         except Exception: pass

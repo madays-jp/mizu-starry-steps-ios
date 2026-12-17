@@ -20,7 +20,7 @@
     {
       "name": "hall",
       "click": "#cover-hall",
-      "wait": 3,
+      "wait": 12,
       "banner": true,
       "shot": "03-hall-banner.png"
     }
