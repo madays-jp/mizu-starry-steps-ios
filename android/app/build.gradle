@@ -42,6 +42,12 @@ android {
     }
     buildTypes {
         release {
+            // Only sign when a keystore is actually configured (Codemagic or
+            // local keystore.properties); otherwise leave unsigned so local
+            // debug/release assembly still works.
+            if (System.getenv("CM_KEYSTORE_PATH") || rootProject.file("keystore.properties").exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
