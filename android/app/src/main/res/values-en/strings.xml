@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Home-screen name follows the device language (2026-12-17 language-hole sweep). -->
+    <string name="app_name">Mizu: Starry Steps</string>
+    <string name="title_activity_main">Mizu: Starry Steps</string>
+</resources>
