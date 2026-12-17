@@ -26,17 +26,19 @@ class CDP:
     def __init__(self):
         import websocket; self.m = websocket; self.seq = 0; self.connect()
     def connect(self):
-        dl = time.time() + 90; last = ""
+        dl = time.time() + 180; last = ""
         while time.time() < dl:
             socks = re.findall(r"@(webview_devtools_remote_\d+)", shell("cat /proc/net/unix"))
-            if socks:
-                adb("forward", "--remove", "tcp:9222"); adb("forward", "tcp:9222", f"localabstract:{socks[0]}")
+            ap = pid()
+            socks = [x for x in set(socks) if not ap or x.endswith("_"+ap)]  # only this app, not a frozen system WebView
+            for sock in socks:
+                adb("forward", "--remove", "tcp:9222"); adb("forward", "tcp:9222", f"localabstract:{sock}")
                 try:
                     with urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5) as r: pages = json.loads(r.read())
                     pages = [p for p in pages if p.get("webSocketDebuggerUrl")]
                     if pages:
                         print("CDP", pages[0].get("url"), flush=True)
-                        self.ws = self.m.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=30, suppress_origin=True); return
+                        self.ws = self.m.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=60, suppress_origin=True); return
                 except Exception as e: last = str(e)
             time.sleep(2)
         raise RuntimeError(f"CDP never came up ({last})")
@@ -72,7 +74,7 @@ STATE_JS = """(() => {
      h:Math.round(r.height),fixed:fixed,disabled:!!e.disabled};})
    .filter(e=>e.bottom>0&&e.top<innerHeight);
  const vars={}; const cs=getComputedStyle(document.documentElement);
- for(const v of ['--mizu-banner-h','--sky-banner-h','--tsubo-banner-h','--offline-banner-height','--banner-h']) vars[v]=cs.getPropertyValue(v).trim();
+ for(const v of ['--mizu-banner-h','--sky-banner-h','--tsubo-banner-h','--offline-banner-height','--banner-h','--db-banner-h']) vars[v]=cs.getPropertyValue(v).trim();
  const hall=document.getElementById('hall'); if(hall) vars['hall:--offline-banner-height']=getComputedStyle(hall).getPropertyValue('--offline-banner-height').trim();
  let extra={};
  try{extra.boatBanner=window.__banner?window.__banner.state():null;}catch(e){}
@@ -174,6 +176,7 @@ def main():
     adb("logcat", "-c"); shell(f"am start -n {PKG}/{CFG.get('activity','.MainActivity')}")
     time.sleep(4); p = pid(); record("launch", "PASS" if p else "FAIL", f"pid={p}")
     if not p: return finish()
+    shot("00-launch.png")
     cdp = CDP(); cdp.call("Runtime.enable")
     cdp.ev("""(() => { window.__emuErrors=window.__emuErrors||[]; window.__emuBanner=window.__emuBanner||[];
       addEventListener('error',e=>window.__emuErrors.push(String(e.message)+' @'+(e.filename||'')+':'+(e.lineno||'')));
@@ -220,6 +223,10 @@ def main():
             ok = wait_for(cdp, "(() => {const e=document.querySelector(%s); return !!e && !e.disabled;})()" % json.dumps(step["waitEnabled"]),
                           step.get("waitEnabledSec", 60), "enabled " + step["waitEnabled"])
             record(f"waitEnabled {step['name']}", "PASS" if ok else "UNDECIDED", f"{step['waitEnabled']} enabled={bool(ok)} (tiles/network may gate this)")
+        for c in step.get("clicks", []):
+            r = click(cdp, c[0], c[2] if len(c) > 2 else False)
+            record(f"click {step['name']}", "INFO", f"{c[0]} -> {r}")
+            time.sleep(c[1] if len(c) > 1 else 1)
         if step.get("click"):
             r = click(cdp, step["click"], step.get("ifVisible", False))
             record(f"click {step['name']}", "INFO" if step.get("ifVisible") else ("PASS" if str(r).startswith("clicked") else "FAIL"),
@@ -242,7 +249,8 @@ def main():
     finish()
 
 def finish():
-    log = adb("logcat", "-d", "-v", "time", timeout=120)
+    try: log = adb("logcat", "-d", "-v", "time", "-t", "6000", timeout=60)
+    except Exception as e: log = f"logcat unavailable: {e}"
     open(os.path.join(OUT, "logcat.txt"), "w").write(log)
     interesting = [ln for ln in log.splitlines() if re.search(r"FATAL EXCEPTION|AndroidRuntime|chromium.*(ERROR|CONSOLE)|Ads|AdMob|MediaPlayer|Capacitor|esri|arcgisonline", ln, re.I)]
     open(os.path.join(OUT, "logcat-interesting.txt"), "w").write("\n".join(interesting[-500:]))
