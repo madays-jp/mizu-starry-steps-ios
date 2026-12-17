@@ -1,0 +1,28 @@
+{
+  "title": "Starry Steps",
+  "package": "jp.madays.starrysteps",
+  "ageGate": "common",
+  "webaudio": true,
+  "bgmAssetIds": [],
+  "banner": {
+    "position": "bottom",
+    "cssVar": "hall:--offline-banner-height",
+    "labelPx": 0
+  },
+  "steps": [
+    {
+      "name": "cover",
+      "wait": 4,
+      "banner": false,
+      "music": true,
+      "shot": "02-cover.png"
+    },
+    {
+      "name": "hall",
+      "click": "#cover-hall",
+      "wait": 3,
+      "banner": true,
+      "shot": "03-hall-banner.png"
+    }
+  ]
+}

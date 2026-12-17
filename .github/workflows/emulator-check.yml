@@ -1,0 +1,186 @@
+# Free virtual-device check (2026-12-17).
+# Debug APK only: no signing key, no secret, ever, in Actions.
+# Results are pushed to the emulator-results branch so they can be
+# fetched over plain git (no Actions API token needed).
+name: emulator-check
+
+on:
+  push:
+    branches: [emulator-check]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emulator-check
+  cancel-in-progress: true
+
+jobs:
+  android-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CHECK_OUT: emulator-out
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare output
+        run: |
+          mkdir -p emulator-out
+          date -u +%FT%TZ > emulator-out/started.txt
+          git rev-parse HEAD >> emulator-out/started.txt
+          uname -a >> emulator-out/started.txt
+          ls -l /dev/kvm >> emulator-out/started.txt 2>&1 || echo "no /dev/kvm" >> emulator-out/started.txt
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Free minutes are the budget: keep Gradle and the system image
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            /usr/local/lib/android/sdk/system-images
+            /usr/local/lib/android/sdk/platforms/android-36
+            /usr/local/lib/android/sdk/build-tools/36.0.0
+          key: emulator-check-${{ runner.os }}-${{ hashFiles('package-lock.json', 'android/**/*.gradle') }}
+          restore-keys: emulator-check-${{ runner.os }}-
+
+      - name: Build debug APK
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            set -ex
+            python3 tools/emulator-check/patch_test_ads.py
+            npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+            npx cap sync android
+            SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+            echo "SDK=$SDK"
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+            cd android
+            ./gradlew assembleDebug --no-daemon
+            ls -l app/build/outputs/apk/debug/
+          } 2>&1 | tee emulator-out/build.log | tail -n 60
+
+      - name: Boot emulator and check
+        id: check
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            set -x
+            SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+            export PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+            pip install --quiet websocket-client
+            export ANDROID_USER_HOME=/home/runner/.android
+            mkdir -p "$ANDROID_AVD_HOME"
+            echo no | avdmanager create avd -n mizu -k "system-images;android-35;google_apis;x86_64" --force
+            CFG=$(find /home/runner -path '*mizu.avd/config.ini' 2>/dev/null | head -n 1)
+            echo "AVD config: $CFG"
+            avdmanager list avd | head -n 20
+            cat >> "$CFG" <<'EOF'
+          hw.lcd.width=1080
+          hw.lcd.height=2400
+          hw.lcd.density=420
+          hw.ramSize=4096
+          hw.cpu.ncore=4
+          disk.dataPartition.size=6144M
+          hw.keyboard=yes
+          EOF
+            nohup emulator -avd mizu -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -noaudio -camera-back none -camera-front none -netdelay none -netspeed full -prop persist.sys.language=ja -prop persist.sys.country=JP -prop persist.sys.locale=ja-JP > emulator-out/emulator.log 2>&1 &
+            adb wait-for-device
+            for i in $(seq 1 90); do
+              B=$(adb shell getprop sys.boot_completed | tr -d '\r')
+              echo "boot $i: $B"
+              [ "$B" = "1" ] && break
+              sleep 5
+            done
+            adb shell getprop ro.build.version.release
+            adb shell getprop persist.sys.locale
+            adb shell getprop persist.sys.language
+            adb shell settings get system system_locales
+            # -prop persist.sys.* did NOT take (run 50065458702: props
+            # empty, navigator.language=en-US). Set the system locale
+            # as root and restart the framework, then wait for boot.
+            adb root || true
+            adb wait-for-device
+            adb shell setprop persist.sys.locale ja-JP
+            adb shell setprop persist.sys.language ja
+            adb shell setprop persist.sys.country JP
+            adb shell settings put system system_locales ja-JP
+            adb shell settings put global hide_error_dialogs 1
+            adb shell setprop sys.boot_completed 0 || true
+            adb shell stop
+            adb shell start
+            for i in $(seq 1 60); do
+              B=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "reboot $i: $B"
+              [ "$B" = "1" ] && break
+              sleep 5
+            done
+            adb shell getprop persist.sys.locale
+            adb shell settings get system system_locales
+            adb shell wm size
+            adb shell wm density
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            adb shell settings put global hide_error_dialogs 1
+            adb shell input keyevent 82 || true
+            # Framework restart can leave a System UI ANR dialog over
+            # every screenshot (run 50067088019, all PASS but covered)
+            sleep 15
+            adb shell input keyevent 4 || true
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+            sleep 5
+            adb shell input keyevent 4 || true
+            sleep 5
+            python3 tools/emulator-check/check.py android/app/build/outputs/apk/debug/app-debug.apk
+          } 2>&1 | tee emulator-out/check.log | tail -n 120
+
+      - name: Push results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          date -u +%FT%TZ > emulator-out/finished.txt
+          echo "build=${{ steps.build.outcome }} check=${{ steps.check.outcome }}" >> emulator-out/finished.txt
+          # keep the results branch small
+          for f in emulator-out/*.log emulator-out/logcat.txt; do
+            [ -f "$f" ] && tail -n 1500 "$f" > "$f.tail" && mv "$f.tail" "$f"
+          done
+          rm -rf /tmp/res && mkdir -p /tmp/res
+          cp -r emulator-out/. /tmp/res/
+          cd /tmp/res
+          git init -q -b emulator-results
+          git config user.name "emulator-check"
+          git config user.email "348077504+madays-jp@users.noreply.github.com"
+          git add -A
+          git commit -q -m "emulator check ${{ github.sha }} run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" emulator-results
+          echo pushed
+
+      - name: Fail the run if the check failed
+        if: steps.build.outcome != 'success' || steps.check.outcome != 'success'
+        run: exit 1
