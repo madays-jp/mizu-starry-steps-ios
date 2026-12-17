@@ -3735,6 +3735,74 @@ function titleChime(){
  if(coverMuted||mode!=='cover'||!ctx||ctx.state!=='running')return;
  const t=ctx.currentTime;pluck(880,.16,.62,t);pluck(1318.51,.083,.72,t+.065)
 }
+
+/* ===== タイトル曲「星色のテラス」（2026-12-17総点検の残り修正）=====
+   ミーナ自作のオリジナル（外部音源・既存曲の転載なし、全地域で安全）。
+   本編と同じ pluck（オルゴール質感）で鳴らす8小節ループ、約15秒。
+   標準「開いた瞬間からタイトルで曲が鳴る」: 監視タイマー1本が状態を
+   見て開始/停止する単一の形なので、遷移コードには一切触れていない。
+   - 鳴るのは表紙（mode==='cover'）だけ。回廊・選曲・本編・結果では
+     必ず止まるので、本編の曲・判定・タイミングと二重再生しない。
+   - ダイアログ（50曲をきく試聴・絵・ほかのゲーム）や年齢確認が
+     開いている間、ミュート（音符OFF）中、背面時は止まり、戻れば再開。
+   - 専用バスを短くフェードして切り離すので、予約済みの音も残らない。
+   - WebAudioの自動再生が止められる環境（Web）では最初のタップで解錠。
+     Capacitor殻は自動再生可の想定だが、実機の実発音は実機便で確認。 */
+const TITLE_SONG=(()=>{
+ const BEAT=.46; /* 1拍。8小節x4拍 = 約14.7秒ループ */
+ /* 和音: C Am F G / C Am F C（[低音, アルペジオ音...] MIDI） */
+ const CHORDS=[[48,60,64,67,72],[45,57,60,64,69],[41,53,57,60,65],[43,55,59,62,67],
+               [48,60,64,67,72],[45,57,60,64,69],[41,53,57,60,65],[48,60,64,67,72]];
+ /* 旋律（自作）: [小節, 拍, MIDI, 長さ秒] */
+ const MEL=[[0,0,76,.9],[0,1,79,.9],[0,2,84,1.2],[0,3,79,.8],
+  [1,0,81,.9],[1,1,79,.8],[1,2,76,1.0],[1,3,74,.8],
+  [2,0,77,.9],[2,1,81,.9],[2,2,84,1.2],[2,3,81,.8],
+  [3,0,83,.9],[3,1,81,.8],[3,2,79,1.0],[3,3,74,.8],
+  [4,0,76,.9],[4,1,79,.9],[4,2,84,1.0],[4,3,86,1.0],
+  [5,0,84,.9],[5,1,81,.8],[5,2,79,1.0],[5,3,76,.8],
+  [6,0,77,.9],[6,1,76,.8],[6,2,74,1.0],[6,3,72,.8],
+  [7,0,74,.9],[7,1,76,.9],[7,2,72,1.8],[7,3.5,84,.7]];
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ let bus=null,nextBar=0,bar=0,notes=0;
+ const shouldPlay=()=>mode==='cover'&&!coverMuted&&!document.hidden
+   &&!document.querySelector('dialog[open]')&&!document.getElementById('agegate');
+ function scheduleBar(b,t){
+  const ch=CHORDS[b];
+  pluck(hz(ch[0]),.11,1.7,t,bus);              /* 低音（小節頭） */
+  pluck(hz(ch[0]+7),.05,1.2,t+2*BEAT,bus);    /* 3拍目に5度 */
+  for(let i=0;i<8;i++){                        /* 8分のアルペジオ */
+   const m=ch[1+(i%4)]+(i>=4?0:0);
+   pluck(hz(m),i%2?.030:.042,.85,t+i*BEAT/2,bus);notes++;
+  }
+  for(const [mb,beat,midi,len] of MEL) if(mb===b){pluck(hz(midi),.135,len,t+beat*BEAT,bus);notes++}
+ }
+ function startMusic(){
+  bus=ctx.createGain();bus.gain.setValueAtTime(0,ctx.currentTime);
+  bus.gain.linearRampToValueAtTime(.92,ctx.currentTime+.35);bus.connect(master);
+  bar=0;nextBar=ctx.currentTime+.06;
+ }
+ function stopMusic(){
+  if(!bus)return;const old=bus;bus=null;
+  try{old.gain.cancelScheduledValues(ctx.currentTime);
+      old.gain.setValueAtTime(old.gain.value,ctx.currentTime);
+      old.gain.linearRampToValueAtTime(0,ctx.currentTime+.12)}catch(_){}
+  setTimeout(()=>{try{old.disconnect()}catch(_){}},260);
+ }
+ setInterval(()=>{
+  if(!shouldPlay()){stopMusic();return}
+  if(!ctx||ctx.state!=='running'){try{unlock().catch(()=>{})}catch(_){} return}
+  if(!bus)startMusic();
+  if(nextBar<ctx.currentTime-.1)nextBar=ctx.currentTime+.05; /* 遅れは捨てて今から */
+  while(nextBar<ctx.currentTime+.7){scheduleBar(bar%8,nextBar);bar++;nextBar+=4*BEAT}
+ },180);
+ /* Web等で自動再生が止められた場合の解錠（最初の操作で1回だけ効く形） */
+ const kick=()=>{if(shouldPlay()&&(!ctx||ctx.state!=='running')){try{unlock().catch(()=>{})}catch(_){}}};
+ document.addEventListener('pointerdown',kick,true);
+ document.addEventListener('keydown',kick,true);
+ return {playing:()=>!!bus,notes:()=>notes,shouldPlay};
+})();
+window.MizuTitleMusic=TITLE_SONG;
+
 function coverEcho(chime){
  titleOrb.classList.remove('cover-hit');titleSongFx.classList.remove('spark');$('#cover-rose').classList.remove('cover-glow');
  void titleOrb.offsetWidth;
@@ -5043,4 +5111,45 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
 </script>
 <!-- ===== END STORE DIFF: Starry Steps adapter ===== -->
 <style>/* full-check 2026-12-17 D: clear screen standard - next large, retry small */#panel.results-panel #start{min-height:60px!important;font-size:19px!important;font-weight:900}#panel.results-panel #alt{min-height:42px!important;width:68%!important;justify-self:center;font-size:14px!important}</style>
+
+<style>
+/* ほかのゲーム（2026-12-17総点検）: 表紙の絵を邪魔しない右上のピル */
+#cover-games{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));right:12px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ffffffcc;background:#ffffffd9;color:#244c68;font:800 13px system-ui,sans-serif;box-shadow:0 2px 10px #1b3a5526;cursor:pointer}
+#games-dialog{border:0;border-radius:20px;padding:20px;width:min(340px,90vw);background:#fdfbf4;color:#244c68;box-shadow:0 18px 50px #0007}
+#games-dialog::backdrop{background:#0a1a2e88}
+#games-dialog h2{margin:0 0 4px;font-size:19px}
+#games-dialog p{margin:0 0 12px;font-size:12px;color:#5b7a8e}
+#games-dialog a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:7px 14px;margin:7px 0;border:1px solid #cfe2ee;border-radius:14px;background:#fff;color:#17303c;text-decoration:none}
+#games-dialog a b{font-size:15px}
+#games-dialog a span{font-size:12px;color:#5b7a8e}
+#games-close{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#e7f1f8;color:#244c68;font:800 15px system-ui,sans-serif;cursor:pointer}
+</style>
+<dialog id="games-dialog" aria-labelledby="games-title">
+ <h2 id="games-title">ほかのゲーム</h2>
+ <p>ミズー一家のゲームです。タップするとストアに移動します。</p>
+ <a class="series-card" href="https://apps.apple.com/app/id6835406940" data-play="jp.madays.puttergolf" target="_blank" rel="noopener"><b>パターゴルフ</b><span>Mizu: Pocket Greens</span></a>
+ <a class="series-card" href="https://apps.apple.com/app/id6838686262" data-play="jp.madays.colorsort" target="_blank" rel="noopener"><b>ミズー一家のいろソート</b><span>いろわけパズル</span></a>
+ <a class="series-card" href="https://apps.apple.com/app/id6833907088" data-play="io.madays.mizu.lightgrid" target="_blank" rel="noopener"><b>ミズーと光のグリッド</b><span>光のパズル</span></a>
+ <a class="series-card" href="https://apps.apple.com/app/id6836664341" data-play="jp.madays.memorymatch" target="_blank" rel="noopener"><b>神経衰弱</b><span>Mizu Family Memory Match</span></a>
+ <a class="series-card" href="https://apps.apple.com/app/id6834699191" data-play="io.madays.mizu.puzzle" target="_blank" rel="noopener"><b>ミズーのえあわせパズル</b><span>ジグソーパズル</span></a>
+ <button id="games-close" type="button">とじる</button>
+</dialog>
+<script>
+(function(){
+ var cover=document.getElementById('cover'),dlg=document.getElementById('games-dialog');
+ if(!cover||!dlg)return;
+ var b=document.createElement('button');
+ b.id='cover-games';b.type='button';b.textContent='ほかのゲーム';
+ b.onclick=function(){try{dlg.showModal()}catch(e){}};
+ cover.appendChild(b);
+ document.getElementById('games-close').onclick=function(){dlg.close()};
+ /* AndroidではGoogle Playへ（data-play）。iOS/WebはApp Storeのまま */
+ try{
+  var p=(window.Capacitor&&window.Capacitor.getPlatform)?window.Capacitor.getPlatform():'';
+  var isA=p==='android'||(p!=='ios'&&/Android/i.test(navigator.userAgent));
+  if(isA){var c=dlg.querySelectorAll('a[data-play]');
+   for(var i=0;i<c.length;i++)c[i].href='https://play.google.com/store/apps/details?id='+c[i].getAttribute('data-play');}
+ }catch(e){}
+})();
+</script>
 </body></html>
