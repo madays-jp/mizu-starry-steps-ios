@@ -801,7 +801,7 @@ main.storybook.extreme-night #now-song{color:#ece1fa}
 </div>
 <section id="helper-section"><h3>助け舟（たすけぶね）　<strong id="helper-stock">0</strong> 個</h3>
 <p>えらんだ1面だけ、音を おせる時間が すこし長くなるよ。</p>
-<button id="get-helper" type="button">広告で もらう（テスト）</button>
+<button id="get-helper" type="button">広告で もらう</button>
 <p id="collection-notice" aria-live="polite"></p></section>
 </div>
 </dialog>
@@ -4035,7 +4035,7 @@ function renderCollection(){
  badgeRows();
  const claim=$('#get-helper');
  claim.disabled=reward.todayClaimed||!['menu','hall','gallery','cover','done'].includes(mode);
- claim.textContent=reward.todayClaimed?'きょうは もらったよ':'広告で もらう（テスト）';
+ claim.textContent=reward.todayClaimed?'きょうは もらったよ':'広告で もらう';
  holder.replaceChildren();
  for(const source of stairs){
   const i=maxIdFor(source),b=document.createElement('button'),rank=document.createElement('strong'),name=document.createElement('b'),desc=document.createElement('small'),number=stageNumber(source);
@@ -4724,7 +4724,8 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
     : 'ca-app-pub-4685750159581820/2195700607'; // production banner (iOS)
   var AD_IS_TESTING = false; // production unit IDs connected 2026-12-17
   var ADS_ENABLED = true;  // production IDs connected 2026-12-17
-  var BANNER_MARGIN = 0; // dp above the bottom edge (the reserved slot below the dock takes care of clearance)
+  var AD_LABEL_H = 16; // 「広告」 label strip height (Play Families ad-format fix 2026-12-18, pig-escape form)
+  var BANNER_MARGIN = AD_LABEL_H; // banner sits AD_LABEL_H above the bottom edge; the label strip fills the space under it
   var BANNER_H = 50; // fixed height of the 'BANNER' (320x50) size = the reserved slot height
 
   if (!ADS_ENABLED) return;
@@ -4812,7 +4813,31 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
     // adapter block from the mizuBannerSize event.
   }
 
+  /* 「広告」 label strip (Play Families ad-format fix, 2026-12-18;
+     pig-escape proven form): the banner is requested with
+     margin = AD_LABEL_H, so this fixed strip fills exactly the
+     space under the banner and the two read as one framed ad
+     unit, never as game content. Visible ONLY while a banner is
+     actually up, pointer-events:none. bottom tracks the
+     safe-area inset because the native banner is anchored to
+     the safe area on iOS; on Android the inset is 0 (screen
+     edge). The reserved slot grew by AD_LABEL_H, so nothing
+     playable or tappable is covered. */
+  var adLabel = document.createElement('div');
+  adLabel.id = 'mizu-ad-label';
+  adLabel.textContent = '広告';
+  adLabel.style.cssText = 'position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:' + AD_LABEL_H + 'px;' +
+    'display:none;align-items:center;justify-content:center;z-index:60;pointer-events:none;' +
+    'background:rgba(38,44,54,.94);color:rgba(255,255,255,.88);' +
+    'font-size:10px;font-weight:700;letter-spacing:.4em;text-indent:.4em;line-height:1;';
+  if (document.body) document.body.appendChild(adLabel);
+  else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(adLabel); });
+  function syncAdLabel() {
+    adLabel.style.display = (desiredScreen && created) ? 'flex' : 'none';
+  }
+
   function hideNative() {
+    syncAdLabel();
     if (!created) return;
     AdMob.hideBanner().catch(function () {});
   }
@@ -4839,14 +4864,17 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
         AdMob.showBanner(bannerOpts).then(function () {
           creating = false;
           created = true;
+          syncAdLabel();
           // hide() or a purchase may have landed while loading.
           if (!desiredScreen || noAds()) hideNative();
         }).catch(function () {
           creating = false;
           created = false; // retried on the next show()
+          syncAdLabel();
         });
       } else {
         AdMob.resumeBanner().catch(function () {});
+        syncAdLabel();
       }
     });
   }
@@ -4854,6 +4882,7 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   AdMob.addListener('bannerAdFailedToLoad', function () {
     created = false;
     creating = false;
+    syncAdLabel();
   });
   AdMob.addListener('bannerAdSizeChanged', function (size) {
     // The banner overlays the bottom of the web view. Games should
@@ -5043,17 +5072,17 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   function setReservedHeight(px) {
     if (hall) hall.style.setProperty('--offline-banner-height', Math.max(0, Math.round(px)) + 'px');
   }
-  setReservedHeight(50); // fixed 'BANNER' slot while the hall wants it
+  setReservedHeight(50 + 16); // fixed 'BANNER' slot + 「広告」 label strip (16) while the hall wants it
   document.addEventListener('mizuBannerSize', function (ev) {
     var h = ev && ev.detail && typeof ev.detail.height === 'number' ? ev.detail.height : 0;
-    if (h > 0 && hall && !hall.hidden) setReservedHeight(h);
+    if (h > 0 && hall && !hall.hidden) setReservedHeight(h + 16); // + 「広告」 label strip
   });
 
   function syncBanner() {
     if (!window.MizuBanner) return;
     if (hall && !hall.hidden) {
       window.MizuBanner.show('hall');
-      setReservedHeight(window.MizuBanner.height || 50);
+      setReservedHeight((window.MizuBanner.height || 50) + 16); // + 「広告」 label strip
     } else {
       window.MizuBanner.hide();
     }
@@ -5073,11 +5102,17 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
         var cb = retCode; adMode = ''; retCode = null; adBusy = false;
         if (cb) cb();
       };
-      if (window.MizuAds && window.MizuAds.showInterstitialNow) {
-        window.MizuAds.showInterstitialNow(finish);
-      } else {
-        finish();
-      }
+      // No stock / child / not ready: return false so the caller
+      // (tryOfflineInterstitial) restores the persisted credit --
+      // that single owed show is carried to a later clear exit
+      // instead of being consumed (2026-12-18 standard). The
+      // unavailable path calls its callback synchronously, so that
+      // one call is suppressed and the caller navigates instead.
+      if (!(window.MizuAds && window.MizuAds.showInterstitialNow)) { adBusy = false; adMode = ''; retCode = null; return false; }
+      var sync = true;
+      var started = window.MizuAds.showInterstitialNow(function () { if (!sync) finish(); });
+      sync = false;
+      if (!started) { adBusy = false; adMode = ''; retCode = null; return false; }
       return true;
     }
     if (kind === 'reward') {
@@ -5125,7 +5160,7 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
 #games-close{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#e7f1f8;color:#244c68;font:800 15px system-ui,sans-serif;cursor:pointer}
 </style>
 <dialog id="games-dialog" aria-labelledby="games-title">
- <h2 id="games-title">ほかのゲーム</h2>
+ <h2 id="games-title">ほかのゲーム<span class="series-ad-badge" style="display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:#5a6570;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1.7;vertical-align:middle">広告</span></h2>
  <p>ミズー一家のゲームです。タップするとストアに移動します。</p>
  <a class="series-card" href="https://apps.apple.com/app/id6835406940" data-play="jp.madays.puttergolf" target="_blank" rel="noopener"><b>パターゴルフ</b><span>Mizu: Pocket Greens</span></a>
  <a class="series-card" href="https://apps.apple.com/app/id6838686262" data-play="jp.madays.colorsort" target="_blank" rel="noopener"><b>ミズー一家のいろソート</b><span>いろわけパズル</span></a>
@@ -5151,5 +5186,30 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
    for(var i=0;i<c.length;i++)c[i].href='https://play.google.com/store/apps/details?id='+c[i].getAttribute('data-play');}
  }catch(e){}
 })();
+</script>
+
+<!-- In-app privacy policy link (2026-12-18 bug hunt round 3). This title had
+     no way to reach its privacy policy from inside the app (21 titles had the
+     same gap; Google Play can ask for an in-app link as well as the listing
+     one when an ad SDK is present). One small link to this title's own policy
+     page, placed with the existing credits dialog UI so it
+     never sits on the play field or under the banner. Same target=_blank form
+     the nine titles that already had the link use. -->
+<style>
+.mizu-privacy-row{position:relative;z-index:2;text-align:center;margin:5px auto 8px;padding:0 8px}
+.mizu-privacy-row a{display:inline-block;padding:7px 13px;font-size:12.5px;font-weight:700;line-height:1.35;color:#2c4a63;background:rgba(255,255,255,.92);border:1px solid rgba(44,74,99,.38);border-radius:999px;text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(function(){try{
+  function put(){
+    if(document.querySelector('.mizu-privacy-row'))return true;
+    var t=document.querySelector('#music-credits .credit-body'); if(!t||!t.parentNode)return false;
+    var row=document.createElement('p'); row.className='mizu-privacy-row';
+    row.innerHTML='<a href="https://madays-jp.github.io/mizu-starpath/privacy/starry-steps.html" target="_blank" rel="noopener">プライバシーポリシー</a>';
+    t.insertBefore(row,t.firstChild);
+    return true;
+  }
+  if(!put()){var n=0,iv=setInterval(function(){if(put()||++n>20)clearInterval(iv);},300);}
+}catch(e){}})();
 </script>
 </body></html>
