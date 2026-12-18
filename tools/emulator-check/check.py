@@ -1,47 +1,75 @@
 #!/usr/bin/env python3
-"""Group-D emulator check, adapted from the proven golf base (2026-12-17).
-Config-driven: age gate type, steps, banner position/reserve, BGM ids.
-Debug APK only; CI test ads; no secrets."""
-import json, os, re, subprocess, sys, time, urllib.request
+"""Group-C emulator check (2026-12-18 night), from color-sort retest2 driver.
+Scenarios: starry (WebAudio signal measurement), truck (portrait-lock play
+to result), ouchi (life app, silence, tabs vs banner). Debug APK, CI test
+ads, no secrets. SKIP = honestly unjudged, never fake PASS."""
+import json, os, re, subprocess, sys, threading, time, urllib.request
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json")))
 OUT = os.environ.get("CHECK_OUT", "emulator-out"); APK = sys.argv[1]; PKG = CFG["package"]
-os.makedirs(OUT, exist_ok=True); results = []
+JA = re.compile(r"[ぁ-んァ-ヶ一-龠]")
+os.makedirs(OUT, exist_ok=True); results = []; T0 = time.time()
+_logcat_proc = None; _monitor_stop = threading.Event()
 
+def ts():
+    return "%s +%.1fs" % (datetime.now(timezone.utc).strftime("%H:%M:%S.%f")[:-3] + "Z", time.time() - T0)
+def stage(name):
+    line = "%s  %s" % (ts(), name); print("STAGE " + line, flush=True)
+    with open(os.path.join(OUT, "timeline.txt"), "a") as f: f.write(line + "\n")
 def record(name, status, detail=""):
-    results.append({"check": name, "status": status, "detail": str(detail)[:1400]})
-    print(f"[{status}] {name}: {detail}", flush=True)
-def adb(*a, timeout=120, binary=False):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
+    results.append({"check": name, "status": status, "detail": str(detail)[:1500], "at": ts()})
+    print("[%s] [%s] %s: %s" % (ts(), status, name, detail), flush=True)
+    with open(os.path.join(OUT, "timeline.txt"), "a") as f:
+        f.write("%s  [%s] %s: %s\n" % (ts(), status, name, str(detail)[:300]))
+def adb(*args, timeout=120, binary=False):
+    try: r = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        print("adb timeout:", args, flush=True); return b"" if binary else ""
     return r.stdout if binary else r.stdout.decode("utf-8", "replace")
-def shell(c, timeout=60): return adb("shell", c, timeout=timeout).strip()
-def shot(name):
-    d = adb("exec-out", "screencap", "-p", binary=True)
-    open(os.path.join(OUT, name), "wb").write(d); print("shot", name, len(d), flush=True)
+def shell(cmd, timeout=60): return adb("shell", cmd, timeout=timeout).strip()
+def screenshot(name):
+    data = adb("exec-out", "screencap", "-p", binary=True, timeout=30)
+    open(os.path.join(OUT, name), "wb").write(data)
+    print("[%s] screenshot %s %d bytes" % (ts(), name, len(data)), flush=True)
 def pid():
-    o = shell(f"pidof {PKG}"); return o.split()[0] if o else None
+    out = shell("pidof " + PKG); return out.split()[0] if out else None
+
+def start_logcat_stream():
+    global _logcat_proc
+    f = open(os.path.join(OUT, "logcat-stream.txt"), "wb")
+    _logcat_proc = subprocess.Popen(["adb", "logcat", "-v", "threadtime"], stdout=f, stderr=subprocess.STDOUT)
+    stage("logcat streaming started (pid %s)" % _logcat_proc.pid)
+def _monitor():
+    path = os.path.join(OUT, "monitor.txt")
+    while not _monitor_stop.wait(20):
+        t0 = time.time()
+        out = shell("cat /proc/loadavg; head -2 /proc/meminfo", timeout=10)
+        with open(path, "a") as f:
+            f.write("=== %s (adb %.1fs%s)\n%s\n" % (ts(), time.time() - t0, "" if out else ", EMPTY/TIMEOUT", out[:1000]))
 
 class CDP:
     def __init__(self):
-        import websocket; self.m = websocket; self.seq = 0; self.connect()
+        import websocket; self.ws_mod = websocket; self.seq = 0; self.ws = None; self.connect()
     def connect(self):
-        dl = time.time() + 180; last = ""
-        while time.time() < dl:
+        deadline = time.time() + 180; last = ""
+        while time.time() < deadline:
             socks = re.findall(r"@(webview_devtools_remote_\d+)", shell("cat /proc/net/unix"))
-            ap = pid()
-            socks = [x for x in set(socks) if not ap or x.endswith("_"+ap)]  # only this app, not a frozen system WebView
-            for sock in socks:
-                adb("forward", "--remove", "tcp:9222"); adb("forward", "tcp:9222", f"localabstract:{sock}")
+            ap = pid(); socks = sorted(set(socks), key=lambda x: 0 if ap and x.endswith("_" + ap) else 1)
+            if socks:
+                adb("forward", "--remove", "tcp:9222"); adb("forward", "tcp:9222", "localabstract:" + socks[0])
                 try:
-                    with urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5) as r: pages = json.loads(r.read())
-                    pages = [p for p in pages if p.get("webSocketDebuggerUrl")]
+                    with urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5) as r:
+                        pages = [p for p in json.loads(r.read()) if p.get("webSocketDebuggerUrl")]
+                    pages = sorted(pages, key=lambda q: 0 if "localhost" in (q.get("url") or "") else 1)
                     if pages:
-                        print("CDP", pages[0].get("url"), flush=True)
-                        self.ws = self.m.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=60, suppress_origin=True); return
+                        print("CDP page:", pages[0].get("url"), flush=True)
+                        self.ws = self.ws_mod.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=30, suppress_origin=True)
+                        return
                 except Exception as e: last = str(e)
             time.sleep(2)
-        raise RuntimeError(f"CDP never came up ({last})")
+        raise RuntimeError("CDP never came up (%s)" % last)
     def call(self, method, params=None):
         self.seq += 1; mid = self.seq
         self.ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
@@ -49,227 +77,401 @@ class CDP:
             msg = json.loads(self.ws.recv())
             if msg.get("id") == mid: return msg
     def ev(self, expr):
-        try:
-            msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
-        except Exception as e:
-            print("CDP lost, reconnecting:", e, flush=True); time.sleep(5); self.connect()
-            msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
+        msg = self.call("Runtime.evaluate", {"expression": expr, "returnByValue": True, "awaitPromise": True})
         res = msg.get("result", {})
         if "exceptionDetails" in res: raise RuntimeError(json.dumps(res["exceptionDetails"])[:400])
         return res.get("result", {}).get("value")
+    def ev_safe(self, expr, default=None):
+        try: return self.ev(expr)
+        except Exception as e:
+            print("ev_safe err:", repr(e)[:200], flush=True); return default
 
-def wait_for(cdp, expr, sec, label):
-    dl = time.time() + sec; val = None
-    while time.time() < dl:
-        try: val = cdp.ev(expr)
-        except Exception as e: val = f"err:{e}"
+def wait_for(cdp, expr, seconds, label):
+    deadline = time.time() + seconds; val = None
+    while time.time() < deadline:
+        val = cdp.ev_safe(expr, None)
         if val: return val
         time.sleep(1.5)
-    print(f"timeout {label} last={val!r}", flush=True); return None
+    print("wait_for timed out: %s (last=%r)" % (label, val), flush=True); return None
 
 STATE_JS = """(() => {
- const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-   return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0;};
- const els=[...document.querySelectorAll('button,a,input,select,[role=button]')].filter(vis).map(e=>{
-   const r=e.getBoundingClientRect();let fixed=false,n=e;
-   while(n&&n!==document.body){const p=getComputedStyle(n).position;if(p==='fixed'){fixed=true;break;}n=n.parentElement;}
-   return {id:e.id||'',cls:(e.className||'').toString().slice(0,40),t:(e.innerText||e.value||'').trim().slice(0,30),
-     top:Math.round(r.top),bottom:Math.round(r.bottom),left:Math.round(r.left),right:Math.round(r.right),
-     h:Math.round(r.height),fixed:fixed,disabled:!!e.disabled};})
-   .filter(e=>e.bottom>0&&e.top<innerHeight);
- const vars={}; const cs=getComputedStyle(document.documentElement);
- for(const v of ['--mizu-banner-h','--sky-banner-h','--tsubo-banner-h','--offline-banner-height','--banner-h','--db-banner-h']) vars[v]=cs.getPropertyValue(v).trim();
- const hall=document.getElementById('hall'); if(hall) vars['hall:--offline-banner-height']=getComputedStyle(hall).getPropertyValue('--offline-banner-height').trim();
- let extra={};
- try{extra.boatBanner=window.__banner?window.__banner.state():null;}catch(e){}
- try{extra.tsuboAds=window.__tsuboAds?{height:__tsuboAds.height,view:__tsuboAds.view,vis:__tsuboAds.bannerVisible}:null;}catch(e){}
- try{extra.mizuBannerH=window.MizuBanner?window.MizuBanner.height:null;}catch(e){}
- try{extra.gameState=(typeof state!=='undefined'&&typeof state==='string')?state:null;}catch(e){extra.gameState=null;}
- try{extra.mode=(typeof mode!=='undefined')?String(mode):null;}catch(e){}
- try{extra.ctx=(typeof ctx!=='undefined'&&ctx)?{state:ctx.state,t:ctx.currentTime}:null;}catch(e){}
- try{extra.coverMuted=(typeof coverMuted!=='undefined')?coverMuted:null;}catch(e){}
- return {href:location.href,lang:document.documentElement.lang,navigatorLanguage:navigator.language,
-  docTitle:document.title,innerWidth:innerWidth,innerHeight:innerHeight,dpr:devicePixelRatio,
-  ageCommon:!!document.getElementById('agegate'),ageBoat:!!document.getElementById('mizuAgeGateYear'),
-  bodyClass:document.body.className,vars:vars,extra:extra,
-  text:(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,500),
-  els:els.slice(0,60),bannerEvents:window.__emuBanner||[],jsErrors:window.__emuErrors||[]};
-})()"""
+  const cs = getComputedStyle(document.documentElement);
+  const vis = e => { const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    const s = getComputedStyle(e);
+    if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return null;
+    return r; };
+  const fixedish = e => { for (let n = e; n && n !== document.body; n = n.parentElement) {
+      const p = getComputedStyle(n).position;
+      if (p === 'fixed' || p === 'sticky') return p; } return ''; };
+  const els = [];
+  document.querySelectorAll('button,a,input,select,[role=button]').forEach(e => {
+    if (e.closest('#agegate')) return;
+    const r = vis(e); if (!r) return;
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    els.push({id: e.id || '', t: (e.innerText || e.value || '').trim().slice(0, 24),
+      top: Math.round(r.top), bottom: Math.round(r.bottom),
+      left: Math.round(r.left), right: Math.round(r.right), pos: fixedish(e)});
+  });
+  const hall = document.getElementById('hall');
+  const tabs = document.querySelector('nav.tabs');
+  const tr = tabs ? tabs.getBoundingClientRect() : null;
+  let extra = {};
+  try { extra.mode = (typeof mode !== 'undefined') ? String(mode) : null; } catch(e) {}
+  try { extra.phase = (typeof phase !== 'undefined') ? String(phase) : null; } catch(e) {}
+  try { extra.screenMode = (typeof screenMode !== 'undefined') ? String(screenMode) : null; } catch(e) {}
+  try { extra.coverMuted = (typeof coverMuted !== 'undefined') ? coverMuted : null; } catch(e) {}
+  return {
+    href: location.href, lang: document.documentElement.lang,
+    navigatorLanguage: navigator.language, docTitle: document.title,
+    innerWidth: innerWidth, innerHeight: innerHeight, devicePixelRatio: devicePixelRatio,
+    ageGate: !!document.getElementById('agegate'),
+    bannerVar: %s,
+    hallVar: hall ? getComputedStyle(hall).getPropertyValue('--offline-banner-height').trim() : '',
+    hallHidden: hall ? hall.hidden : null,
+    tabsRect: tr ? {top: Math.round(tr.top), bottom: Math.round(tr.bottom), h: Math.round(tr.height)} : null,
+    bannerEventH: window.__emuBannerH || 0,
+    adLoaded: !!window.__emuAdLoaded, adSize: window.__emuAdSize || null,
+    adFailed: window.__emuAdFailed || '',
+    mizuBannerState: (window.MizuBanner && window.MizuBanner._state) ?
+      {bannerH: window.MizuBanner._state.bannerH, created: window.MizuBanner._state.created,
+       ready: window.MizuBanner._state.ready, enabled: window.MizuBanner._state.enabled} : null,
+    h1: Array.from(document.querySelectorAll('h1,h2')).map(e => e.innerText.trim()).filter(Boolean).slice(0, 6),
+    visibleText: (document.body.innerText || '').replace(/\\s+/g, ' ').slice(0, 900),
+    interactive: els.slice(0, 80),
+    mediaPlaying: Array.from(document.querySelectorAll('audio,video')).filter(m => !m.paused).length,
+    extra: extra, bodyClass: document.body.className,
+    jsErrors: window.__emuErrors || []
+  };
+})()""" % (("cs.getPropertyValue('%s').trim()" % CFG["bannerCssVar"]) if CFG.get("bannerCssVar") else "''")
 
 def music(cdp):
-    return cdp.ev("""(async () => { const p=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.NativeAudio;
-      if(!p) return {plugin:false}; const out={plugin:true};
-      for(const id of %s){ try{const r=await p.isPlaying({assetId:id}); out[id]=!!(r&&r.isPlaying);}
-        catch(e){out[id]='err:'+(e&&e.message||e);} } return out; })()""" % json.dumps(CFG.get("bgmAssetIds", [])))
+    return cdp.ev_safe("""(async () => {
+      const p = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativeAudio;
+      if (!p) return {plugin: false};
+      const out = {plugin: true};
+      for (const id of %s) {
+        try { const r = await p.isPlaying({assetId: id}); out[id] = !!(r && r.isPlaying); }
+        catch (e) { out[id] = 'err:' + (e && e.message || e); }
+      }
+      return out; })()""" % json.dumps(CFG.get("bgmAssetIds", [])), {"plugin": "ev-err"})
 
-def judge_music(cdp, where, sec=18):
-    if CFG.get("webaudio"):
-        st = cdp.ev(STATE_JS); ex = st.get("extra", {})
-        c = ex.get("ctx")
-        # WebAudio: a running context whose clock advances is evidence, not proof of audible loop
-        if c and c.get("state") == "running":
-            time.sleep(2); st2 = cdp.ev(STATE_JS); c2 = (st2.get("extra", {}) or {}).get("ctx") or {}
-            record(f"music {where} (WebAudio)", "INFO",
-                   f"ctx running, clock {c.get('t')}->{c2.get('t')}, mode={ex.get('mode')} coverMuted={ex.get('coverMuted')} (audible loop not machine-proven)")
-        else:
-            record(f"music {where} (WebAudio)", "UNDECIDED", f"ctx={c} mode={ex.get('mode')} coverMuted={ex.get('coverMuted')}")
-        return
-    if not CFG.get("bgmAssetIds"): record(f"music {where}", "UNDECIDED", "no asset ids"); return
-    dl = time.time() + sec; state = None
-    while time.time() < dl:
-        state = music(cdp); playing = [k for k in CFG["bgmAssetIds"] if (state or {}).get(k) is True]
-        if len(playing) == 1: record(f"music {where}", "PASS", f"exactly one: {playing[0]} {state}"); return
-        if len(playing) > 1: record(f"music {where}", "FAIL", f"OVERLAP {state}"); return
+def judge_music_native(cdp, where, seconds=25):
+    deadline = time.time() + seconds; state = None
+    while time.time() < deadline:
+        state = music(cdp)
+        playing = [k for k in CFG["bgmAssetIds"] if (state or {}).get(k) is True]
+        if len(playing) == 1:
+            record("music " + where, "PASS", "exactly one track: %s %s" % (playing[0], state)); return
+        if len(playing) > 1:
+            record("music " + where, "FAIL", "OVERLAP %d tracks: %s" % (len(playing), state)); return
         time.sleep(2)
-    record(f"music {where}", "FAIL", f"no track after {sec}s: {state}")
+    record("music " + where, "FAIL", "no track playing after %ss: %s" % (seconds, state))
 
-def px(v):
-    m = re.match(r"([\d.]+)", str(v or "")); return float(m.group(1)) if m else 0.0
-
-def judge_banner(cdp, step):
-    name = step["name"]
-    # wait for SDK loaded event (logcat) or JS banner event
-    loaded = False; dl = time.time() + step.get("bannerWait", 60)
-    while time.time() < dl:
-        try: log = adb("logcat", "-d", "-t", "800", timeout=20)
-        except Exception: log = ""
-        ev = []
-        try: ev = cdp.ev("window.__emuBanner||[]") or []
-        except Exception: pass
-        if "bannerAdLoaded" in log or any(e.get("e") in ("bannerAdLoaded", "bannerAdSizeChanged") for e in ev if isinstance(e, dict)):
-            loaded = True; break
-        time.sleep(3)
-    time.sleep(4)
+def judge_silence(cdp, where):
     st = cdp.ev(STATE_JS)
-    ev = st.get("bannerEvents", [])
-    real = 0
-    for e in ev:
-        if isinstance(e, dict) and e.get("height"): real = max(real, float(e["height"]))
-    b = CFG.get("banner", {})
-    reserve = b.get("fixedPx", 0)
-    if b.get("cssVar"): reserve = px((st.get("vars") or {}).get(b["cssVar"]))
-    label = b.get("labelPx", 0)
-    record(f"banner loaded {name}", "PASS" if loaded else "FAIL", f"events={ev} vars={st.get('vars')} extra={st.get('extra')}")
-    if real:
-        need = real + label
-        record(f"banner reserve {name}", "PASS" if reserve + 1 >= need else "FAIL",
-               f"real SDK height={real} label={label} need>={need} reserve={reserve} innerHeight={st.get('innerHeight')}")
+    record("silence " + where, "PASS" if not st.get("mediaPlaying") else "FAIL",
+           "mediaPlaying=%s (no BGM by design; SE only on tap)" % st.get("mediaPlaying"))
+
+def judge_banner(cdp, where, wait_sec=75):
+    got = wait_for(cdp, "!!window.__emuAdLoaded", wait_sec, "bannerAdLoaded " + where)
+    st0 = cdp.ev(STATE_JS); loaded = bool(got or st0.get("adLoaded"))
+    record("banner ad loaded (SDK event) " + where, "PASS" if loaded else "FAIL",
+           "own listener adLoaded=%s adSize=%s adFailed=%s" % (st0.get("adLoaded"), st0.get("adSize"), st0.get("adFailed")))
+    time.sleep(4); st = cdp.ev(STATE_JS)
+    var_h = 0; m = re.match(r"([\d.]+)", st.get("bannerVar") or "")
+    if m: var_h = float(m.group(1))
+    hall_h = 0; m2 = re.match(r"([\d.]+)", st.get("hallVar") or "")
+    if m2: hall_h = float(m2.group(1))
+    real_h = ((st.get("adSize") or {}).get("height") or st.get("bannerEventH") or 0)
+    reserve = var_h or hall_h
+    if CFG.get("bannerReserveFrom") == "hall": reserve = hall_h
+    record("banner real height " + where,
+           "PASS" if (real_h and reserve + 1 >= real_h) else ("FAIL" if loaded else "SKIP"),
+           "SDK height=%s reserve=%s (cssVar=%r hallVar=%r) innerHeight=%s tabs=%s mizuBannerState=%s" % (
+               real_h, reserve, st.get("bannerVar"), st.get("hallVar"), st.get("innerHeight"),
+               st.get("tabsRect"), st.get("mizuBannerState")))
+    if real_h and loaded:
+        top = st["innerHeight"] - real_h
+        fixed = [e for e in st["interactive"] if e["pos"]]
+        bad = [e for e in fixed if e["bottom"] > top + 1 and e["top"] < st["innerHeight"]]
+        record("fixed UI clear of banner " + where, "PASS" if not bad else "FAIL",
+               "bannerTop=%.0f overlapping=%s tabs=%s" % (top, bad, st.get("tabsRect")))
+        scroll_bad = [e for e in st["interactive"] if not e["pos"] and e["bottom"] > top + 1 and e["top"] < top]
+        record("scrollable UI under banner (info) " + where, "INFO", "partially-under=%s" % scroll_bad[:10])
     else:
-        record(f"banner reserve {name}", "UNDECIDED" if loaded else "FAIL",
-               f"no SDK size event captured; reserve={reserve} vars={st.get('vars')}")
-    # overlap: fixed interactives intersecting banner zone = FAIL; scroll content = INFO
-    h = (real + label) if real else reserve
-    if h and loaded:
-        ih = st["innerHeight"]
-        zone = (0, h) if b.get("position") == "top" else (ih - h, ih)
-        inter = [e for e in st.get("els", []) if e["bottom"] > zone[0] + 1 and e["top"] < zone[1] - 1]
-        fixed = [e for e in inter if e.get("fixed")]
-        record(f"banner overlap fixed {name}", "FAIL" if fixed else "PASS", f"zone={zone} fixed={fixed[:8]}")
-        record(f"banner overlap all {name}", "INFO", f"zone={zone} els={inter[:12]}")
+        record("fixed UI clear of banner " + where, "SKIP", "real_h=%s loaded=%s -- screenshot only" % (real_h, loaded))
     return st
 
-def click(cdp, sel, if_visible=False):
-    return cdp.ev("""(() => { const e=document.querySelector(%s); if(!e) return 'missing';
-      const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-      const vis=r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';
-      if(%s && !vis) return 'hidden'; if(e.disabled) return 'disabled';
-      e.scrollIntoView({block:'center'}); e.click(); return 'clicked vis='+vis; })()"""
-      % (json.dumps(sel), "true" if if_visible else "false"))
+def click_sel(cdp, sel):
+    return cdp.ev_safe("""(() => { const e = document.querySelector(%s); if (!e) return 'missing';
+      const r = e.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return 'zero-size';
+      e.scrollIntoView({block: 'center'});
+      setTimeout(() => e.click(), 0);
+      return 'clicked ' + Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.top); })()"""
+      % json.dumps(sel), "ev-err")
+
+# ---------- scenarios ----------
+def scenario_starry(cdp):
+    st = cdp.ev(STATE_JS); screenshot("02-cover.png")
+    record("cover state", "INFO", json.dumps({k: st.get(k) for k in ("innerWidth","innerHeight","extra","visibleText")}, ensure_ascii=False)[:900])
+    # WebAudio signal measurement: tap master with an AnalyserNode (extra
+    # connect only; audible path master->destination untouched) and count
+    # oscillator creations. Title song design: 8 bars, BEAT=.46s, per bar
+    # 14 plucks (bass+5th+8 arp+~4 melody) x4 harmonics = 56 osc / 1.84s
+    # = ~30 osc/s; notes counter (arp+melody) 12/bar = ~6.5/s. A doubled
+    # scheduler would roughly double both rates.
+    setup = cdp.ev_safe("""(() => {
+      if (typeof ctx === 'undefined' || !ctx) return {err: 'no ctx'};
+      if (!window.__emuAnalyser) {
+        const an = ctx.createAnalyser(); an.fftSize = 2048;
+        master.connect(an); window.__emuAnalyser = an;
+        window.__emuOsc = 0;
+        const orig = ctx.createOscillator.bind(ctx);
+        ctx.createOscillator = () => { window.__emuOsc++; return orig(); };
+      }
+      return {state: ctx.state, t: ctx.currentTime, masterGain: master.gain.value,
+        playing: window.MizuTitleMusic ? MizuTitleMusic.playing() : null,
+        shouldPlay: window.MizuTitleMusic ? MizuTitleMusic.shouldPlay() : null,
+        notes: window.MizuTitleMusic ? MizuTitleMusic.notes() : null,
+        coverMuted: (typeof coverMuted !== 'undefined') ? coverMuted : null,
+        mode: (typeof mode !== 'undefined') ? mode : null};
+    })()""", {"err": "ev-err"})
+    record("webaudio setup (analyser tap on master, osc counter)", "INFO", setup)
+    samples = []
+    for i in range(17):
+        s = cdp.ev_safe("""(() => { const an = window.__emuAnalyser; if (!an) return null;
+          const buf = new Float32Array(an.fftSize); an.getFloatTimeDomainData(buf);
+          let sum = 0, mx = 0;
+          for (const v of buf) { sum += v * v; mx = Math.max(mx, Math.abs(v)); }
+          return {rms: Math.sqrt(sum / buf.length), max: mx, t: ctx.currentTime,
+            state: ctx.state, notes: MizuTitleMusic.notes(), osc: window.__emuOsc,
+            playing: MizuTitleMusic.playing()}; })()""", None)
+        if s: samples.append(s)
+        time.sleep(0.5)
+    if len(samples) >= 2:
+        a, b = samples[0], samples[-1]; dt = b["t"] - a["t"]
+        max_rms = max(s["rms"] for s in samples); max_peak = max(s["max"] for s in samples)
+        nz = sum(1 for s in samples if s["rms"] > 0.0005)
+        notes_rate = (b["notes"] - a["notes"]) / dt if dt > 0 else 0
+        osc_rate = (b["osc"] - a["osc"]) / dt if dt > 0 else 0
+        record("title song signal (analyser RMS on master tap)",
+               "PASS" if (max_rms > 0.001 and nz >= len(samples) // 2) else "FAIL",
+               "samples=%d nonzeroRMS=%d maxRMS=%.5f maxPeak=%.4f ctx %s t %.2f->%.2f playing=%s" % (
+                   len(samples), nz, max_rms, max_peak, b["state"], a["t"], b["t"], b["playing"]))
+        record("title song single scheduler (notes/osc rate)",
+               "PASS" if (4.0 <= notes_rate <= 9.0 and 18 <= osc_rate <= 45) else "FAIL",
+               "notes %.1f/s (design ~6.5, double ~13), osc %.1f/s (design ~30, double ~61), notes %s->%s osc %s->%s over %.1fs" % (
+                   notes_rate, osc_rate, a["notes"], b["notes"], a["osc"], b["osc"], dt))
+    else:
+        record("title song signal (analyser RMS on master tap)", "SKIP", "samples=%s setup=%s" % (samples, setup))
+    # hall + banner
+    r = click_sel(cdp, "#cover-hall"); record("click #cover-hall", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    hall = wait_for(cdp, """(() => { const h = document.getElementById('hall');
+      if (!h || h.hidden) return null; const r = h.getBoundingClientRect();
+      return r.height ? {h: Math.round(r.height), mode: (typeof mode !== 'undefined') ? mode : null} : null; })()""", 20, "hall visible")
+    record("hall shown", "PASS" if hall else "FAIL", hall)
+    st = judge_banner(cdp, "in hall")
+    screenshot("03-hall-banner.png")
+    record("hall state", "INFO", json.dumps({k: st.get(k) for k in ("innerWidth","innerHeight","hallVar","extra","visibleText")}, ensure_ascii=False)[:900])
+    playing_hall = cdp.ev_safe("window.MizuTitleMusic ? MizuTitleMusic.playing() : null", None)
+    record("title song stops in hall (by design)", "PASS" if playing_hall is False else "FAIL",
+           "MizuTitleMusic.playing()=%s in hall" % playing_hall)
+
+def scenario_truck(cdp):
+    st = cdp.ev(STATE_JS); screenshot("02-title.png")
+    record("orientation on title (landscape requested, portrait lock in manifest)",
+           "PASS" if st["innerWidth"] < st["innerHeight"] else "FAIL",
+           "inner=%sx%s extra=%s" % (st["innerWidth"], st["innerHeight"], st.get("extra")))
+    judge_music_native(cdp, "on title")
+    r = click_sel(cdp, "#playBtn"); record("click #playBtn", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    mp = wait_for(cdp, """(() => { const m = document.getElementById('mapScreen');
+      if (!m || m.hidden) return null;
+      return {tiles: m.querySelectorAll('.mbtn').length,
+              current: !!m.querySelector('.mbtn.current'),
+              screenMode: (typeof screenMode !== 'undefined') ? screenMode : null}; })()""", 30, "map")
+    record("map shown", "PASS" if mp else "FAIL", mp)
+    time.sleep(3); screenshot("03-map.png")
+    st = judge_banner(cdp, "on map")
+    screenshot("04-map-banner.png")
+    record("map state", "INFO", json.dumps({k: st.get(k) for k in ("innerWidth","innerHeight","bannerVar","extra","visibleText")}, ensure_ascii=False)[:900])
+    r = click_sel(cdp, "#mapGroups .mbtn.current")
+    if not str(r).startswith("clicked"): r = click_sel(cdp, "#mapGroups .mbtn:not(.locked)")
+    record("click stage tile", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    entry = wait_for(cdp, """(() => { const d = document.getElementById('stageEntry');
+      return d && d.open ? {title: (document.getElementById('stageEntryTitle') || {}).innerText || ''} : null; })()""", 20, "stage entry")
+    record("stage entry dialog", "PASS" if entry else "FAIL", entry)
+    time.sleep(2); screenshot("05-stage-entry.png")
+    r = click_sel(cdp, "#stageEntryPlay"); record("click #stageEntryPlay", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    play = wait_for(cdp, """(() => { const a = document.getElementById('app');
+      if (!a || a.hidden) return null;
+      return {phase: (typeof phase !== 'undefined') ? phase : null,
+              cards: document.querySelectorAll('#items .card').length,
+              stage: (document.getElementById('stageName') || {}).innerText || '',
+              tut: !document.getElementById('tutBubble').hidden}; })()""", 30, "play load screen")
+    record("play screen (load phase)", "PASS" if play else "FAIL", play)
+    time.sleep(3); screenshot("06-play-load.png")
+    st = cdp.ev(STATE_JS)
+    record("orientation on play screen", "PASS" if st["innerWidth"] < st["innerHeight"] else "FAIL",
+           "inner=%sx%s extra=%s bannerVar=%r" % (st["innerWidth"], st["innerHeight"], st.get("extra"), st.get("bannerVar")))
+    judge_music_native(cdp, "on play load screen", seconds=15)
+    # tutorial: use its own skip button (real user path), then load cargo
+    r = click_sel(cdp, "#tutSkip"); record("click #tutSkip (if shown)", "INFO", r); time.sleep(1)
+    r1 = click_sel(cdp, "#items .card"); record("load cargo card 1", "INFO", r1); time.sleep(1)
+    load_state = cdp.ev_safe("""(() => ({totalW: (document.getElementById('totalW') || {}).innerText || '',
+      msg: (document.getElementById('msg') || {}).innerText || '',
+      forecast: (document.getElementById('tutForecast') || {}).innerText || ''}))()""", None)
+    record("cargo loaded state", "INFO", load_state)
+    screenshot("07-loaded.png")
+    r = click_sel(cdp, "#startBtn"); record("click #startBtn (depart)", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    phases = []; shot_drive = False; deadline = time.time() + 60; final = None
+    while time.time() < deadline:
+        s = cdp.ev_safe("""(() => ({phase: (typeof phase !== 'undefined') ? phase : null,
+          verdict: (document.getElementById('verdict') || {}).innerText || '',
+          clearVerdict: (document.getElementById('clearVerdict') || {}).innerText || '',
+          clearOpen: !!(document.getElementById('clearScreen') || {}).open,
+          resultShown: (document.getElementById('result') || {}).style.display || ''}))()""", None)
+        if s:
+            if not phases or phases[-1] != s["phase"]: phases.append(s["phase"])
+            if s["phase"] == "drive" and not shot_drive:
+                time.sleep(1.5); screenshot("08-drive.png"); shot_drive = True
+            if s["phase"] == "result": final = s; break
+        time.sleep(1)
+    record("drive to stop/result", "PASS" if final else "FAIL", "phases=%s final=%s" % (phases, final))
+    time.sleep(3); screenshot("09-result.png")
+    detail = cdp.ev_safe("""(() => ({detail: (document.getElementById('detail') || {}).innerText || '',
+      clearDetail: (document.getElementById('clearDetail') || {}).innerText || ''}))()""", None)
+    record("result detail", "INFO", detail)
+    st = cdp.ev(STATE_JS)
+    record("orientation on result", "INFO", "inner=%sx%s extra=%s" % (st["innerWidth"], st["innerHeight"], st.get("extra")))
+    judge_music_native(cdp, "on result", seconds=15)
+
+def scenario_ouchi(cdp):
+    st = cdp.ev(STATE_JS); screenshot("02-home.png")
+    record("home state", "INFO", json.dumps({k: st.get(k) for k in ("innerWidth","innerHeight","bannerVar","tabsRect","mizuBannerState","visibleText")}, ensure_ascii=False)[:1000])
+    judge_silence(cdp, "on home")
+    st = judge_banner(cdp, "on home (tabs above banner)")
+    screenshot("03-home-banner.png")
+    # representative transition: open first task detail sheet
+    r = click_sel(cdp, "[data-action='open-task']")
+    record("click first task (open-task)", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    sheet = wait_for(cdp, """(() => { const s = document.querySelector('.sheet');
+      if (!s) return null; const r = s.getBoundingClientRect();
+      const foot = document.querySelector('.sheet-foot');
+      const fr = foot ? foot.getBoundingClientRect() : null;
+      return {h: Math.round(r.height), footBottom: fr ? Math.round(fr.bottom) : null,
+              innerHeight: innerHeight,
+              name: (document.getElementById('f-name') || {}).value || ''}; })()""", 20, "task sheet")
+    record("task detail sheet opened", "PASS" if sheet else "FAIL", sheet)
+    time.sleep(2); screenshot("04-task-sheet.png")
+    if sheet and sheet.get("footBottom") is not None:
+        real_h = ((st.get("adSize") or {}).get("height") or st.get("bannerEventH") or 0)
+        top = sheet["innerHeight"] - real_h if real_h else sheet["innerHeight"]
+        record("sheet foot clear of banner", "PASS" if sheet["footBottom"] <= top + 1 else "FAIL",
+               "footBottom=%s bannerTop=%.0f realH=%s" % (sheet["footBottom"], top, real_h))
+    r = click_sel(cdp, "[data-action='sheet-close']"); record("close sheet", "INFO", r); time.sleep(1)
+    r = click_sel(cdp, "[data-testid='tab-settings']")
+    record("click settings tab", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    time.sleep(2); screenshot("05-settings.png")
+    st = cdp.ev(STATE_JS)
+    record("settings state", "INFO", json.dumps({k: st.get(k) for k in ("tabsRect","bannerVar","visibleText")}, ensure_ascii=False)[:900])
+    judge_silence(cdp, "on settings")
 
 def main():
+    stage("install start")
     print(adb("install", "-r", "-t", APK, timeout=300), flush=True)
-    adb("logcat", "-c"); shell(f"am start -n {PKG}/{CFG.get('activity','.MainActivity')}")
-    time.sleep(4); p = pid(); record("launch", "PASS" if p else "FAIL", f"pid={p}")
+    stage("install done")
+    adb("logcat", "-c")
+    if CFG.get("requestLandscape"):
+        shell("settings put system accelerometer_rotation 0"); shell("settings put system user_rotation 1"); time.sleep(2)
+        stage("landscape rotation requested (user_rotation=1)")
+    start_logcat_stream()
+    threading.Thread(target=_monitor, daemon=True).start()
+    stage("am start")
+    shell("am start -n %s/%s" % (PKG, CFG.get("activity", ".MainActivity")))
+    time.sleep(8)
+    p = pid(); record("launch", "PASS" if p else "FAIL", "pid=%s" % p)
     if not p: return finish()
-    shot("00-launch.png")
+    screenshot("00-launch.png")
     cdp = CDP(); cdp.call("Runtime.enable")
-    cdp.ev("""(() => { window.__emuErrors=window.__emuErrors||[]; window.__emuBanner=window.__emuBanner||[];
-      addEventListener('error',e=>window.__emuErrors.push(String(e.message)+' @'+(e.filename||'')+':'+(e.lineno||'')));
-      addEventListener('unhandledrejection',e=>window.__emuErrors.push('rejection:'+String(e.reason&&e.reason.message||e.reason)));
-      document.addEventListener('mizuBannerSize',e=>window.__emuBanner.push({e:'mizuBannerSize',height:e.detail&&e.detail.height}));
-      try{const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob;
-        if(A&&A.addListener){for(const n of ['bannerAdSizeChanged','bannerAdLoaded','bannerAdFailedToLoad'])
-          A.addListener(n,d=>window.__emuBanner.push({e:n,height:d&&d.height,width:d&&d.width,code:d&&d.code,msg:d&&d.message}));}
-      }catch(e){window.__emuBanner.push({e:'listener-err',msg:String(e)});}
+    cdp.ev("""(() => { window.__emuErrors = window.__emuErrors || [];
+      addEventListener('error', e => window.__emuErrors.push(String(e.message)));
+      addEventListener('unhandledrejection',
+        e => window.__emuErrors.push('rejection:' + String(e.reason && e.reason.message || e.reason)));
+      document.addEventListener('mizuBannerSize', e => { window.__emuBannerH = (e.detail && e.detail.height) || 0; });
+      try { const A = Capacitor.Plugins.AdMob;
+        A.addListener('bannerAdLoaded', () => { window.__emuAdLoaded = true; });
+        A.addListener('bannerAdSizeChanged', z => { window.__emuAdSize = z; });
+        A.addListener('bannerAdFailedToLoad', e => { window.__emuAdFailed = JSON.stringify(e); });
+      } catch (e) { window.__emuAdHookErr = String(e); }
       return true; })()""")
+    wait_for(cdp, "document.readyState === 'complete' && document.body.innerText.length > 0", 40, "first paint")
     time.sleep(3)
-    st = cdp.ev(STATE_JS); shot("01-first-launch.png")
-    record("first launch state", "INFO", json.dumps({k: st.get(k) for k in ("lang","navigatorLanguage","docTitle","innerWidth","innerHeight","dpr","ageCommon","ageBoat","bodyClass","vars","extra","text")}, ensure_ascii=False))
-    ja_text = bool(re.search(r"[ぁ-んァ-ヶ一-龠]", (st.get("text") or "") + (st.get("docTitle") or "")))
-    first_ja = str(st.get("navigatorLanguage") or "").lower().startswith("ja") and st.get("lang") == "ja" and ja_text
-    record("japanese device opens in japanese", "PASS" if first_ja else "FAIL",
-           f"nav={st.get('navigatorLanguage')} lang={st.get('lang')} title={st.get('docTitle')!r} text={(st.get('text') or '')[:160]!r}")
-    ag = CFG.get("ageGate", "common")
-    if ag == "none":
-        record("age gate", "INFO", f"none by design; common={st.get('ageCommon')} boat={st.get('ageBoat')}")
-    elif ag == "boat":
-        present = wait_for(cdp, "!!document.getElementById('mizuAgeGateYear')", 15, "boat gate")
-        record("age gate on first launch", "PASS" if present else "FAIL", "mizuAgeGateYear")
+    st = cdp.ev(STATE_JS); screenshot("01-first-launch.png")
+    record("first launch state", "INFO", json.dumps(st, ensure_ascii=False)[:1200])
+    if CFG.get("ageGate"):
+        present = st.get("ageGate") or wait_for(cdp, "!!document.getElementById('agegate')", 15, "age gate")
+        record("age gate on first launch", "PASS" if present else "FAIL", "present=%s" % bool(present))
         if present:
-            r = cdp.ev("""(() => { const s=document.getElementById('mizuAgeGateYear'); s.value='1990';
-              s.dispatchEvent(new Event('change',{bubbles:true}));
-              let n=s; while(n && !n.querySelector('button')) n=n.parentElement;
-              const b=n?n.querySelector('button'):null; if(b)b.click(); return b?b.textContent:'no button'; })()""")
-            gone = wait_for(cdp, "!document.getElementById('mizuAgeGateYear')", 12, "boat gate gone")
-            record("age gate passable", "PASS" if gone else "FAIL", f"confirm={r}")
-    else:
-        present = st.get("ageCommon") or wait_for(cdp, "!!document.getElementById('agegate')", 15, "gate")
-        record("age gate on first launch", "PASS" if present else "FAIL", "")
-        if present:
-            cdp.ev("""(() => { document.getElementById('agegate-year').value='1990';
-              const m=document.getElementById('agegate-month'),d=document.getElementById('agegate-day');
-              if(m)m.value='1'; if(d)d.value='1';
+            cdp.ev_safe("""(() => { document.getElementById('agegate-year').value = '1990';
+              const m = document.getElementById('agegate-month'), d = document.getElementById('agegate-day');
+              if (m) m.value = '1'; if (d) d.value = '1';
               document.getElementById('agegate-confirm').click(); return true; })()""")
-            gone = wait_for(cdp, "!document.getElementById('agegate')", 12, "gate gone")
+            gone = wait_for(cdp, "!document.getElementById('agegate')", 15, "age gate gone")
             record("age gate passable", "PASS" if gone else "FAIL", "")
-    time.sleep(2)
-    for i, step in enumerate(CFG.get("steps", []), 2):
-        if step.get("waitEnabled"):
-            ok = wait_for(cdp, "(() => {const e=document.querySelector(%s); return !!e && !e.disabled;})()" % json.dumps(step["waitEnabled"]),
-                          step.get("waitEnabledSec", 60), "enabled " + step["waitEnabled"])
-            record(f"waitEnabled {step['name']}", "PASS" if ok else "UNDECIDED", f"{step['waitEnabled']} enabled={bool(ok)} (tiles/network may gate this)")
-        for c in step.get("clicks", []):
-            r = click(cdp, c[0], c[2] if len(c) > 2 else False)
-            record(f"click {step['name']}", "INFO", f"{c[0]} -> {r}")
-            time.sleep(c[1] if len(c) > 1 else 1)
-        if step.get("click"):
-            r = click(cdp, step["click"], step.get("ifVisible", False))
-            record(f"click {step['name']}", "INFO" if step.get("ifVisible") else ("PASS" if str(r).startswith("clicked") else "FAIL"),
-                   f"{step['click']} -> {r}")
-        time.sleep(step.get("wait", 3))
-        if step.get("banner"):
-            st = judge_banner(cdp, step)
-        else:
-            st = cdp.ev(STATE_JS)
-            if step.get("banner") is False:
-                record(f"banner state {step['name']}", "INFO", f"vars={st.get('vars')} events={st.get('bannerEvents')} body={st.get('bodyClass')}")
-        shot(step.get("shot", f"{i:02d}-{step['name']}.png"))
-        record(f"state {step['name']}", "INFO", json.dumps({k: st.get(k) for k in ("lang","innerHeight","bodyClass","vars","extra","text","jsErrors")}, ensure_ascii=False))
-        if step.get("music"): judge_music(cdp, step["name"])
+    else:
+        record("age gate absent (by design)", "PASS" if not st.get("ageGate") else "FAIL",
+               "ageGate present=%s" % st.get("ageGate"))
+    time.sleep(3)
     st = cdp.ev(STATE_JS)
-    errs = st.get("jsErrors") or []
-    record("js errors during drive", "FAIL" if errs else "PASS", errs[:10] or "none")
-    record("still alive", "PASS" if pid() else "FAIL", f"pid={pid()}")
-    open(os.path.join(OUT, "dumpsys-activity-top.txt"), "w").write(shell("dumpsys activity top", timeout=60)[:120000])
+    text = st.get("visibleText") or ""
+    ok = str(st.get("navigatorLanguage") or "").lower().startswith("ja") and bool(JA.search(text))
+    record("japanese device opens in japanese (no language tap)", "PASS" if ok else "FAIL",
+           "nav=%s lang=%s title=%r text=%r" % (st.get("navigatorLanguage"), st.get("lang"), st.get("docTitle"), text[:240]))
+    scen = CFG["scenario"]
+    if scen == "starry": scenario_starry(cdp)
+    elif scen == "truck": scenario_truck(cdp)
+    elif scen == "ouchi": scenario_ouchi(cdp)
+    else: record("scenario", "FAIL", "unknown " + scen)
+    st = cdp.ev(STATE_JS)
+    record("js errors during drive", "FAIL" if st.get("jsErrors") else "PASS", st.get("jsErrors") or "none")
+    record("still alive", "PASS" if pid() else "FAIL", "pid=%s" % pid())
+    open(os.path.join(OUT, "dumpsys-activity-top.txt"), "w").write(shell("dumpsys activity top", timeout=60)[:60000])
     finish()
 
 def finish():
-    try: log = adb("logcat", "-d", "-v", "time", "-t", "6000", timeout=60)
-    except Exception as e: log = f"logcat unavailable: {e}"
+    try: screenshot("99-final.png")
+    except Exception: pass
+    _monitor_stop.set()
+    log = adb("logcat", "-d", "-v", "time", timeout=30)
     open(os.path.join(OUT, "logcat.txt"), "w").write(log)
-    interesting = [ln for ln in log.splitlines() if re.search(r"FATAL EXCEPTION|AndroidRuntime|chromium.*(ERROR|CONSOLE)|Ads|AdMob|MediaPlayer|Capacitor|esri|arcgisonline", ln, re.I)]
-    open(os.path.join(OUT, "logcat-interesting.txt"), "w").write("\n".join(interesting[-500:]))
+    if _logcat_proc is not None:
+        _logcat_proc.terminate()
+        try: _logcat_proc.wait(timeout=5)
+        except Exception: _logcat_proc.kill()
+    stream = ""
+    sp = os.path.join(OUT, "logcat-stream.txt")
+    if os.path.exists(sp): stream = open(sp, errors="replace").read()
+    src = "dump"
+    if len(stream) > len(log): log, src = stream, "stream"
+    stage("logcat analysed from %s (%d bytes)" % (src, len(log)))
+    interesting = [ln for ln in log.splitlines() if re.search(
+        r"FATAL EXCEPTION|AndroidRuntime|chromium|CONSOLE|Ads|AdMob|MediaPlayer|Capacitor|ANR|am_anr", ln)]
+    open(os.path.join(OUT, "logcat-interesting.txt"), "w").write("\n".join(interesting[-800:]))
     fatal = [ln for ln in log.splitlines() if "FATAL EXCEPTION" in ln]
-    record("logcat fatal", "FAIL" if fatal else "PASS", fatal[:3] or "none")
+    if not log.strip():
+        record("logcat fatal", "SKIP", "logcat empty (dump and stream) - unjudged")
+    else:
+        record("logcat fatal", "FAIL" if fatal else "PASS", "src=%s %s" % (src, fatal[:3] or "none"))
     console_err = [ln for ln in log.splitlines() if "CONSOLE" in ln and re.search(r"error|Error|Uncaught", ln)]
-    record("logcat console errors", "INFO", f"{len(console_err)}: {console_err[:5]}")
-    tile = [ln for ln in log.splitlines() if re.search(r"arcgisonline|esri", ln, re.I)]
-    if tile: record("tile network lines", "INFO", f"{len(tile)}: {tile[:5]}")
+    record("logcat console errors", "INFO", "%d lines: %s" % (len(console_err), console_err[:3]))
     json.dump({"config": CFG, "results": results}, open(os.path.join(OUT, "report.json"), "w"), ensure_ascii=False, indent=2)
-    lines = [f"# Emulator check — {CFG['title']}", ""] + [f"- **{r['status']}** {r['check']} — {r['detail']}" for r in results]
+    lines = ["# Emulator check - " + CFG["title"], ""]
+    for r in results: lines.append("- **%s** %s - %s" % (r["status"], r["check"], r["detail"]))
     open(os.path.join(OUT, "report.md"), "w").write("\n".join(lines) + "\n")
     fails = [r for r in results if r["status"] == "FAIL"]
-    print(f"\n{len(results)} checks, {len(fails)} FAIL", flush=True)
+    print("\n%d checks, %d FAIL" % (len(results), len(fails)), flush=True)
     sys.exit(1 if fails else 0)
 
 if __name__ == "__main__":

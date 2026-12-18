@@ -19,12 +19,16 @@ concurrency:
 jobs:
   android-emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     env:
       CHECK_OUT: emulator-out
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
       - uses: actions/checkout@v4
+
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL; df -h / | tail -1
 
       - name: Prepare output
         run: |
@@ -105,11 +109,11 @@ jobs:
           hw.lcd.density=420
           hw.ramSize=4096
           hw.cpu.ncore=4
-          disk.dataPartition.size=6144M
+          disk.dataPartition.size=3072M
           hw.keyboard=yes
           EOF
             nohup emulator -avd mizu -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -noaudio -camera-back none -camera-front none -netdelay none -netspeed full -prop persist.sys.language=ja -prop persist.sys.country=JP -prop persist.sys.locale=ja-JP > emulator-out/emulator.log 2>&1 &
-            adb wait-for-device
+            timeout 300 adb wait-for-device
             for i in $(seq 1 90); do
               B=$(adb shell getprop sys.boot_completed | tr -d '\r')
               echo "boot $i: $B"
@@ -124,7 +128,7 @@ jobs:
             # empty, navigator.language=en-US). Set the system locale
             # as root and restart the framework, then wait for boot.
             adb root || true
-            adb wait-for-device
+            timeout 300 adb wait-for-device
             adb shell setprop persist.sys.locale ja-JP
             adb shell setprop persist.sys.language ja
             adb shell setprop persist.sys.country JP
@@ -167,6 +171,7 @@ jobs:
           date -u +%FT%TZ > emulator-out/finished.txt
           echo "build=${{ steps.build.outcome }} check=${{ steps.check.outcome }}" >> emulator-out/finished.txt
           # keep the results branch small
+          if [ -f emulator-out/logcat-stream.txt ] && [ "$(stat -c%s emulator-out/logcat-stream.txt)" -gt 10485760 ]; then { head -n 2000 emulator-out/logcat-stream.txt; echo "... trimmed ..."; tail -n 30000 emulator-out/logcat-stream.txt; } > /tmp/ls.txt && mv /tmp/ls.txt emulator-out/logcat-stream.txt; fi
           for f in emulator-out/*.log emulator-out/logcat.txt; do
             [ -f "$f" ] && tail -n 1500 "$f" > "$f.tail" && mv "$f.tail" "$f"
           done
