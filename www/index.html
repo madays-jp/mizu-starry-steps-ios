@@ -5102,11 +5102,17 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
         var cb = retCode; adMode = ''; retCode = null; adBusy = false;
         if (cb) cb();
       };
-      if (window.MizuAds && window.MizuAds.showInterstitialNow) {
-        window.MizuAds.showInterstitialNow(finish);
-      } else {
-        finish();
-      }
+      // No stock / child / not ready: return false so the caller
+      // (tryOfflineInterstitial) restores the persisted credit --
+      // that single owed show is carried to a later clear exit
+      // instead of being consumed (2026-12-18 standard). The
+      // unavailable path calls its callback synchronously, so that
+      // one call is suppressed and the caller navigates instead.
+      if (!(window.MizuAds && window.MizuAds.showInterstitialNow)) { adBusy = false; adMode = ''; retCode = null; return false; }
+      var sync = true;
+      var started = window.MizuAds.showInterstitialNow(function () { if (!sync) finish(); });
+      sync = false;
+      if (!started) { adBusy = false; adMode = ''; retCode = null; return false; }
       return true;
     }
     if (kind === 'reward') {
