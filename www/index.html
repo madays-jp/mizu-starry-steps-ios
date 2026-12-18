@@ -5181,4 +5181,29 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
  }catch(e){}
 })();
 </script>
+
+<!-- In-app privacy policy link (2026-12-18 bug hunt round 3). This title had
+     no way to reach its privacy policy from inside the app (21 titles had the
+     same gap; Google Play can ask for an in-app link as well as the listing
+     one when an ad SDK is present). One small link to this title's own policy
+     page, placed with the existing credits dialog UI so it
+     never sits on the play field or under the banner. Same target=_blank form
+     the nine titles that already had the link use. -->
+<style>
+.mizu-privacy-row{position:relative;z-index:2;text-align:center;margin:5px auto 8px;padding:0 8px}
+.mizu-privacy-row a{display:inline-block;padding:7px 13px;font-size:12.5px;font-weight:700;line-height:1.35;color:#2c4a63;background:rgba(255,255,255,.92);border:1px solid rgba(44,74,99,.38);border-radius:999px;text-decoration:underline;text-underline-offset:2px}
+</style>
+<script>
+(function(){try{
+  function put(){
+    if(document.querySelector('.mizu-privacy-row'))return true;
+    var t=document.querySelector('#music-credits .credit-body'); if(!t||!t.parentNode)return false;
+    var row=document.createElement('p'); row.className='mizu-privacy-row';
+    row.innerHTML='<a href="https://madays-jp.github.io/mizu-starpath/privacy/starry-steps.html" target="_blank" rel="noopener">プライバシーポリシー</a>';
+    t.insertBefore(row,t.firstChild);
+    return true;
+  }
+  if(!put()){var n=0,iv=setInterval(function(){if(put()||++n>20)clearInterval(iv);},300);}
+}catch(e){}})();
+</script>
 </body></html>
