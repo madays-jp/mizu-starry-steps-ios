@@ -1,3 +1,5 @@
 /* NSUserTrackingUsageDescription was removed on 2026-12-14 together with the
    ad-related keys in Info.plist (no-ads v1.0; AdMob SDK not linked).
    Restore this entry when ads are enabled in a later version. */
+
+"NSUserTrackingUsageDescription" = "Your data will be used to show you ads that are more relevant to you and to measure how ads perform.";

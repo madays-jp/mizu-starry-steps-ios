@@ -4,3 +4,6 @@
 
 /* Home-screen name follows the device language (2026-12-17 language-hole sweep). */
 "CFBundleDisplayName" = "ミズーと星色ステップ";
+
+/* ATT prompt text (Japanese). Ads are enabled; the strings entry had been left removed (round3 native audit 2026-12-18). */
+"NSUserTrackingUsageDescription" = "あなたに合った広告を表示し、広告の効果を測定するために、データを使用します。";
