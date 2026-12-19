@@ -4314,7 +4314,9 @@ function readOfflineAdSchedule(){
  // display only, never translate duplicate/unknown returns into songs.
  const last=Math.max(adTimestamp(r?.last),adTimestamp(legacy?.last));
  const seen=Array.isArray(r?.seen)?[...new Set(r.seen.filter(s=>countableAdSongs.has(s)))].slice(0,AD_REQUIRED_SONGS):[];
- return {seen,last,clears:Number.isSafeInteger(r?.clears)&&r.clears>0?r.clears:0,owed:r?.owed===true}
+ // clears/owed from the short-lived 2026-12-19 clear-count build (never
+ // submitted) are ignored: seen (<=3 distinct songs) is the only credit.
+ return {seen,last}
 }
 let offlineAdStatus=readOfflineAdSchedule(),lastMockAdMonotonic=-Infinity;
 function writeOfflineAdSchedule(next){
@@ -4354,30 +4356,43 @@ offlineAdDialog.addEventListener('close',()=>{
  else if(was==='reward'&&collectionDialog.open&&!$('#get-helper').disabled)$('#get-helper').focus()
 });
 function tryOfflineInterstitial(go){
- /* 2026-12-19 standard cadence (replaces "3 different non-tutorial
-    songs", which the big next button never even reached):
-    - only on a clear exit (big next button, hall return, flip peek)
-    - every 3rd clear, counting clears of the 50 main songs including
-      the stage-1 tutorial; the app's very first clear never shows one
-      (it is counted)
-    - at least 60 s between shows; a due show blocked by the gap or by
-      no stock is owed exactly once (never stacked) and persisted
-    - confirmed children never get one */
- if(mode!=='done'||windowNo>=LONG||!passedNow())return false;
+ /* Cadence confirmed by the user 2026-12-19 ("different songs, 3 of
+    them, 60 s minimum gap" — practicing one song never earns an ad).
+    This restores the pre-3dd8eb9 agreement; the clear-count version in
+    between was a mistake and was never submitted. Kept from that
+    commit: every clear-exit route reaches here (the big next button
+    included), which the old code missed.
+    - only on a clear exit (big next button, hall return, flip peek);
+      entering, playing, retries and MAX/bonus routes cannot drive it
+    - counts DISTINCT main songs only: re-clearing the same song adds
+      nothing, study/practice runs and the tutorial stages 1-3 are
+      not counted at all (adSongIds excludes them), so the app's very
+      first clear can never show one either
+    - at 3 distinct songs one show is due; at least 60 s between shows
+      (now-last >= 60000, persisted, plus a monotonic in-session
+      guard). Blocked by the gap or by no stock, the 3-song credit
+      stays persisted as exactly one owed show — it never stacks
+      (seen is capped at 3) and a restart cannot show it twice (the
+      credit is cleared and last stamped before display)
+    - confirmed children never get one and accumulate no credit */
+ const song=adSongIds.get(windowNo);
+ if(mode!=='done'||study||!song||!passedNow())return false;
+ if(window.MizuAgeGate&&window.MizuAgeGate.interstitialBlocked&&window.MizuAgeGate.interstitialBlocked())return false;
  if(adBusy||offlineAdDialog.open||turnAt===lastReturnStamp)return true;
  lastReturnStamp=turnAt;
  const saved=readOfflineAdSchedule();
- const clears=(saved.clears||0)+1;
- let owed=!!saved.owed||clears%AD_REQUIRED_SONGS===0;
+ const seen=saved.seen.length<AD_REQUIRED_SONGS&&!saved.seen.includes(song)?[...saved.seen,song]:saved.seen;
  const now=Date.now(),elapsed=performance.now()-lastMockAdMonotonic;
  const freshClock=adTimestamp(now)&&(!saved.last||now-saved.last>=AD_MIN_GAP_MS)&&elapsed>=AD_MIN_GAP_MS;
- const child=!!(window.MizuAgeGate&&window.MizuAgeGate.interstitialBlocked&&window.MizuAgeGate.interstitialBlocked());
- const progress={seen:saved.seen,last:saved.last,clears,owed:child?false:owed};
- if(child||clears===1||!owed||!freshClock){
+ const progress={seen,last:saved.last};
+ if(seen.length<AD_REQUIRED_SONGS||!freshClock){
   writeOfflineAdSchedule(progress);
   return false
  }
- if(!writeOfflineAdSchedule({seen:saved.seen,last:now,clears,owed:false}))return false;
+ // Reserve atomically before opening. A failed storage write means no
+ // display; a blocked/no-stock dialog restores the credit instead of
+ // consuming it.
+ if(!writeOfflineAdSchedule({seen:[],last:now}))return false;
  if(!showOfflineAd('interstitial',go)){writeOfflineAdSchedule(progress);return false}
  lastMockAdMonotonic=performance.now();
  return true
@@ -4624,11 +4639,13 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
 <!-- ===== END STORE DIFF: age gate ===== -->
 <!-- ================================================================
   STORE DIFF (app build only): AdMob interstitial ads.
-  Shown only when the player leaves the clear panel via #nextBtn
-  (the clear-exit path), under the standard frequency caps: at most
-  once per 3 clears and at most once per 3 minutes; the session's
-  first clear never shows one. Load/show failures always fall
-  through to the game's own proceed action.
+  Shown only on a clear exit (big next button, hall return, flip
+  peek) when the game's own cadence says one is due: 3 DIFFERENT
+  main songs cleared (same-song re-clears, practice and tutorial
+  stages 1-3 never count), at least 60 seconds between shows,
+  never for confirmed children. See tryOfflineInterstitial for the
+  exact rule; this block only displays. Load/show failures always
+  fall through to the game's own proceed action.
   ================================================================ -->
 <script>
 (function () {
