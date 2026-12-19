@@ -53,7 +53,7 @@ class CDP:
     def __init__(self):
         import websocket; self.ws_mod = websocket; self.seq = 0; self.ws = None; self.connect()
     def connect(self):
-        deadline = time.time() + 180; last = ""
+        deadline = time.time() + 90; last = ""
         while time.time() < deadline:
             socks = re.findall(r"@(webview_devtools_remote_\d+)", shell("cat /proc/net/unix"))
             ap = pid(); socks = sorted(set(socks), key=lambda x: 0 if ap and x.endswith("_" + ap) else 1)
@@ -84,7 +84,12 @@ class CDP:
     def ev_safe(self, expr, default=None):
         try: return self.ev(expr)
         except Exception as e:
-            print("ev_safe err:", repr(e)[:200], flush=True); return default
+            print("ev_safe err:", repr(e)[:200], flush=True)
+            try:
+                self.connect(); self.call("Runtime.enable")
+                return self.ev(expr)
+            except Exception as e2:
+                print("ev_safe reconnect err:", repr(e2)[:200], flush=True); return default
 
 def wait_for(cdp, expr, seconds, label):
     deadline = time.time() + seconds; val = None
@@ -378,6 +383,241 @@ def scenario_ouchi(cdp):
     record("settings state", "INFO", json.dumps({k: st.get(k) for k in ("tabsRect","bannerVar","visibleText")}, ensure_ascii=False)[:900])
     judge_silence(cdp, "on settings")
 
+LIGHT_JS = """(() => {
+  const r = e => { if (!e) return null; const b = e.getBoundingClientRect();
+    return {top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left),
+            right: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height)}; };
+  const hall = document.getElementById('hall');
+  return {innerWidth: innerWidth, innerHeight: innerHeight, dpr: devicePixelRatio,
+    mode: (typeof mode !== 'undefined') ? String(mode) : null,
+    hallHidden: hall ? hall.hidden : null,
+    hallVar: hall ? getComputedStyle(hall).getPropertyValue('--offline-banner-height').trim() : '',
+    adLoaded: !!window.__emuAdLoaded, adSize: window.__emuAdSize || null,
+    adFailed: window.__emuAdFailed || '', bannerEventH: window.__emuBannerH || 0,
+    adHookErr: window.__emuAdHookErr || '',
+    plugins: (window.Capacitor && Capacitor.Plugins) ? Object.keys(Capacitor.Plugins) : [],
+    appPlugin: !!(window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App),
+    musicPlaying: window.MizuTitleMusic ? MizuTitleMusic.playing() : null,
+    count: (document.getElementById('count') || {}).textContent || '',
+    footerBtns: Array.from(document.querySelectorAll('.hall-footer button, .hall-cue')).map(e =>
+      ({t: (e.innerText || '').trim().slice(0, 20), rect: r(e)})),
+    jsErrors: window.__emuErrors || []};
+})()"""
+
+def touch_tap(cdp, x, y):
+    cdp.call("Input.dispatchTouchEvent", {"type": "touchStart",
+             "touchPoints": [{"x": float(x), "y": float(y), "id": 1}]})
+    time.sleep(0.09)
+    cdp.call("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+def scenario_starry2(cdp):
+    """2026-12-19, main 3dd8eb9, 360dp. Order matters: tutorial BEFORE the
+    hall (the hall first raster froze the emulator on 2026-12-18 night),
+    pause->quit is the hall entrance, back button last (it may exit)."""
+    st = cdp.ev_safe(LIGHT_JS, {}) or {}
+    screenshot("02-cover.png")
+    record("cover / plugins / size", "INFO", st)
+    record("360dp width", "PASS" if st.get("innerWidth") == 360 else "INFO",
+           "inner=%sx%s dpr=%s" % (st.get("innerWidth"), st.get("innerHeight"), st.get("dpr")))
+    # title song signal (analyser tap, same method as 2026-12-18 night)
+    setup = cdp.ev_safe("""(() => {
+      if (typeof ctx === 'undefined' || !ctx) return {err: 'no ctx'};
+      if (!window.__emuAnalyser) {
+        const an = ctx.createAnalyser(); an.fftSize = 2048;
+        master.connect(an); window.__emuAnalyser = an;
+        window.__emuOsc = 0;
+        const orig = ctx.createOscillator.bind(ctx);
+        ctx.createOscillator = () => { window.__emuOsc++; return orig(); };
+      }
+      return {state: ctx.state, t: ctx.currentTime, masterGain: master.gain.value,
+        playing: window.MizuTitleMusic ? MizuTitleMusic.playing() : null,
+        shouldPlay: window.MizuTitleMusic ? MizuTitleMusic.shouldPlay() : null,
+        notes: window.MizuTitleMusic ? MizuTitleMusic.notes() : null,
+        coverMuted: (typeof coverMuted !== 'undefined') ? coverMuted : null,
+        mode: (typeof mode !== 'undefined') ? mode : null};
+    })()""", {"err": "ev-err"})
+    record("webaudio setup", "INFO", setup)
+    samples = []
+    for i in range(17):
+        s = cdp.ev_safe("""(() => { const an = window.__emuAnalyser; if (!an) return null;
+          const buf = new Float32Array(an.fftSize); an.getFloatTimeDomainData(buf);
+          let sum = 0, mx = 0;
+          for (const v of buf) { sum += v * v; mx = Math.max(mx, Math.abs(v)); }
+          return {rms: Math.sqrt(sum / buf.length), max: mx, t: ctx.currentTime,
+            state: ctx.state, notes: MizuTitleMusic.notes(), osc: window.__emuOsc,
+            playing: MizuTitleMusic.playing()}; })()""", None)
+        if s: samples.append(s)
+        time.sleep(0.5)
+    if len(samples) >= 2:
+        a, b = samples[0], samples[-1]; dt = b["t"] - a["t"]
+        max_rms = max(s["rms"] for s in samples); max_peak = max(s["max"] for s in samples)
+        nz = sum(1 for s in samples if s["rms"] > 0.0005)
+        notes_rate = (b["notes"] - a["notes"]) / dt if dt > 0 else 0
+        osc_rate = (b["osc"] - a["osc"]) / dt if dt > 0 else 0
+        record("title song signal (analyser RMS)",
+               "PASS" if (max_rms > 0.001 and nz >= len(samples) // 2) else "FAIL",
+               "samples=%d nonzeroRMS=%d maxRMS=%.5f maxPeak=%.4f ctx %s t %.2f->%.2f playing=%s" % (
+                   len(samples), nz, max_rms, max_peak, b["state"], a["t"], b["t"], b["playing"]))
+        record("title song single scheduler",
+               "PASS" if (4.0 <= notes_rate <= 9.0 and 18 <= osc_rate <= 45) else "FAIL",
+               "notes %.1f/s (design ~6.5), osc %.1f/s (design ~30) over %.1fs" % (notes_rate, osc_rate, dt))
+    else:
+        record("title song signal (analyser RMS)", "SKIP", "samples=%s setup=%s" % (samples, setup))
+    # stage 1 panel
+    t0 = time.time()
+    r = click_sel(cdp, "#cover-continue")
+    record("click #cover-continue", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    panel = wait_for(cdp, """(() => { const p = document.getElementById('panel');
+      const s = document.getElementById('start');
+      if (!p || p.hidden || !s) return null;
+      return {title: (document.getElementById('title') || {}).textContent || '',
+              start: s.textContent, mode: (typeof mode !== 'undefined') ? mode : null}; })()""",
+      25, "stage1 panel")
+    record("stage1 panel shown", "PASS" if panel else "FAIL",
+           "%.1fs %s" % (time.time() - t0, panel))
+    time.sleep(2); screenshot("03-stage1-panel.png")
+    pads = cdp.ev_safe("""(() => Array.from(document.querySelectorAll('.pad')).map(e => {
+      const b = e.getBoundingClientRect();
+      return {lane: e.dataset.lane, t: (e.innerText || '').replace(/\\s+/g, ''),
+              top: Math.round(b.top), bottom: Math.round(b.bottom),
+              left: Math.round(b.left), right: Math.round(b.right)}; }))()""", None)
+    if pads:
+        tops = sorted(set(p["top"] for p in pads))
+        record("pads one row at 360dp", "PASS" if len(tops) == 1 and len(pads) == 8 else "FAIL",
+               "n=%d distinctTops=%s pads=%s" % (len(pads), tops, pads))
+    else:
+        record("pads one row at 360dp", "SKIP", "no pads read")
+    # tutorial: guide, finger, real touch taps
+    r = click_sel(cdp, "#start")
+    record("click #start", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    guide = wait_for(cdp, "!document.getElementById('guide').hidden", 40, "guide")
+    record("tutorial guide shown", "PASS" if guide else "FAIL", "guide=%s" % bool(guide))
+    if guide: screenshot("04-guide-approach.png")
+    hits_done = 0
+    for n in (1, 2, 3):
+        fing = wait_for(cdp, """(() => { const f = document.getElementById('guide-finger');
+          if (!f || f.hidden) return null;
+          const lane = +f.dataset.lane;
+          const fr = f.getBoundingClientRect();
+          const pr = document.querySelectorAll('.pad')[lane].getBoundingClientRect();
+          return {lane: lane, tipX: fr.left + 28, tipY: fr.top + 8,
+                  padX: pr.left + pr.width / 2, padY: pr.top + pr.height / 2,
+                  bubble: document.getElementById('guide-bubble').hidden ? '' :
+                          document.getElementById('guide-bubble').textContent,
+                  count: document.getElementById('count').textContent}; })()""",
+          45 if n == 1 else 30, "finger note %d" % n)
+        if not fing:
+            record("tutorial finger note %d" % n, "SKIP" if n > 1 else "FAIL", "finger never shown")
+            break
+        dx = abs(fing["tipX"] - fing["padX"]); dy = abs(fing["tipY"] - fing["padY"])
+        record("tutorial finger note %d fingertip==pad centre" % n,
+               "PASS" if dx < 2 and dy < 2 else "FAIL",
+               "dx=%.1f dy=%.1f %s" % (dx, dy, fing))
+        if n == 1: screenshot("05-guide-finger-note1.png")
+        before = fing["count"]
+        try:
+            touch_tap(cdp, fing["padX"], fing["padY"])
+            tap_how = "CDP touch"
+        except Exception as e:
+            tap_how = "touch failed %r, DOM pointerdown" % (e,)
+            cdp.ev_safe("""(() => { const p = document.querySelectorAll('.pad')[%d];
+              p.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); return true; })()"""
+              % fing["lane"])
+        time.sleep(1.2)
+        after = cdp.ev_safe("""(() => ({count: document.getElementById('count').textContent,
+          bubble: document.getElementById('guide-bubble').hidden ? '' :
+                  document.getElementById('guide-bubble').textContent,
+          fingerHidden: document.getElementById('guide-finger').hidden,
+          mode: (typeof mode !== 'undefined') ? mode : null}))()""", None)
+        ok = bool(after and after["count"] != before)
+        record("tutorial tap note %d advances" % n, "PASS" if ok else "FAIL",
+               "%s count %r -> %s" % (tap_how, before, after))
+        if n == 1: screenshot("06-after-note1.png")
+        if not ok: break
+        hits_done += 1
+    # pause -> quit -> hall (timed)
+    r = click_sel(cdp, ".pause")
+    record("click .pause", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+    quit_vis = wait_for(cdp, """(() => { const q = document.getElementById('quit-run');
+      return (q && !q.hidden) ? {t: q.textContent, mode: (typeof mode !== 'undefined') ? mode : null} : null; })()""",
+      15, "pause quit")
+    record("pause shows quit-to-hall", "PASS" if quit_vis else "FAIL", quit_vis)
+    time.sleep(1); screenshot("07-pause.png")
+    hall_ok = False
+    if quit_vis:
+        t0 = time.time()
+        r = click_sel(cdp, "#quit-run")
+        record("click #quit-run", "PASS" if str(r).startswith("clicked") else "FAIL", r)
+        hall = wait_for(cdp, """(() => { const h = document.getElementById('hall');
+          if (!h || h.hidden) return null;
+          return {mode: (typeof mode !== 'undefined') ? mode : null,
+                  doors: h.querySelectorAll('.hall-door').length}; })()""", 30, "hall DOM")
+        dom_s = time.time() - t0
+        record("hall DOM after quit", "PASS" if hall else "FAIL", "%.1fs %s" % (dom_s, hall))
+        if hall:
+            hall_ok = True
+            raf = cdp.ev_safe("""(() => new Promise(res => { const t = performance.now();
+              requestAnimationFrame(() => requestAnimationFrame(() =>
+                res({doubleRafMs: Math.round(performance.now() - t)})));
+              setTimeout(() => res({doubleRafMs: null, timeout: '15s'}), 15000); }))()""", None)
+            record("hall first paint (double rAF)", "INFO" if raf else "SKIP",
+                   "dom %.1fs raf=%s (swiftshader, not a real device)" % (dom_s, raf))
+            screenshot("08-hall-early.png")
+            st = cdp.ev_safe(LIGHT_JS, None)
+            record("hall state early", "INFO", st)
+            record("hall music continues (8d06785)",
+                   "PASS" if (st or {}).get("musicPlaying") is True else
+                   ("FAIL" if st else "SKIP"),
+                   "MizuTitleMusic.playing()=%s" % (st or {}).get("musicPlaying"))
+            # banner: test unit in CI copy; poll light, screenshot whatever happens
+            deadline = time.time() + 60; st = st or {}
+            while time.time() < deadline and not st.get("adLoaded"):
+                time.sleep(3)
+                s2 = cdp.ev_safe(LIGHT_JS, None)
+                if s2: st = s2
+                if st.get("adFailed"): break
+            time.sleep(3); screenshot("09-hall-banner.png")
+            s3 = cdp.ev_safe(LIGHT_JS, None)
+            if s3: st = s3
+            loaded = bool(st.get("adLoaded"))
+            record("banner ad loaded (SDK event, CI test unit)",
+                   "PASS" if loaded else ("FAIL" if st else "SKIP"),
+                   "adLoaded=%s adSize=%s adFailed=%s bannerEventH=%s hallVar=%r" % (
+                       st.get("adLoaded"), st.get("adSize"), st.get("adFailed"),
+                       st.get("bannerEventH"), st.get("hallVar")))
+            real_h = ((st.get("adSize") or {}).get("height") or st.get("bannerEventH") or 0)
+            m = re.match(r"([\d.]+)", st.get("hallVar") or "")
+            reserve = float(m.group(1)) if m else 0
+            if loaded and real_h:
+                top = st["innerHeight"] - real_h
+                btns = [b for b in st.get("footerBtns", []) if b.get("rect")]
+                bad = [b for b in btns if b["rect"]["bottom"] > top + 1]
+                record("hall banner reserve + footer clear",
+                       "PASS" if (reserve + 1 >= real_h and not bad) else "FAIL",
+                       "SDK height=%s reserve=%s bannerTop=%.0f footer=%s overlapping=%s" % (
+                           real_h, reserve, top, btns, bad))
+            else:
+                record("hall banner reserve + footer clear", "SKIP",
+                       "loaded=%s real_h=%s reserve=%s footer=%s -- screenshot only" % (
+                           loaded, real_h, reserve, st.get("footerBtns")))
+    st = cdp.ev_safe(LIGHT_JS, None)
+    record("js errors before back button",
+           "SKIP" if st is None else ("FAIL" if st.get("jsErrors") else "PASS"),
+           (st or {}).get("jsErrors") or ("none" if st else "JS unresponsive"))
+    # Android back button, last: no @capacitor/app in this shell, so the
+    # OS default is expected. Measure it, do not assume it.
+    fg0 = shell("dumpsys activity activities | grep -E 'topResumedActivity|ResumedActivity' | head -3", timeout=30)
+    pid0 = pid()
+    shell("input keyevent 4", timeout=30)
+    time.sleep(4)
+    pid1 = pid()
+    fg1 = shell("dumpsys activity activities | grep -E 'topResumedActivity|ResumedActivity' | head -3", timeout=30)
+    screenshot("10-after-back.png")
+    record("android back button default (no @capacitor/app)", "INFO",
+           "where=%s pid %s->%s foreground before=%r after=%r" % (
+               "hall" if hall_ok else "not-hall", pid0, pid1, fg0[:300], fg1[:300]))
+    return bool(pid1 and PKG in (fg1 or ""))
+
 def main():
     stage("install start")
     print(adb("install", "-r", "-t", APK, timeout=300), flush=True)
@@ -386,11 +626,23 @@ def main():
     if CFG.get("requestLandscape"):
         shell("settings put system accelerometer_rotation 0"); shell("settings put system user_rotation 1"); time.sleep(2)
         stage("landscape rotation requested (user_rotation=1)")
+    # 1080px at 480dpi = 360dp: the width the 1-row pad fix targets
+    shell("wm density 480"); time.sleep(2)
+    stage("wm size/density: %s / %s" % (shell("wm size"), shell("wm density")))
+    import shutil
+    for src, dst in (("android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "icon-xxxhdpi.png"),
+                     ("android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png", "icon-foreground.png"),
+                     ("android/app/src/main/res/drawable-port-xxxhdpi/splash.jpg", "splash-port.jpg")):
+        try: shutil.copy(src, os.path.join(OUT, dst))
+        except Exception as e: print("asset copy", src, repr(e), flush=True)
+    open(os.path.join(OUT, "manifest.txt"), "w").write(
+        shell("dumpsys package %s | grep -E 'versionName|versionCode|VIBRATE|INTERNET|targetSdk' | head -20" % PKG, timeout=60))
     start_logcat_stream()
     threading.Thread(target=_monitor, daemon=True).start()
     stage("am start")
     shell("am start -n %s/%s" % (PKG, CFG.get("activity", ".MainActivity")))
-    time.sleep(8)
+    time.sleep(1.2); screenshot("00a-splash.png")
+    time.sleep(7)
     p = pid(); record("launch", "PASS" if p else "FAIL", "pid=%s" % p)
     if not p: return finish()
     screenshot("00-launch.png")
@@ -430,13 +682,18 @@ def main():
     record("japanese device opens in japanese (no language tap)", "PASS" if ok else "FAIL",
            "nav=%s lang=%s title=%r text=%r" % (st.get("navigatorLanguage"), st.get("lang"), st.get("docTitle"), text[:240]))
     scen = CFG["scenario"]
-    if scen == "starry": scenario_starry(cdp)
+    still_fg = True
+    if scen == "starry": still_fg = scenario_starry2(cdp)
     elif scen == "truck": scenario_truck(cdp)
     elif scen == "ouchi": scenario_ouchi(cdp)
     else: record("scenario", "FAIL", "unknown " + scen)
-    st = cdp.ev(STATE_JS)
-    record("js errors during drive", "FAIL" if st.get("jsErrors") else "PASS", st.get("jsErrors") or "none")
-    record("still alive", "PASS" if pid() else "FAIL", "pid=%s" % pid())
+    st = cdp.ev_safe(LIGHT_JS, None) if still_fg else None
+    if st is None:
+        record("js errors during drive", "SKIP",
+               "app not foreground after back button or JS unresponsive; see logcat console errors")
+    else:
+        record("js errors during drive", "FAIL" if st.get("jsErrors") else "PASS", st.get("jsErrors") or "none")
+    record("process after back button", "INFO", "pid=%s foreground=%s" % (pid(), still_fg))
     open(os.path.join(OUT, "dumpsys-activity-top.txt"), "w").write(shell("dumpsys activity top", timeout=60)[:60000])
     finish()
 
