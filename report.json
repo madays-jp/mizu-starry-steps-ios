@@ -1,0 +1,230 @@
+{
+  "config": {
+    "title": "Starry Steps (group C)",
+    "package": "jp.madays.starrysteps",
+    "activity": ".MainActivity",
+    "scenario": "starry",
+    "ageGate": true,
+    "bannerCssVar": null,
+    "bannerReserveFrom": "hall",
+    "bgmAssetIds": []
+  },
+  "results": [
+    {
+      "check": "launch",
+      "status": "PASS",
+      "detail": "pid=5346",
+      "at": "07:06:01.799Z +12.7s"
+    },
+    {
+      "check": "first launch state",
+      "status": "INFO",
+      "detail": "{\"href\": \"https://localhost/\", \"lang\": \"ja\", \"navigatorLanguage\": \"ja-JP\", \"docTitle\": \"ミズーと星色ステップ｜みんなの50曲\", \"innerWidth\": 360, \"innerHeight\": 752, \"devicePixelRatio\": 3, \"ageGate\": true, \"bannerVar\": \"\", \"hallVar\": \"66px\", \"hallHidden\": true, \"tabsRect\": null, \"bannerEventH\": 0, \"adLoaded\": false, \"adSize\": null, \"adFailed\": \"\", \"mizuBannerState\": null, \"h1\": [\"きらきら星\", \"まどを えらぶ\", \"50曲をきく\", \"星あつめ\", \"特別ゲキムズ曲\", \"ミズーと\\n星色ステップ\"], \"visibleText\": \"MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム 生年月日を入力してください 広告の表示方法を決めるための確認です。生年月日そのものは保存されず、生まれた年と判定結果だけがこの端末に保存されます。 年（西暦） 月 月 1 2 3 4 5 6 7 8 9 10 11 12 日 日 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 決定\", \"interactive\": [{\"id\": \"\", \"t\": \"ド\\nL\", \"top\": 633, \"bottom\": 715, \"left\": 7, \"right\": 49, \"pos\": \"\"}, {\"id\": \"\", \"t\": \"レ\\nR\", \"top\": 633, \"bottom\": 715, \"left\": 51, \"right\": 92, \"pos\": \"\"}, {\"id\": \"\", \"t\": \"ミ\\nL\", \"top\": 633, \"bottom\": 715, \"left\": 94, \"right\": 136, \"pos\": \"\"}, {\"id\": \"\", \"t\": \"ファ\\nR\", \"top\": 633, \"bottom\": 715, \"left\": 138, \"rig",
+      "at": "07:06:09.309Z +20.2s"
+    },
+    {
+      "check": "age gate on first launch",
+      "status": "PASS",
+      "detail": "present=True",
+      "at": "07:06:09.310Z +20.2s"
+    },
+    {
+      "check": "age gate passable",
+      "status": "PASS",
+      "detail": "",
+      "at": "07:06:09.404Z +20.3s"
+    },
+    {
+      "check": "japanese device opens in japanese (no language tap)",
+      "status": "PASS",
+      "detail": "nav=ja-JP lang=ja title='ミズーと星色ステップ｜みんなの50曲' text='MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム'",
+      "at": "07:06:12.413Z +23.3s"
+    },
+    {
+      "check": "cover / plugins / size",
+      "status": "INFO",
+      "detail": "{'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'cover', 'hallHidden': True, 'hallVar': '66px', 'adLoaded': False, 'adSize': None, 'adFailed': '', 'bannerEventH': 0, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '0 / 7', 'footerBtns': [{'t': '◇', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '‹\\u3000もどる', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '全曲・ボス曲\\u3000↗', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}], 'jsErrors': []}",
+      "at": "07:06:14.612Z +25.5s"
+    },
+    {
+      "check": "360dp width",
+      "status": "PASS",
+      "detail": "inner=360x752 dpr=3",
+      "at": "07:06:14.612Z +25.5s"
+    },
+    {
+      "check": "webaudio setup",
+      "status": "INFO",
+      "detail": "{'state': 'running', 't': 5.285333333333333, 'masterGain': 0.6100000143051147, 'playing': True, 'shouldPlay': True, 'notes': 48, 'coverMuted': False, 'mode': 'cover'}",
+      "at": "07:06:14.646Z +25.5s"
+    },
+    {
+      "check": "title song signal (analyser RMS)",
+      "status": "PASS",
+      "detail": "samples=17 nonzeroRMS=17 maxRMS=0.06764 maxPeak=0.1655 ctx running t 5.36->13.53 playing=True",
+      "at": "07:06:23.456Z +34.3s"
+    },
+    {
+      "check": "title song single scheduler",
+      "status": "PASS",
+      "detail": "notes 5.9/s (design ~6.5), osc 27.4/s (design ~30) over 8.2s",
+      "at": "07:06:23.456Z +34.3s"
+    },
+    {
+      "check": "click #cover-continue",
+      "status": "PASS",
+      "detail": "clicked 259x50@588",
+      "at": "07:06:23.458Z +34.3s"
+    },
+    {
+      "check": "stage1 panel shown",
+      "status": "PASS",
+      "detail": "0.0s {'title': 'きらきら星', 'start': '▶\\u3000あそぶ', 'mode': 'menu'}",
+      "at": "07:06:23.466Z +34.3s"
+    },
+    {
+      "check": "pads one row at 360dp",
+      "status": "PASS",
+      "detail": "n=8 distinctTops=[633] pads=[{'lane': '0', 't': 'ドL', 'top': 633, 'bottom': 715, 'left': 7, 'right': 49}, {'lane': '1', 't': 'レR', 'top': 633, 'bottom': 715, 'left': 51, 'right': 92}, {'lane': '2', 't': 'ミL', 'top': 633, 'bottom': 715, 'left': 94, 'right': 136}, {'lane': '3', 't': 'ファR', 'top': 633, 'bottom': 715, 'left': 138, 'right': 179}, {'lane': '4', 't': 'ソL', 'top': 633, 'bottom': 715, 'left': 181, 'right': 222}, {'lane': '5', 't': 'ラR', 'top': 633, 'bottom': 715, 'left': 224, 'right': 266}, {'lane': '6', 't': 'シL', 'top': 633, 'bottom': 715, 'left': 268, 'right': 309}, {'lane': '7', 't': 'ド↑R', 'top': 633, 'bottom': 715, 'left': 311, 'right': 353}]",
+      "at": "07:06:29.360Z +40.2s"
+    },
+    {
+      "check": "click #start",
+      "status": "PASS",
+      "detail": "clicked 281x37@387",
+      "at": "07:06:29.451Z +40.3s"
+    },
+    {
+      "check": "tutorial guide shown",
+      "status": "PASS",
+      "detail": "guide=True",
+      "at": "07:06:31.461Z +42.3s"
+    },
+    {
+      "check": "tutorial finger note 1 fingertip==pad centre",
+      "status": "PASS",
+      "detail": "dx=0.0 dy=0.0 {'lane': 0, 'tipX': 27.984375, 'tipY': 674.1666870117188, 'padX': 27.984375, 'padY': 674.1692924499512, 'bubble': '『ド』が線にきたよ\\n下の『ド』をおして！', 'count': '0 / 7'}",
+      "at": "07:06:35.355Z +46.2s"
+    },
+    {
+      "check": "tutorial tap note 1 advances",
+      "status": "PASS",
+      "detail": "CDP touch count '0 / 7' -> {'count': '2 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}",
+      "at": "07:06:41.982Z +52.9s"
+    },
+    {
+      "check": "tutorial finger note 2 fingertip==pad centre",
+      "status": "PASS",
+      "detail": "dx=0.0 dy=0.0 {'lane': 4, 'tipX': 201.86459350585938, 'tipY': 674.1666870117188, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '2 / 7'}",
+      "at": "07:06:45.635Z +56.5s"
+    },
+    {
+      "check": "tutorial tap note 2 advances",
+      "status": "PASS",
+      "detail": "CDP touch count '2 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}",
+      "at": "07:06:48.488Z +59.4s"
+    },
+    {
+      "check": "tutorial finger note 3 fingertip==pad centre",
+      "status": "FAIL",
+      "detail": "dx=173.9 dy=666.2 {'lane': 4, 'tipX': 28, 'tipY': 8, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '4 / 7'}",
+      "at": "07:06:48.875Z +59.8s"
+    },
+    {
+      "check": "tutorial tap note 3 advances",
+      "status": "FAIL",
+      "detail": "CDP touch count '4 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}",
+      "at": "07:06:51.126Z +62.0s"
+    },
+    {
+      "check": "click .pause",
+      "status": "PASS",
+      "detail": "clicked 35x35@15",
+      "at": "07:06:51.293Z +62.2s"
+    },
+    {
+      "check": "pause shows quit-to-hall",
+      "status": "PASS",
+      "detail": "{'t': '←\\u3000やめて 回廊へ', 'mode': 'hold'}",
+      "at": "07:06:51.676Z +62.6s"
+    },
+    {
+      "check": "click #quit-run",
+      "status": "PASS",
+      "detail": "clicked 281x37@437",
+      "at": "07:06:56.129Z +67.0s"
+    },
+    {
+      "check": "hall DOM after quit",
+      "status": "PASS",
+      "detail": "9.4s {'mode': 'hall', 'doors': 6}",
+      "at": "07:07:05.073Z +76.0s"
+    },
+    {
+      "check": "hall first paint (double rAF)",
+      "status": "INFO",
+      "detail": "dom 9.4s raf={'doubleRafMs': 67} (swiftshader, not a real device)",
+      "at": "07:07:05.323Z +76.2s"
+    },
+    {
+      "check": "hall state early",
+      "status": "INFO",
+      "detail": "{'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'hall', 'hallHidden': False, 'hallVar': '66px', 'adLoaded': True, 'adSize': {'width': 320, 'height': 50}, 'adFailed': '', 'bannerEventH': 50, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '4 / 7', 'footerBtns': [{'t': '◇\\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}], 'jsErrors': []}",
+      "at": "07:07:06.978Z +77.9s"
+    },
+    {
+      "check": "hall music continues (8d06785)",
+      "status": "PASS",
+      "detail": "MizuTitleMusic.playing()=True",
+      "at": "07:07:06.978Z +77.9s"
+    },
+    {
+      "check": "banner ad loaded (SDK event, CI test unit)",
+      "status": "PASS",
+      "detail": "adLoaded=True adSize={'width': 320, 'height': 50} adFailed= bannerEventH=50 hallVar='66px'",
+      "at": "07:07:11.117Z +82.0s"
+    },
+    {
+      "check": "hall banner reserve + footer clear",
+      "status": "PASS",
+      "detail": "SDK height=50 reserve=66.0 bannerTop=702 footer=[{'t': '◇\\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}] overlapping=[]",
+      "at": "07:07:11.117Z +82.0s"
+    },
+    {
+      "check": "js errors before back button",
+      "status": "PASS",
+      "detail": "none",
+      "at": "07:07:11.119Z +82.0s"
+    },
+    {
+      "check": "android back button default (no @capacitor/app)",
+      "status": "INFO",
+      "detail": "where=hall pid 5346->5346 foreground before='topResumedActivity=ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}\\n  ResumedActivity: ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}' after='topResumedActivity=ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}\\n  ResumedActivity: ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}'",
+      "at": "07:07:16.776Z +87.7s"
+    },
+    {
+      "check": "js errors during drive",
+      "status": "SKIP",
+      "detail": "app not foreground after back button or JS unresponsive; see logcat console errors",
+      "at": "07:07:16.776Z +87.7s"
+    },
+    {
+      "check": "process after back button",
+      "status": "INFO",
+      "detail": "pid=5346 foreground=False",
+      "at": "07:07:16.794Z +87.7s"
+    },
+    {
+      "check": "logcat fatal",
+      "status": "PASS",
+      "detail": "src=stream none",
+      "at": "07:07:18.565Z +89.4s"
+    },
+    {
+      "check": "logcat console errors",
+      "status": "INFO",
+      "detail": "0 lines: []",
+      "at": "07:07:18.571Z +89.5s"
+    }
+  ]
+}

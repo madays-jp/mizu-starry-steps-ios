@@ -1,0 +1,244 @@
++ SDK=/usr/local/lib/android/sdk
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/opt/hostedtoolcache/node/22.24.0/x64/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/opt/hostedtoolcache/node/22.24.0/x64/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ pip install --quiet websocket-client
++ export ANDROID_USER_HOME=/home/runner/.android
++ ANDROID_USER_HOME=/home/runner/.android
++ mkdir -p /home/runner/.android/avd
++ echo no
++ avdmanager create avd -n mizu -k 'system-images;android-35;google_apis;x86_64' --force
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Do you wish to create a custom hardware profile? [no] ++ find /home/runner -path '*mizu.avd/config.ini'
+++ head -n 1
++ CFG=/home/runner/.android/avd/mizu.avd/config.ini
++ echo 'AVD config: /home/runner/.android/avd/mizu.avd/config.ini'
+AVD config: /home/runner/.android/avd/mizu.avd/config.ini
++ avdmanager list avd
++ head -n 20
+Available Android Virtual Devices:
+    Name: mizu
+    Path: /home/runner/.android/avd/mizu.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 15.0 ("VanillaIceCream") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
++ cat
++ timeout 300 adb wait-for-device
++ nohup emulator -avd mizu -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -noaudio -camera-back none -camera-front none -netdelay none -netspeed full -prop persist.sys.language=ja -prop persist.sys.country=JP -prop persist.sys.locale=ja-JP
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+++ seq 1 90
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 1: '
+boot 1: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 2: '
+boot 2: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 3: '
+boot 3: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 4: '
+boot 4: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 5: '
+boot 5: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=1
++ echo 'boot 6: 1'
+boot 6: 1
++ '[' 1 = 1 ']'
++ break
++ adb shell getprop ro.build.version.release
+15
++ adb shell getprop persist.sys.locale
+
++ adb shell getprop persist.sys.language
+
++ adb shell settings get system system_locales
+null
++ adb root
++ timeout 300 adb wait-for-device
++ adb shell setprop persist.sys.locale ja-JP
++ adb shell setprop persist.sys.language ja
++ adb shell setprop persist.sys.country JP
++ adb shell settings put system system_locales ja-JP
++ adb shell settings put global hide_error_dialogs 1
++ adb shell setprop sys.boot_completed 0
++ adb shell stop
++ adb shell start
+++ seq 1 60
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 1: 0'
+reboot 1: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ B=0
++ echo 'reboot 2: 0'
+reboot 2: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 3: 0'
+reboot 3: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ B=0
++ echo 'reboot 4: 0'
+reboot 4: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 5: 0'
+reboot 5: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 6: 0'
+reboot 6: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 7: 0'
+reboot 7: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=1
++ echo 'reboot 8: 1'
+reboot 8: 1
++ '[' 1 = 1 ']'
++ break
++ adb shell getprop persist.sys.locale
+ja-JP
++ adb shell settings get system system_locales
+null
++ adb shell wm size
+Physical size: 1080x2400
++ adb shell wm density
+Physical density: 420
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put global hide_error_dialogs 1
++ adb shell input keyevent 82
++ sleep 15
++ adb shell input keyevent 4
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
+Broadcasting: Intent { act=android.intent.action.CLOSE_SYSTEM_DIALOGS flg=0x400000 }
+Broadcast completed: result=0
++ sleep 5
++ adb shell input keyevent 4
++ sleep 5
++ python3 tools/emulator-check/check.py android/app/build/outputs/apk/debug/app-debug.apk
+STAGE 07:05:49.117Z +0.0s  install start
+Performing Streamed Install
+Success
+
+STAGE 07:05:49.778Z +0.7s  install done
+STAGE 07:05:52.363Z +3.2s  wm size/density: Physical size: 1080x2400 / Physical density: 420
+Override density: 480
+STAGE 07:05:52.464Z +3.3s  logcat streaming started (pid 3520)
+STAGE 07:05:52.465Z +3.3s  am start
+[07:05:54.729Z +5.6s] screenshot 00a-splash.png 368321 bytes
+[07:06:01.799Z +12.7s] [PASS] launch: pid=5346
+[07:06:03.176Z +14.1s] screenshot 00-launch.png 862462 bytes
+CDP page: https://localhost/
+[07:06:09.309Z +20.2s] screenshot 01-first-launch.png 1249662 bytes
+[07:06:09.309Z +20.2s] [INFO] first launch state: {"href": "https://localhost/", "lang": "ja", "navigatorLanguage": "ja-JP", "docTitle": "ミズーと星色ステップ｜みんなの50曲", "innerWidth": 360, "innerHeight": 752, "devicePixelRatio": 3, "ageGate": true, "bannerVar": "", "hallVar": "66px", "hallHidden": true, "tabsRect": null, "bannerEventH": 0, "adLoaded": false, "adSize": null, "adFailed": "", "mizuBannerState": null, "h1": ["きらきら星", "まどを えらぶ", "50曲をきく", "星あつめ", "特別ゲキムズ曲", "ミズーと\n星色ステップ"], "visibleText": "MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム 生年月日を入力してください 広告の表示方法を決めるための確認です。生年月日そのものは保存されず、生まれた年と判定結果だけがこの端末に保存されます。 年（西暦） 月 月 1 2 3 4 5 6 7 8 9 10 11 12 日 日 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 決定", "interactive": [{"id": "", "t": "ド\nL", "top": 633, "bottom": 715, "left": 7, "right": 49, "pos": ""}, {"id": "", "t": "レ\nR", "top": 633, "bottom": 715, "left": 51, "right": 92, "pos": ""}, {"id": "", "t": "ミ\nL", "top": 633, "bottom": 715, "left": 94, "right": 136, "pos": ""}, {"id": "", "t": "ファ\nR", "top": 633, "bottom": 715, "left": 138, "rig
+[07:06:09.310Z +20.2s] [PASS] age gate on first launch: present=True
+[07:06:09.404Z +20.3s] [PASS] age gate passable: 
+[07:06:12.413Z +23.3s] [PASS] japanese device opens in japanese (no language tap): nav=ja-JP lang=ja title='ミズーと星色ステップ｜みんなの50曲' text='MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム'
+[07:06:14.611Z +25.5s] screenshot 02-cover.png 3292044 bytes
+[07:06:14.612Z +25.5s] [INFO] cover / plugins / size: {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'cover', 'hallHidden': True, 'hallVar': '66px', 'adLoaded': False, 'adSize': None, 'adFailed': '', 'bannerEventH': 0, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '0 / 7', 'footerBtns': [{'t': '◇', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '‹\u3000もどる', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}], 'jsErrors': []}
+[07:06:14.612Z +25.5s] [PASS] 360dp width: inner=360x752 dpr=3
+[07:06:14.646Z +25.5s] [INFO] webaudio setup: {'state': 'running', 't': 5.285333333333333, 'masterGain': 0.6100000143051147, 'playing': True, 'shouldPlay': True, 'notes': 48, 'coverMuted': False, 'mode': 'cover'}
+[07:06:23.456Z +34.3s] [PASS] title song signal (analyser RMS): samples=17 nonzeroRMS=17 maxRMS=0.06764 maxPeak=0.1655 ctx running t 5.36->13.53 playing=True
+[07:06:23.456Z +34.3s] [PASS] title song single scheduler: notes 5.9/s (design ~6.5), osc 27.4/s (design ~30) over 8.2s
+[07:06:23.459Z +34.3s] [PASS] click #cover-continue: clicked 259x50@588
+[07:06:23.466Z +34.3s] [PASS] stage1 panel shown: 0.0s {'title': 'きらきら星', 'start': '▶\u3000あそぶ', 'mode': 'menu'}
+[07:06:27.917Z +38.8s] screenshot 03-stage1-panel.png 3292044 bytes
+[07:06:29.360Z +40.2s] [PASS] pads one row at 360dp: n=8 distinctTops=[633] pads=[{'lane': '0', 't': 'ドL', 'top': 633, 'bottom': 715, 'left': 7, 'right': 49}, {'lane': '1', 't': 'レR', 'top': 633, 'bottom': 715, 'left': 51, 'right': 92}, {'lane': '2', 't': 'ミL', 'top': 633, 'bottom': 715, 'left': 94, 'right': 136}, {'lane': '3', 't': 'ファR', 'top': 633, 'bottom': 715, 'left': 138, 'right': 179}, {'lane': '4', 't': 'ソL', 'top': 633, 'bottom': 715, 'left': 181, 'right': 222}, {'lane': '5', 't': 'ラR', 'top': 633, 'bottom': 715, 'left': 224, 'right': 266}, {'lane': '6', 't': 'シL', 'top': 633, 'bottom': 715, 'left': 268, 'right': 309}, {'lane': '7', 't': 'ド↑R', 'top': 633, 'bottom': 715, 'left': 311, 'right': 353}]
+[07:06:29.451Z +40.3s] [PASS] click #start: clicked 281x37@387
+[07:06:31.461Z +42.3s] [PASS] tutorial guide shown: guide=True
+[07:06:34.124Z +45.0s] screenshot 04-guide-approach.png 1836835 bytes
+[07:06:35.355Z +46.2s] [PASS] tutorial finger note 1 fingertip==pad centre: dx=0.0 dy=0.0 {'lane': 0, 'tipX': 27.984375, 'tipY': 674.1666870117188, 'padX': 27.984375, 'padY': 674.1692924499512, 'bubble': '『ド』が線にきたよ\n下の『ド』をおして！', 'count': '0 / 7'}
+[07:06:38.966Z +49.8s] screenshot 05-guide-finger-note1.png 1874291 bytes
+[07:06:41.982Z +52.9s] [PASS] tutorial tap note 1 advances: CDP touch count '0 / 7' -> {'count': '2 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+[07:06:45.410Z +56.3s] screenshot 06-after-note1.png 2065387 bytes
+[07:06:45.635Z +56.5s] [PASS] tutorial finger note 2 fingertip==pad centre: dx=0.0 dy=0.0 {'lane': 4, 'tipX': 201.86459350585938, 'tipY': 674.1666870117188, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '2 / 7'}
+[07:06:48.488Z +59.4s] [PASS] tutorial tap note 2 advances: CDP touch count '2 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+[07:06:48.875Z +59.8s] [FAIL] tutorial finger note 3 fingertip==pad centre: dx=173.9 dy=666.2 {'lane': 4, 'tipX': 28, 'tipY': 8, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '4 / 7'}
+[07:06:51.126Z +62.0s] [FAIL] tutorial tap note 3 advances: CDP touch count '4 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+[07:06:51.293Z +62.2s] [PASS] click .pause: clicked 35x35@15
+[07:06:51.676Z +62.6s] [PASS] pause shows quit-to-hall: {'t': '←\u3000やめて 回廊へ', 'mode': 'hold'}
+[07:06:55.701Z +66.6s] screenshot 07-pause.png 1963919 bytes
+[07:06:56.129Z +67.0s] [PASS] click #quit-run: clicked 281x37@437
+[07:07:05.073Z +76.0s] [PASS] hall DOM after quit: 9.4s {'mode': 'hall', 'doors': 6}
+[07:07:05.323Z +76.2s] [INFO] hall first paint (double rAF): dom 9.4s raf={'doubleRafMs': 67} (swiftshader, not a real device)
+[07:07:06.975Z +77.9s] screenshot 08-hall-early.png 2263444 bytes
+[07:07:06.978Z +77.9s] [INFO] hall state early: {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'hall', 'hallHidden': False, 'hallVar': '66px', 'adLoaded': True, 'adSize': {'width': 320, 'height': 50}, 'adFailed': '', 'bannerEventH': 50, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '4 / 7', 'footerBtns': [{'t': '◇\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}], 'jsErrors': []}
+[07:07:06.978Z +77.9s] [PASS] hall music continues (8d06785): MizuTitleMusic.playing()=True
+[07:07:11.115Z +82.0s] screenshot 09-hall-banner.png 2211460 bytes
+[07:07:11.117Z +82.0s] [PASS] banner ad loaded (SDK event, CI test unit): adLoaded=True adSize={'width': 320, 'height': 50} adFailed= bannerEventH=50 hallVar='66px'
+[07:07:11.117Z +82.0s] [PASS] hall banner reserve + footer clear: SDK height=50 reserve=66.0 bannerTop=702 footer=[{'t': '◇\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}] overlapping=[]
+[07:07:11.119Z +82.0s] [PASS] js errors before back button: none
+[07:07:16.776Z +87.7s] screenshot 10-after-back.png 1405014 bytes
+[07:07:16.776Z +87.7s] [INFO] android back button default (no @capacitor/app): where=hall pid 5346->5346 foreground before='topResumedActivity=ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}\n  ResumedActivity: ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}' after='topResumedActivity=ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}\n  ResumedActivity: ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}'
+[07:07:16.776Z +87.7s] [SKIP] js errors during drive: app not foreground after back button or JS unresponsive; see logcat console errors
+[07:07:16.794Z +87.7s] [INFO] process after back button: pid=5346 foreground=False
+[07:07:18.173Z +89.1s] screenshot 99-final.png 1405014 bytes
+STAGE 07:07:18.516Z +89.4s  logcat analysed from stream (3448790 bytes)
+[07:07:18.565Z +89.4s] [PASS] logcat fatal: src=stream none
+[07:07:18.571Z +89.5s] [INFO] logcat console errors: 0 lines: []
+
+36 checks, 2 FAIL

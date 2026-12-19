@@ -1,0 +1,43 @@
+07:05:49.117Z +0.0s  install start
+07:05:49.778Z +0.7s  install done
+07:05:52.363Z +3.2s  wm size/density: Physical size: 1080x2400 / Physical density: 420
+Override density: 480
+07:05:52.464Z +3.3s  logcat streaming started (pid 3520)
+07:05:52.465Z +3.3s  am start
+07:06:01.799Z +12.7s  [PASS] launch: pid=5346
+07:06:09.310Z +20.2s  [INFO] first launch state: {"href": "https://localhost/", "lang": "ja", "navigatorLanguage": "ja-JP", "docTitle": "ミズーと星色ステップ｜みんなの50曲", "innerWidth": 360, "innerHeight": 752, "devicePixelRatio": 3, "ageGate": true, "bannerVar": "", "hallVar": "66px", "hallHidden": true, "tabsRect": null, "bannerEventH": 0, "adLoaded": false, 
+07:06:09.310Z +20.2s  [PASS] age gate on first launch: present=True
+07:06:09.404Z +20.3s  [PASS] age gate passable: 
+07:06:12.414Z +23.3s  [PASS] japanese device opens in japanese (no language tap): nav=ja-JP lang=ja title='ミズーと星色ステップ｜みんなの50曲' text='MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム'
+07:06:14.612Z +25.5s  [INFO] cover / plugins / size: {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'cover', 'hallHidden': True, 'hallVar': '66px', 'adLoaded': False, 'adSize': None, 'adFailed': '', 'bannerEventH': 0, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'Ad
+07:06:14.612Z +25.5s  [PASS] 360dp width: inner=360x752 dpr=3
+07:06:14.648Z +25.5s  [INFO] webaudio setup: {'state': 'running', 't': 5.285333333333333, 'masterGain': 0.6100000143051147, 'playing': True, 'shouldPlay': True, 'notes': 48, 'coverMuted': False, 'mode': 'cover'}
+07:06:23.456Z +34.3s  [PASS] title song signal (analyser RMS): samples=17 nonzeroRMS=17 maxRMS=0.06764 maxPeak=0.1655 ctx running t 5.36->13.53 playing=True
+07:06:23.456Z +34.3s  [PASS] title song single scheduler: notes 5.9/s (design ~6.5), osc 27.4/s (design ~30) over 8.2s
+07:06:23.459Z +34.3s  [PASS] click #cover-continue: clicked 259x50@588
+07:06:23.466Z +34.3s  [PASS] stage1 panel shown: 0.0s {'title': 'きらきら星', 'start': '▶\u3000あそぶ', 'mode': 'menu'}
+07:06:29.362Z +40.2s  [PASS] pads one row at 360dp: n=8 distinctTops=[633] pads=[{'lane': '0', 't': 'ドL', 'top': 633, 'bottom': 715, 'left': 7, 'right': 49}, {'lane': '1', 't': 'レR', 'top': 633, 'bottom': 715, 'left': 51, 'right': 92}, {'lane': '2', 't': 'ミL', 'top': 633, 'bottom': 715, 'left': 94, 'right': 136}, {'lane': '3', 't': 'ファR', 'top': 633,
+07:06:29.452Z +40.3s  [PASS] click #start: clicked 281x37@387
+07:06:31.462Z +42.3s  [PASS] tutorial guide shown: guide=True
+07:06:35.356Z +46.2s  [PASS] tutorial finger note 1 fingertip==pad centre: dx=0.0 dy=0.0 {'lane': 0, 'tipX': 27.984375, 'tipY': 674.1666870117188, 'padX': 27.984375, 'padY': 674.1692924499512, 'bubble': '『ド』が線にきたよ\n下の『ド』をおして！', 'count': '0 / 7'}
+07:06:41.982Z +52.9s  [PASS] tutorial tap note 1 advances: CDP touch count '0 / 7' -> {'count': '2 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+07:06:45.635Z +56.5s  [PASS] tutorial finger note 2 fingertip==pad centre: dx=0.0 dy=0.0 {'lane': 4, 'tipX': 201.86459350585938, 'tipY': 674.1666870117188, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '2 / 7'}
+07:06:48.488Z +59.4s  [PASS] tutorial tap note 2 advances: CDP touch count '2 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+07:06:48.875Z +59.8s  [FAIL] tutorial finger note 3 fingertip==pad centre: dx=173.9 dy=666.2 {'lane': 4, 'tipX': 28, 'tipY': 8, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '4 / 7'}
+07:06:51.126Z +62.0s  [FAIL] tutorial tap note 3 advances: CDP touch count '4 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+07:06:51.293Z +62.2s  [PASS] click .pause: clicked 35x35@15
+07:06:51.676Z +62.6s  [PASS] pause shows quit-to-hall: {'t': '←\u3000やめて 回廊へ', 'mode': 'hold'}
+07:06:56.129Z +67.0s  [PASS] click #quit-run: clicked 281x37@437
+07:07:05.075Z +76.0s  [PASS] hall DOM after quit: 9.4s {'mode': 'hall', 'doors': 6}
+07:07:05.323Z +76.2s  [INFO] hall first paint (double rAF): dom 9.4s raf={'doubleRafMs': 67} (swiftshader, not a real device)
+07:07:06.978Z +77.9s  [INFO] hall state early: {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'hall', 'hallHidden': False, 'hallVar': '66px', 'adLoaded': True, 'adSize': {'width': 320, 'height': 50}, 'adFailed': '', 'bannerEventH': 50, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudi
+07:07:06.978Z +77.9s  [PASS] hall music continues (8d06785): MizuTitleMusic.playing()=True
+07:07:11.117Z +82.0s  [PASS] banner ad loaded (SDK event, CI test unit): adLoaded=True adSize={'width': 320, 'height': 50} adFailed= bannerEventH=50 hallVar='66px'
+07:07:11.117Z +82.0s  [PASS] hall banner reserve + footer clear: SDK height=50 reserve=66.0 bannerTop=702 footer=[{'t': '◇\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top':
+07:07:11.119Z +82.0s  [PASS] js errors before back button: none
+07:07:16.776Z +87.7s  [INFO] android back button default (no @capacitor/app): where=hall pid 5346->5346 foreground before='topResumedActivity=ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}\n  ResumedActivity: ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}' after='topResumedActivity=ActivityRecord{12ebe7 u0 com.google.android.apps.nexusl
+07:07:16.776Z +87.7s  [SKIP] js errors during drive: app not foreground after back button or JS unresponsive; see logcat console errors
+07:07:16.794Z +87.7s  [INFO] process after back button: pid=5346 foreground=False
+07:07:18.516Z +89.4s  logcat analysed from stream (3448790 bytes)
+07:07:18.565Z +89.4s  [PASS] logcat fatal: src=stream none
+07:07:18.571Z +89.5s  [INFO] logcat console errors: 0 lines: []

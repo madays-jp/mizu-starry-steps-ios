@@ -1,0 +1,38 @@
+# Emulator check - Starry Steps (group C)
+
+- **PASS** launch - pid=5346
+- **INFO** first launch state - {"href": "https://localhost/", "lang": "ja", "navigatorLanguage": "ja-JP", "docTitle": "ミズーと星色ステップ｜みんなの50曲", "innerWidth": 360, "innerHeight": 752, "devicePixelRatio": 3, "ageGate": true, "bannerVar": "", "hallVar": "66px", "hallHidden": true, "tabsRect": null, "bannerEventH": 0, "adLoaded": false, "adSize": null, "adFailed": "", "mizuBannerState": null, "h1": ["きらきら星", "まどを えらぶ", "50曲をきく", "星あつめ", "特別ゲキムズ曲", "ミズーと\n星色ステップ"], "visibleText": "MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム 生年月日を入力してください 広告の表示方法を決めるための確認です。生年月日そのものは保存されず、生まれた年と判定結果だけがこの端末に保存されます。 年（西暦） 月 月 1 2 3 4 5 6 7 8 9 10 11 12 日 日 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 決定", "interactive": [{"id": "", "t": "ド\nL", "top": 633, "bottom": 715, "left": 7, "right": 49, "pos": ""}, {"id": "", "t": "レ\nR", "top": 633, "bottom": 715, "left": 51, "right": 92, "pos": ""}, {"id": "", "t": "ミ\nL", "top": 633, "bottom": 715, "left": 94, "right": 136, "pos": ""}, {"id": "", "t": "ファ\nR", "top": 633, "bottom": 715, "left": 138, "rig
+- **PASS** age gate on first launch - present=True
+- **PASS** age gate passable - 
+- **PASS** japanese device opens in japanese (no language tap) - nav=ja-JP lang=ja title='ミズーと星色ステップ｜みんなの50曲' text='MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム'
+- **INFO** cover / plugins / size - {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'cover', 'hallHidden': True, 'hallVar': '66px', 'adLoaded': False, 'adSize': None, 'adFailed': '', 'bannerEventH': 0, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '0 / 7', 'footerBtns': [{'t': '◇', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '‹\u3000もどる', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 0, 'bottom': 0, 'left': 0, 'right': 0, 'w': 0, 'h': 0}}], 'jsErrors': []}
+- **PASS** 360dp width - inner=360x752 dpr=3
+- **INFO** webaudio setup - {'state': 'running', 't': 5.285333333333333, 'masterGain': 0.6100000143051147, 'playing': True, 'shouldPlay': True, 'notes': 48, 'coverMuted': False, 'mode': 'cover'}
+- **PASS** title song signal (analyser RMS) - samples=17 nonzeroRMS=17 maxRMS=0.06764 maxPeak=0.1655 ctx running t 5.36->13.53 playing=True
+- **PASS** title song single scheduler - notes 5.9/s (design ~6.5), osc 27.4/s (design ~30) over 8.2s
+- **PASS** click #cover-continue - clicked 259x50@588
+- **PASS** stage1 panel shown - 0.0s {'title': 'きらきら星', 'start': '▶\u3000あそぶ', 'mode': 'menu'}
+- **PASS** pads one row at 360dp - n=8 distinctTops=[633] pads=[{'lane': '0', 't': 'ドL', 'top': 633, 'bottom': 715, 'left': 7, 'right': 49}, {'lane': '1', 't': 'レR', 'top': 633, 'bottom': 715, 'left': 51, 'right': 92}, {'lane': '2', 't': 'ミL', 'top': 633, 'bottom': 715, 'left': 94, 'right': 136}, {'lane': '3', 't': 'ファR', 'top': 633, 'bottom': 715, 'left': 138, 'right': 179}, {'lane': '4', 't': 'ソL', 'top': 633, 'bottom': 715, 'left': 181, 'right': 222}, {'lane': '5', 't': 'ラR', 'top': 633, 'bottom': 715, 'left': 224, 'right': 266}, {'lane': '6', 't': 'シL', 'top': 633, 'bottom': 715, 'left': 268, 'right': 309}, {'lane': '7', 't': 'ド↑R', 'top': 633, 'bottom': 715, 'left': 311, 'right': 353}]
+- **PASS** click #start - clicked 281x37@387
+- **PASS** tutorial guide shown - guide=True
+- **PASS** tutorial finger note 1 fingertip==pad centre - dx=0.0 dy=0.0 {'lane': 0, 'tipX': 27.984375, 'tipY': 674.1666870117188, 'padX': 27.984375, 'padY': 674.1692924499512, 'bubble': '『ド』が線にきたよ\n下の『ド』をおして！', 'count': '0 / 7'}
+- **PASS** tutorial tap note 1 advances - CDP touch count '0 / 7' -> {'count': '2 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+- **PASS** tutorial finger note 2 fingertip==pad centre - dx=0.0 dy=0.0 {'lane': 4, 'tipX': 201.86459350585938, 'tipY': 674.1666870117188, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '2 / 7'}
+- **PASS** tutorial tap note 2 advances - CDP touch count '2 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+- **FAIL** tutorial finger note 3 fingertip==pad centre - dx=173.9 dy=666.2 {'lane': 4, 'tipX': 28, 'tipY': 8, 'padX': 201.8671989440918, 'padY': 674.1692924499512, 'bubble': '', 'count': '4 / 7'}
+- **FAIL** tutorial tap note 3 advances - CDP touch count '4 / 7' -> {'count': '4 / 7', 'bubble': '', 'fingerHidden': False, 'mode': 'run'}
+- **PASS** click .pause - clicked 35x35@15
+- **PASS** pause shows quit-to-hall - {'t': '←\u3000やめて 回廊へ', 'mode': 'hold'}
+- **PASS** click #quit-run - clicked 281x37@437
+- **PASS** hall DOM after quit - 9.4s {'mode': 'hall', 'doors': 6}
+- **INFO** hall first paint (double rAF) - dom 9.4s raf={'doubleRafMs': 67} (swiftshader, not a real device)
+- **INFO** hall state early - {'innerWidth': 360, 'innerHeight': 752, 'dpr': 3, 'mode': 'hall', 'hallHidden': False, 'hallVar': '66px', 'adLoaded': True, 'adSize': {'width': 320, 'height': 50}, 'adFailed': '', 'bannerEventH': 50, 'adHookErr': '', 'plugins': ['InAppReview', 'SystemBars', 'CapacitorCookies', 'WebView', 'NativeAudio', 'CapacitorHttp', 'AdMob'], 'appPlugin': False, 'musicPlaying': True, 'count': '4 / 7', 'footerBtns': [{'t': '◇\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}], 'jsErrors': []}
+- **PASS** hall music continues (8d06785) - MizuTitleMusic.playing()=True
+- **PASS** banner ad loaded (SDK event, CI test unit) - adLoaded=True adSize={'width': 320, 'height': 50} adFailed= bannerEventH=50 hallVar='66px'
+- **PASS** hall banner reserve + footer clear - SDK height=50 reserve=66.0 bannerTop=702 footer=[{'t': '◇\n青く光る まどを おしてね。', 'rect': {'top': 571, 'bottom': 615, 'left': 22, 'right': 338, 'w': 317, 'h': 44}}, {'t': '‹\u3000もどる', 'rect': {'top': 627, 'bottom': 671, 'left': 22, 'right': 145, 'w': 124, 'h': 44}}, {'t': '全曲・ボス曲\u3000↗', 'rect': {'top': 627, 'bottom': 671, 'left': 153, 'right': 338, 'w': 185, 'h': 44}}] overlapping=[]
+- **PASS** js errors before back button - none
+- **INFO** android back button default (no @capacitor/app) - where=hall pid 5346->5346 foreground before='topResumedActivity=ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}\n  ResumedActivity: ActivityRecord{5094cd4 u0 jp.madays.starrysteps/.MainActivity t12}' after='topResumedActivity=ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}\n  ResumedActivity: ActivityRecord{12ebe7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}'
+- **SKIP** js errors during drive - app not foreground after back button or JS unresponsive; see logcat console errors
+- **INFO** process after back button - pid=5346 foreground=False
+- **PASS** logcat fatal - src=stream none
+- **INFO** logcat console errors - 0 lines: []
