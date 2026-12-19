@@ -19,7 +19,7 @@ concurrency:
 jobs:
   android-emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       CHECK_OUT: emulator-out
       ANDROID_AVD_HOME: /home/runner/.android/avd

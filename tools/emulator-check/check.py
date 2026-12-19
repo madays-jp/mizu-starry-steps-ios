@@ -618,6 +618,354 @@ def scenario_starry2(cdp):
                "hall" if hall_ok else "not-hall", pid0, pid1, fg0[:300], fg1[:300]))
     return bool(pid1 and PKG in (fg1 or ""))
 
+
+# ---------- 2026-12-20 starry retest (main 783ef89) ----------
+# DOT conditions: OS-coordinate taps are the main judgement (strict +1 per
+# tap, guide gone after 3 notes, 7 notes to the end); CDP touch and
+# keyboard in separate fresh sessions; one same-pad input-switch case;
+# every input event logged (time, active note/lane, pointerdown/click
+# detail+pointerType, HIT before/after); interstitial 3 cases via an
+# in-device mock of MizuAds.showInterstitialNow driving the real
+# tryOfflineInterstitial -> adapter showOfflineAd path (NOT real SDK
+# delivery). Hall is never entered (first raster is heavy on swiftshader).
+
+INSTRUMENT_JS = """(() => {
+  if (window.__evInstalled) return 'already';
+  window.__evInstalled = true; window.__ev = [];
+  const snap = () => { try { return {hits: hits, index: index, mode: mode,
+    lane: (index < notes.length ? notes[index].lane : null),
+    beat: (index < notes.length ? notes[index].beat : null), at: +at.toFixed(3)}; }
+    catch (e) { return {err: String(e)}; } };
+  const log = (phase, e) => {
+    const pad = e.target && e.target.closest ? e.target.closest('.pad') : null;
+    window.__ev.push({t: Math.round(performance.now()), wall: Date.now(), phase: phase,
+      type: e.type, pointerType: e.pointerType || null,
+      detail: (e.detail !== undefined ? e.detail : null), key: e.key || null,
+      padLane: pad ? +pad.dataset.lane : null,
+      target: (e.target && (e.target.id || e.target.className || e.target.tagName) || '').toString().slice(0, 40),
+      x: e.clientX !== undefined ? Math.round(e.clientX) : null,
+      y: e.clientY !== undefined ? Math.round(e.clientY) : null, state: snap()});
+  };
+  for (const t of ['pointerdown', 'click', 'keydown']) {
+    document.addEventListener(t, e => log('capture-before', e), true);
+    document.addEventListener(t, e => log('bubble-after', e), false);
+  }
+  window.__emuErrors = window.__emuErrors || [];
+  return 'installed';
+})()"""
+
+STATE2_JS = """(() => {
+  const r = e => { if (!e) return null; const b = e.getBoundingClientRect();
+    return {l: +b.left.toFixed(1), t: +b.top.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1)}; };
+  const g = document.getElementById('guide'), f = document.getElementById('guide-finger');
+  const n = (typeof notes !== 'undefined' && index < notes.length) ? notes[index] : null;
+  const pad = n ? document.querySelectorAll('.pad')[n.lane] : null;
+  return {mode: mode, hits: hits, index: index, study: study, guideRun: guideRun,
+    at: +at.toFixed(3), beats: +beats.toFixed(3), notes: notes.length,
+    note: n ? {lane: n.lane, beat: n.beat} : null,
+    waiting: !!(n && mode === 'run' && at >= n.beat - 0.001),
+    count: document.getElementById('count').textContent,
+    innerWidth: innerWidth, innerHeight: innerHeight, dpr: devicePixelRatio,
+    guideHidden: g.hidden, guideRect: r(g), fingerHidden: f.hidden, fingerRect: r(f),
+    fingerLane: f.dataset.lane !== undefined ? +f.dataset.lane : null,
+    bubble: document.getElementById('guide-bubble').hidden ? '' :
+            document.getElementById('guide-bubble').textContent,
+    padRect: r(pad),
+    pads: Array.from(document.querySelectorAll('.pad')).map(e => r(e)),
+    evCount: (window.__ev || []).length, jsErrors: window.__emuErrors || []};
+})()"""
+
+def _poll(cdp, pred, seconds, label, step=0.4):
+    deadline = time.time() + seconds; st = None
+    while time.time() < deadline:
+        st = cdp.ev_safe(STATE2_JS, None)
+        if st and pred(st): return st
+        time.sleep(step)
+    print("poll timeout %s last=%s" % (label, {k: (st or {}).get(k) for k in ('mode','hits','index','at','note','waiting')}), flush=True)
+    return st
+
+def _events_since(cdp, n):
+    return cdp.ev_safe("(window.__ev || []).slice(%d)" % int(n), []) or []
+
+def scenario_starry_retest(cdp):
+    t_start = time.time()
+    env = {"api": shell("getprop ro.build.version.sdk"), "release": shell("getprop ro.build.version.release"),
+           "webview": shell("dumpsys package com.google.android.webview | grep -m1 versionName"),
+           "wm": shell("wm size") + " / " + shell("wm density"),
+           "model": shell("getprop ro.product.model"),
+           "run": "%s/%s/actions/runs/%s" % (os.environ.get("GITHUB_SERVER_URL", ""),
+                   os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_RUN_ID", "")),
+           "sha": os.environ.get("GITHUB_SHA", "")}
+    record("device / build identity", "INFO", json.dumps(env, ensure_ascii=False))
+    open(os.path.join(OUT, "env.json"), "w").write(json.dumps(env, indent=2))
+    detail_log = {"env": env, "sessions": {}}
+    calib = {}
+
+    def calibrate(label):
+        cdp.ev_safe("""(() => { const d = document.createElement('div'); d.id = '__calib';
+          d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:transparent';
+          window.__calibHits = [];
+          d.addEventListener('pointerdown', e => window.__calibHits.push(
+            {x: e.clientX, y: e.clientY, pointerType: e.pointerType}));
+          document.body.appendChild(d); return true; })()""")
+        pts = [(270, 600), (810, 1800)]; got = []
+        for (x, y) in pts:
+            shell("input tap %d %d" % (x, y), timeout=30); time.sleep(1.2)
+            got = cdp.ev_safe("window.__calibHits", []) or []
+        cdp.ev_safe("document.getElementById('__calib')?.remove(); true")
+        if len(got) < 2:
+            record("OS tap calibration " + label, "FAIL", "overlay hits=%s" % got); return False
+        (x1, y1), (x2, y2) = pts; a, b = got[0], got[1]
+        sx = (x2 - x1) / (b["x"] - a["x"]); sy = (y2 - y1) / (b["y"] - a["y"])
+        calib.update({"sx": sx, "sy": sy, "ox": x1 - a["x"] * sx, "oy": y1 - a["y"] * sy})
+        record("OS tap calibration " + label, "PASS",
+               "device %s->css %s, %s->css %s; scale x=%.3f y=%.3f offsetPx x=%.1f y=%.1f (status/insets included)"
+               % (pts[0], a, pts[1], b, sx, sy, calib["ox"], calib["oy"]))
+        return True
+
+    def os_tap(css_x, css_y):
+        x = round(css_x * calib["sx"] + calib["ox"]); y = round(css_y * calib["sy"] + calib["oy"])
+        shell("input tap %d %d" % (x, y), timeout=30)
+        return "adb input tap %d %d (css %.1f,%.1f)" % (x, y, css_x, css_y)
+
+    KEYCODES = [29, 47, 32, 34, 38, 39, 40, 74]  # a s d f j k l ;
+    KEYS = "asdfjkl;"
+    def send_input(method, lane, pad):
+        cx, cy = pad["l"] + pad["w"] / 2, pad["t"] + pad["h"] / 2
+        if method == "os": return os_tap(cx, cy)
+        if method == "cdp":
+            touch_tap(cdp, cx, cy); return "CDP touch css %.1f,%.1f" % (cx, cy)
+        if method == "key-adb":
+            shell("input keyevent %d" % KEYCODES[lane], timeout=30)
+            return "adb keyevent %d (%s)" % (KEYCODES[lane], KEYS[lane])
+        if method == "key-cdp":
+            for typ in ("keyDown", "keyUp"):
+                cdp.call("Input.dispatchKeyEvent", {"type": typ, "key": KEYS[lane],
+                         "code": "Key" + KEYS[lane].upper(), "text": KEYS[lane] if typ == "keyDown" else ""})
+            return "CDP dispatchKeyEvent %s" % KEYS[lane]
+        raise ValueError(method)
+
+    def fresh(label, first=False):
+        if not first:
+            cdp.ev_safe("localStorage.clear(); sessionStorage.clear(); location.reload(); true")
+            time.sleep(3)
+            wait_for(cdp, "document.readyState === 'complete' && document.body.innerText.length > 0", 40, "reload " + label)
+            time.sleep(2)
+            if cdp.ev_safe("!!document.getElementById('agegate')", False):
+                cdp.ev_safe("""(() => { document.getElementById('agegate-year').value = '1990';
+                  const m = document.getElementById('agegate-month'), d = document.getElementById('agegate-day');
+                  if (m) m.value = '1'; if (d) d.value = '1';
+                  document.getElementById('agegate-confirm').click(); return true; })()""")
+                wait_for(cdp, "!document.getElementById('agegate')", 15, "agegate " + label)
+                time.sleep(1.5)
+        record("instrument " + label, "INFO", cdp.ev_safe(INSTRUMENT_JS, "err"))
+        if not calibrate(label): return False
+        r = click_sel(cdp, "#cover-continue")
+        panel = wait_for(cdp, """(() => { const p = document.getElementById('panel');
+          return (p && !p.hidden) ? {mode: mode, title: (document.getElementById('title')||{}).textContent} : null; })()""",
+          25, "panel " + label)
+        record("stage1 panel " + label + " (DOM navigation only, not input under test)",
+               "PASS" if panel else "FAIL", "%s %s" % (r, panel))
+        if not panel: return False
+        r = click_sel(cdp, "#start")
+        st = _poll(cdp, lambda s: s["mode"] == "run", 20, "run " + label)
+        record("stage1 run " + label, "PASS" if st and st["mode"] == "run" else "FAIL",
+               "%s mode=%s study=%s guideRun=%s notes=%s beats=%s inner=%sx%s dpr=%s" % (
+                   r, (st or {}).get("mode"), (st or {}).get("study"), (st or {}).get("guideRun"),
+                   (st or {}).get("notes"), (st or {}).get("beats"), (st or {}).get("innerWidth"),
+                   (st or {}).get("innerHeight"), (st or {}).get("dpr")))
+        return bool(st and st["mode"] == "run")
+
+    def run_notes(label, method, n_notes=7, wrong_first=False, main=False, shots=None):
+        log = []; detail_log["sessions"][label] = log; ok_all = True; method_used = method
+        for n in range(1, n_notes + 1):
+            st = _poll(cdp, lambda s: s["waiting"] and s["index"] == n - 1, 45, "%s note %d waiting" % (label, n))
+            if not st or not st["waiting"] or st["index"] != n - 1:
+                record("%s note %d reaches the line and waits" % (label, n), "FAIL",
+                       {k: (st or {}).get(k) for k in ("mode", "hits", "index", "at", "note", "waiting")})
+                return False
+            lane, pad = st["note"]["lane"], st["padRect"]
+            if n <= 3:
+                g, f = st["guideRect"], st["fingerRect"]
+                shown = (not st["guideHidden"] and not st["fingerHidden"] and g and f and pad
+                         and g["w"] > 0 and g["h"] > 0 and f["w"] > 0 and f["h"] > 0 and pad["w"] > 0 and pad["h"] > 0)
+                if shown:
+                    dx = abs((f["l"] + 28) - (pad["l"] + pad["w"] / 2))
+                    dy = abs((f["t"] + 8) - (pad["t"] + pad["h"] / 2))
+                    record("%s guide note %d fingertip==pad centre (parent+finger+pad positive)" % (label, n),
+                           "PASS" if dx < 2 and dy < 2 and st["fingerLane"] == lane else "FAIL",
+                           "dx=%.1f dy=%.1f fingerLane=%s lane=%s bubble=%r" % (dx, dy, st["fingerLane"], lane, st["bubble"]))
+                else:
+                    record("%s guide note %d shown" % (label, n), "FAIL",
+                           "guideHidden=%s fingerHidden=%s guide=%s finger=%s pad=%s" % (
+                               st["guideHidden"], st["fingerHidden"], g, f, pad)); ok_all = False
+            if shots and n == 1: screenshot(shots + "-guide-note1.png")
+            if wrong_first and n == 1:
+                wl = (lane + 3) % 8; ev0 = st["evCount"]
+                how = send_input("os", wl, st["pads"][wl]); time.sleep(1.6)
+                s2 = cdp.ev_safe(STATE2_JS, {}) or {}
+                evs = _events_since(cdp, ev0)
+                record("%s wrong pad OS tap = +0 (design: miss notice, note keeps waiting)" % label,
+                       "PASS" if s2.get("hits") == 0 and s2.get("index") == 0 else "FAIL",
+                       "%s wrongLane=%d hits=%s index=%s events=%s" % (how, wl, s2.get("hits"), s2.get("index"),
+                           json.dumps([e for e in evs if e["padLane"] is not None], ensure_ascii=False)[:700]))
+                log.append({"wrong": wl, "how": how, "events": evs, "after": {k: s2.get(k) for k in ("hits", "index")}})
+                st = cdp.ev_safe(STATE2_JS, st) or st; pad = st["padRect"]
+            ev0 = (cdp.ev_safe(STATE2_JS, st) or st)["evCount"]; before = st["hits"]
+            how = send_input(method_used, lane, pad)
+            s2 = _poll(cdp, lambda s: s["hits"] != before, 6, "%s note %d advance" % (label, n), step=0.3)
+            if method_used == "key-adb" and (not s2 or s2["hits"] == before):
+                evs = _events_since(cdp, ev0)
+                record("%s adb keyevent reached the game" % label, "SKIP",
+                       "no advance; keydown events=%s -- falling back to CDP dispatchKeyEvent for the keyboard session"
+                       % json.dumps([e for e in evs if e["type"] == "keydown"], ensure_ascii=False)[:400])
+                method_used = "key-cdp"
+                st = cdp.ev_safe(STATE2_JS, st) or st; ev0 = st["evCount"]
+                how = send_input(method_used, lane, st["padRect"])
+                s2 = _poll(cdp, lambda s: s["hits"] != before, 6, "%s note %d advance cdp-key" % (label, n), step=0.3)
+            # settle until the next note is waiting (or done) + 1.2s, so a
+            # delayed echo landing in the next window is caught, not missed
+            if n < 7:
+                _poll(cdp, lambda s: s["waiting"] or s["mode"] == "done", 20, "%s settle %d" % (label, n), step=0.3)
+            else:
+                _poll(cdp, lambda s: s["mode"] == "done", 25, "%s done" % label, step=0.4)
+            time.sleep(1.2)
+            s3 = cdp.ev_safe(STATE2_JS, {}) or {}
+            evs = _events_since(cdp, ev0)
+            pad_evs = [e for e in evs if e["padLane"] is not None or e["type"] == "keydown"]
+            strict = s3.get("hits") == before + 1
+            record("%s note %d strict +1" % (label, n), "PASS" if strict else "FAIL",
+                   "%s lane=%d HIT %d->%s (after settle) index=%s mode=%s events=%s" % (
+                       how, lane, before, s3.get("hits"), s3.get("index"), s3.get("mode"),
+                       json.dumps(pad_evs, ensure_ascii=False)[:900]))
+            log.append({"note": n, "lane": lane, "how": how, "before": before,
+                        "after": s3.get("hits"), "index": s3.get("index"), "mode": s3.get("mode"),
+                        "guideHidden": s3.get("guideHidden"), "events": evs})
+            if not strict:
+                ok_all = False
+                if s3.get("hits", before) == before: return False
+                # advanced by more than 1: keep going from the real index if possible
+                if s3.get("index", n) != n:
+                    record("%s session cannot continue cleanly" % label, "FAIL",
+                           "expected index %d, real %s" % (n, s3.get("index"))); return False
+            if n == 3:
+                record("%s guide gone after 3 notes" % label,
+                       "PASS" if s3.get("guideHidden") else "FAIL",
+                       "guideHidden=%s fingerHidden=%s index=%s" % (s3.get("guideHidden"), s3.get("fingerHidden"), s3.get("index")))
+                if shots: screenshot(shots + "-after-note3.png")
+        st = cdp.ev_safe(STATE2_JS, {}) or {}
+        if n_notes == 7:
+            record("%s 7 notes complete" % label,
+                   "PASS" if st.get("hits") == 7 and st.get("mode") == "done" else "FAIL",
+                   "hits=%s mode=%s count=%r method=%s" % (st.get("hits"), st.get("mode"), st.get("count"), method_used))
+            if shots: screenshot(shots + "-done.png")
+        return ok_all
+
+    # 1) OS main judgement
+    screenshot("02-cover.png")
+    if fresh("OS", first=True):
+        run_notes("OS-tap", "os", wrong_first=True, main=True, shots="03-os")
+    # 2) CDP touch, separate fresh session (not a device pass)
+    if time.time() - t_start < 900 and fresh("CDP"):
+        run_notes("CDP-touch", "cdp", shots="04-cdp")
+    else:
+        record("CDP-touch session", "SKIP", "time budget or fresh-state failure, elapsed %.0fs" % (time.time() - t_start))
+    # 3) keyboard (game: window keydown 'asdfjkl;' -> play(k))
+    if time.time() - t_start < 900 and fresh("KEY"):
+        run_notes("keyboard", "key-adb", shots="05-key")
+    else:
+        record("keyboard session", "SKIP", "time budget or fresh-state failure, elapsed %.0fs" % (time.time() - t_start))
+    # 4) same pad, OS tap immediately followed by CDP touch
+    if time.time() - t_start < 1000 and fresh("SWITCH"):
+        st = _poll(cdp, lambda s: s["waiting"] and s["index"] == 0, 45, "switch note1")
+        if st and st["waiting"]:
+            lane, pad, ev0 = st["note"]["lane"], st["padRect"], st["evCount"]
+            how1 = send_input("os", lane, pad)
+            how2 = send_input("cdp", lane, pad)  # immediately, same pad, other input path
+            _poll(cdp, lambda s: s["waiting"] or s["mode"] == "done", 20, "switch settle", step=0.3)
+            time.sleep(1.5)
+            s3 = cdp.ev_safe(STATE2_JS, {}) or {}
+            evs = _events_since(cdp, ev0)
+            record("switch same pad OS tap -> immediate CDP touch stays +1",
+                   "PASS" if s3.get("hits") == 1 else "FAIL",
+                   "%s then %s lane=%d (next note is the same lane) HIT 0->%s index=%s events=%s" % (
+                       how1, how2, lane, s3.get("hits"), s3.get("index"),
+                       json.dumps([e for e in evs if e["padLane"] is not None], ensure_ascii=False)[:900]))
+            detail_log["sessions"]["switch"] = [{"how": [how1, how2], "after": s3.get("hits"), "events": evs}]
+            screenshot("06-switch.png")
+        else:
+            record("switch case", "SKIP", "note 1 never waited")
+    else:
+        record("switch session", "SKIP", "time budget or fresh-state failure, elapsed %.0fs" % (time.time() - t_start))
+
+    # 5) interstitial 3 cases: in-device mock, real code path, NOT real SDK
+    ad_js = """(async () => {
+      const out = {hasMizuAds: !!(window.MizuAds && window.MizuAds.showInterstitialNow),
+        ageBlocked: !!(window.MizuAgeGate && window.MizuAgeGate.interstitialBlocked &&
+                       window.MizuAgeGate.interstitialBlocked()), cases: {}};
+      if (!out.hasMizuAds) return out;
+      const orig = window.MizuAds.showInterstitialNow;
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const mocks = {
+        nostock: done => { if (done) done(); return false; },          // real no-stock form
+        asyncfail: done => { setTimeout(() => done && done(), 300); return true; },
+        shownclosed: done => { setTimeout(() => done && done(), 900); return true; }};
+      let seq = 0;
+      for (const name of Object.keys(mocks)) {
+        seq++;
+        document.querySelectorAll('dialog[open]').forEach(d => { try { d.close(); } catch (e) {} });
+        windowNo = 6; study = false; guideRun = false; mode = 'done';
+        hits = requiredHits(6); adBusy = false; lastMockAdMonotonic = -Infinity;
+        turnAt = performance.now() + seq * 100000;
+        const old = Date.now() - 120000;
+        localStorage.setItem(AD_DEMO_KEY, JSON.stringify(
+          {seen: [adSongIds.get(3), adSongIds.get(4)], last: old}));
+        window.MizuAds.showInterstitialNow = mocks[name];
+        let nav = 0; const go = () => { nav++; };
+        const t0 = Date.now();
+        const taken = tryOfflineInterstitial(go);
+        if (!taken) go();                       // exactly the real caller form
+        await sleep(1800);
+        out.cases[name] = {taken: taken, nav: nav, oldLast: old, t0: t0,
+          schedule: JSON.parse(localStorage.getItem(AD_DEMO_KEY) || 'null'),
+          adBusy: adBusy, song: adSongIds.get(6)};
+      }
+      window.MizuAds.showInterstitialNow = orig;
+      return out;
+    })()"""
+    ad = cdp.ev_safe(ad_js, None)
+    detail_log["ads"] = ad
+    record("interstitial mock setup (in-device mock, NOT real SDK delivery)", "INFO",
+           json.dumps(ad, ensure_ascii=False)[:600] if ad else "eval failed")
+    if ad and ad.get("cases"):
+        c = ad["cases"]
+        a = c.get("nostock", {}); s = a.get("schedule") or {}
+        record("ad case A no stock (sync false): nav once, credit carried, last unchanged",
+               "PASS" if a.get("nav") == 1 and len(s.get("seen", [])) == 3 and s.get("last") == a.get("oldLast") else "FAIL",
+               json.dumps(a, ensure_ascii=False))
+        b = c.get("asyncfail", {}); s = b.get("schedule") or {}
+        carried = len(s.get("seen", [])) == 3 and s.get("last") == b.get("oldLast")
+        record("ad case B accepted then async SDK failure before display: nav once",
+               "PASS" if b.get("nav") == 1 else "FAIL", json.dumps(b, ensure_ascii=False))
+        record("ad case B credit (criterion: no display = 1 owed carried, last not advanced)",
+               "PASS" if carried else "FAIL",
+               "seen=%s last=%s oldLast=%s -- %s" % (s.get("seen"), s.get("last"), b.get("oldLast"),
+                   "carried" if carried else "CONSUMED without display (started=true path has no restore)"))
+        d = c.get("shownclosed", {}); s = d.get("schedule") or {}
+        record("ad case C shown and closed (mock): nav once, credit cleared, last stamped",
+               "PASS" if d.get("nav") == 1 and len(s.get("seen", [])) == 0 and (s.get("last") or 0) >= (d.get("t0") or 0) else "FAIL",
+               json.dumps(d, ensure_ascii=False) + " NOTE: B and C are indistinguishable at the showInterstitialNow(done) interface")
+    else:
+        record("ad cases", "SKIP", "MizuAds/showInterstitialNow unavailable in device: %s" % ad)
+    screenshot("07-ad-end.png")
+    st = cdp.ev_safe(STATE2_JS, None)
+    record("js errors (retest)", "SKIP" if st is None else ("FAIL" if st.get("jsErrors") else "PASS"),
+           (st or {}).get("jsErrors") or "none")
+    detail_log["elapsed_s"] = round(time.time() - t_start, 1)
+    json.dump(detail_log, open(os.path.join(OUT, "retest-detail.json"), "w"), ensure_ascii=False, indent=2)
+    return True
+
+
 def main():
     stage("install start")
     print(adb("install", "-r", "-t", APK, timeout=300), flush=True)
@@ -683,7 +1031,8 @@ def main():
            "nav=%s lang=%s title=%r text=%r" % (st.get("navigatorLanguage"), st.get("lang"), st.get("docTitle"), text[:240]))
     scen = CFG["scenario"]
     still_fg = True
-    if scen == "starry": still_fg = scenario_starry2(cdp)
+    if scen == "starry-retest": still_fg = scenario_starry_retest(cdp)
+    elif scen == "starry": still_fg = scenario_starry2(cdp)
     elif scen == "truck": scenario_truck(cdp)
     elif scen == "ouchi": scenario_ouchi(cdp)
     else: record("scenario", "FAIL", "unknown " + scen)
