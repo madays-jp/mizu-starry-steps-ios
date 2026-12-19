@@ -53,7 +53,7 @@ class CDP:
     def __init__(self):
         import websocket; self.ws_mod = websocket; self.seq = 0; self.ws = None; self.connect()
     def connect(self):
-        deadline = time.time() + 90; last = ""
+        deadline = time.time() + 240; last = ""
         while time.time() < deadline:
             socks = re.findall(r"@(webview_devtools_remote_\d+)", shell("cat /proc/net/unix"))
             ap = pid(); socks = sorted(set(socks), key=lambda x: 0 if ap and x.endswith("_" + ap) else 1)
@@ -65,7 +65,7 @@ class CDP:
                     pages = sorted(pages, key=lambda q: 0 if "localhost" in (q.get("url") or "") else 1)
                     if pages:
                         print("CDP page:", pages[0].get("url"), flush=True)
-                        self.ws = self.ws_mod.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=30, suppress_origin=True)
+                        self.ws = self.ws_mod.create_connection(pages[0]["webSocketDebuggerUrl"], timeout=15, suppress_origin=True)
                         return
                 except Exception as e: last = str(e)
             time.sleep(2)
