@@ -3781,8 +3781,9 @@ function titleChime(){
    本編と同じ pluck（オルゴール質感）で鳴らす8小節ループ、約15秒。
    標準「開いた瞬間からタイトルで曲が鳴る」: 監視タイマー1本が状態を
    見て開始/停止する単一の形なので、遷移コードには一切触れていない。
-   - 鳴るのは表紙（mode==='cover'）だけ。回廊・選曲・本編・結果では
-     必ず止まるので、本編の曲・判定・タイミングと二重再生しない。
+   - 鳴るのは表紙（cover）と回廊マップ（hall）。同じバスのままなので
+     タイトル→マップで途切れない（2026-12-19ユーザー指摘）。選曲・本編・
+     結果では必ず止まるので、本編の曲・判定と二重再生しない。
    - ダイアログ（50曲をきく試聴・絵・ほかのゲーム）や年齢確認が
      開いている間、ミュート（音符OFF）中、背面時は止まり、戻れば再開。
    - 専用バスを短くフェードして切り離すので、予約済みの音も残らない。
@@ -3804,7 +3805,7 @@ const TITLE_SONG=(()=>{
   [7,0,74,.9],[7,1,76,.9],[7,2,72,1.8],[7,3.5,84,.7]];
  const hz=m=>440*Math.pow(2,(m-69)/12);
  let bus=null,nextBar=0,bar=0,notes=0;
- const shouldPlay=()=>mode==='cover'&&!coverMuted&&!document.hidden
+ const shouldPlay=()=>(mode==='cover'||mode==='hall')&&!coverMuted&&!document.hidden
    &&!document.querySelector('dialog[open]')&&!document.getElementById('agegate');
  function scheduleBar(b,t){
   const ch=CHORDS[b];
