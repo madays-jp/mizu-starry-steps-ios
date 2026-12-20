@@ -5452,10 +5452,32 @@ dialog,#collection-dialog,#music-credits,#world-scenes,#extreme-dialog,#games-di
  #hall-title{font-size:24px;margin:3px 0 1px}
  .hall-pager{min-height:38px;margin-bottom:6px}
  #hall-flight{min-height:0}
- .hall-step-plane{min-height:64px;flex-basis:64px}
  .hall-cue{min-height:36px;margin-bottom:6px;padding:4px}
  .hall-footer button{min-height:40px}
  .hall-scroll{padding-bottom:6px}
+}
+/* 回廊のジャンプと音符の上下動を、裏面ボタンと下の案内の間に収める。 */
+.hall-step-plane{margin-block:34px 11px;flex-basis:64px;min-height:64px}
+#hall-mizu{width:auto;height:min(23.3cqw,calc(34% + 10px))}
+#hall-orbs .hall-orb{width:auto;height:min(var(--orb),calc(18% + 6px))}
+#hall-linkstones .hall-orb{width:auto;height:min(var(--orb),calc(10% + 4px))}
+@media(max-height:680px){
+ .hall-scroll{padding-block:max(5px,env(safe-area-inset-top)) 3px}
+ #hall .hall-head,.hall-pager,.hall-cue{margin-bottom:4px}
+ #hall-title,.hall-heading-meta,#hall-extreme{margin-block:0}
+}
+@media(max-height:600px){#hall-doors,#hall-max-links{width:min(100%,282px);align-self:center}}
+/* 低い画面ではスクロール前に案内を読めるよう、窓の直前に置く。 */
+@media(max-height:560px){#hall-flight,.hall-footer{order:1}}
+/* ミーナ調整(2026-12-21): 上の候補そのままだと360x740等でミズーが47px・音符が豆粒になる。
+   601〜780pxでは副題を畳み見出しと窓幅を詰めて回廊へ高さを戻す。文字とボタン高は下げない。 */
+@media(min-height:601px) and (max-height:780px){
+ .hall-head p{display:none}
+ #hall-title{font-size:24px;margin:2px 0 0}
+ #hall .hall-head,.hall-pager{margin-bottom:4px}
+ #hall-doors,#hall-max-links{width:min(100%,282px);align-self:center}
+ .hall-cue{margin-bottom:6px}
+ .hall-scroll{padding-block:max(6px,env(safe-area-inset-top)) 4px}
 }
 </style>
 </body></html>
