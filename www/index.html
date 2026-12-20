@@ -4397,8 +4397,8 @@ function tryOfflineInterstitial(go){
  // 2026-12-20: accepted by the SDK but failed BEFORE display also
  // restores the single owed credit (and the monotonic guard). The
  // credit is only consumed once display is confirmed; the native
- // adapter reports shown===false for failed-to-show / watchdog /
- // show() rejection. The web mock dialog is itself the display, so
+ // adapter reports shown===false only for an explicit failed-to-show
+ // / show() rejection (the 3 s watchdog is unknown, not a no-show). The web mock dialog is itself the display, so
  // it never calls this.
  if(!showOfflineAd('interstitial',go,()=>{writeOfflineAdSchedule(progress);lastMockAdMonotonic=prevMonotonic})){writeOfflineAdSchedule(progress);return false}
  lastMockAdMonotonic=performance.now();
@@ -4812,6 +4812,15 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
     showWatchdog = setTimeout(function () {
       showWatchdog = null;
       adLoaded = false;
+      // 2026-12-20 (DOT e403c03): 3 s with no event is UNKNOWN, not a
+      // confirmed no-show -- the ad can still appear late, after we have
+      // navigated. Reporting false here restored the 3-song credit and
+      // the 60 s stamp, so a late-shown ad was followed by a second ad
+      // at the very next clear exit (reproduced in a browser mock).
+      // undefined = unknown: the credit stays consumed, same player-safe
+      // side as a force-kill between reservation and display. Only an
+      // explicit FailedToShow / show() rejection restores the credit.
+      pendingShown = undefined;
       proceedOnce();
       preload();
     }, 3000);
