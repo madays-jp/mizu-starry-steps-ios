@@ -4706,6 +4706,16 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   var pendingProceed = null;
   var pendingShown = false; // display confirmed for the pending show
   var showWatchdog = null;
+  /* 2026-12-20 Mina final round (Astra 783ef89 follow-up; the explicit
+     pre-display failure itself was already fixed in 1592bc1/ad67c67).
+     Every attempt carries a generation: the show promise and the timers
+     close over theirs, so a promise that only rejects after its own 3 s
+     watchdog let the player out cannot reach into the NEXT attempt and
+     proceed/restore it while its ad is still being waited on (reproduced
+     in a browser mock). Raw SDK events carry no id, so a stray event
+     arriving during a later attempt still cannot be told apart -- that
+     stays unconfirmed on a real SDK. */
+  var showGen = 0;
 
   // Age gate (see the age-gate block above): non-personalized
   // requests for a confirmed child, and no interstitial at all
@@ -4738,8 +4748,23 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   AdMob.addListener('interstitialAdLoaded', function () { adLoaded = true; });
   AdMob.addListener('interstitialAdFailedToLoad', function () { adLoaded = false; });
   AdMob.addListener('interstitialAdShowed', function () {
+    if (!pendingProceed) return; /* stray: its exit already went without it */
     pendingShown = true;
     if (showWatchdog) { clearTimeout(showWatchdog); showWatchdog = null; }
+    /* Dismissed owns the exit from here -- unless the SDK never delivers
+       it, which left adBusy set and the clear exit trapped for good
+       (2026-12-20, reproduced). An interstitial video runs well under
+       30 s plus its end card, so 90 s from Showed is far past any real
+       ad; proceeding does not cut the ad off, the game simply moves on
+       underneath it, and a late Dismissed finds nothing pending. */
+    var gen = showGen;
+    showWatchdog = setTimeout(function () {
+      showWatchdog = null;
+      if (gen !== showGen || !pendingProceed) return;
+      adLoaded = false;
+      proceedOnce(); /* shown already: the credit stays spent */
+      preload();
+    }, 90000);
   });
   AdMob.addListener('interstitialAdDismissed', function () {
     pendingShown = true; // dismissed implies it was on screen
@@ -4803,14 +4828,21 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
     var finish = (typeof done === 'function') ? done : null;
     if (!canRequestAds || !adLoaded || interstitialBlocked() ||
         (window.MizuStore && window.MizuStore.noAds)) {
+      /* 2026-12-20: a failed launch preload used to mean no interstitial
+         for the whole session (nothing ever retried). Warm up again on
+         a due exit; the owed credit is carried by the caller as before. */
+      if (canRequestAds && !adLoaded && !interstitialBlocked() &&
+          !(window.MizuStore && window.MizuStore.noAds)) preload();
       if (finish) finish(false);
       return false;
     }
     lastShownAt = Date.now();
+    var gen = ++showGen;
     pendingShown = false;
     pendingProceed = finish;
     showWatchdog = setTimeout(function () {
       showWatchdog = null;
+      if (gen !== showGen || !pendingProceed) return;
       adLoaded = false;
       // 2026-12-20 (DOT e403c03): 3 s with no event is UNKNOWN, not a
       // confirmed no-show -- the ad can still appear late, after we have
@@ -4824,7 +4856,15 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
       proceedOnce();
       preload();
     }, 3000);
-    AdMob.showInterstitial().catch(function () { proceedOnce(); });
+    AdMob.showInterstitial().catch(function () {
+      /* Only this generation, and only before it reached the screen:
+         a late rejection is not a later attempt's business, and a
+         shown ad's exit belongs to Dismissed / the insurance timer. */
+      if (gen !== showGen || !pendingProceed || pendingShown) return;
+      adLoaded = false;
+      proceedOnce(); /* pendingShown is false: the credit is restored */
+      preload();
+    });
     return true;
   };
 
@@ -5106,6 +5146,7 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   var rewardEarned = false;
   var rewardAction = null;
   var rewardWatchdog = null;
+  var rewardGen = 0; /* 2026-12-20: attempt generation, see show() below */
 
   function refreshPanel() { /* Starry Steps: no panel refresh hook; the adapter owns the post-grant UI. */ }
   function preloadReward() {
@@ -5123,6 +5164,7 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
   }
   function endRewardFlow() {
     if (rewardWatchdog) { clearTimeout(rewardWatchdog); rewardWatchdog = null; }
+    rewardGen++; /* this attempt's promise/timers own nothing any more */
     rewardBusy = false;
     rewardAction = null;
   }
@@ -5158,14 +5200,29 @@ intro(pickStage());openCover();requestAnimationFrame(frame)
       rewardBusy = true;
       rewardEarned = false;
       rewardAction = (typeof action === 'function') ? action : null;
-      /* Safety net: if neither dismiss nor failure ever arrives, free the flow. */
+      /* 2026-12-20 Mina final round: the promise and the watchdog close
+         over this attempt's generation. A promise resolving only after
+         its own watchdog freed the flow used to mark the NEXT attempt
+         earned, so dismissing that one unearned still granted the
+         helper (reproduced in a browser mock). */
+      var gen = ++rewardGen;
+      /* Safety net: if neither dismiss nor failure ever arrives, free the
+         flow -- but a reward already earned is still granted once; the
+         player watched the ad (it used to be dropped silently). */
       rewardWatchdog = setTimeout(function () {
         rewardWatchdog = null;
+        if (gen !== rewardGen) return;
+        var earned = rewardEarned, act = rewardAction;
+        rewardEarned = false;
+        rewardLoaded = false;
         endRewardFlow();
+        if (earned && act) act();
+        preloadReward();
       }, 120000);
       AdMob.showRewardVideoAd()
-        .then(function () { rewardEarned = true; }) /* resolves when the reward is earned */
+        .then(function () { if (gen === rewardGen) rewardEarned = true; }) /* resolves when the reward is earned */
         .catch(function () {
+          if (gen !== rewardGen) return;
           if (!rewardEarned) { endRewardFlow(); preloadReward(); }
         });
     }
