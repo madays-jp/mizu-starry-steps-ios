@@ -1,0 +1,2061 @@
+{
+  "env": {
+    "api": "35",
+    "release": "15",
+    "webview": "versionName=124.0.6367.219",
+    "wm": "Physical size: 1080x2400 / Physical density: 420\nOverride density: 480",
+    "model": "sdk_gphone64_x86_64",
+    "run": "https://github.com/madays-jp/mizu-starry-steps-ios/actions/runs/50556205695",
+    "sha": "48725ae5b914022ad7f2e0194d2c97aed60a30b1"
+  },
+  "sessions": {
+    "OS-tap": [
+      {
+        "wrong": 3,
+        "how": "adb input tap 474 2095 (css 158.1,674.2)",
+        "events": [
+          {
+            "t": 30841,
+            "wall": 1797724781544,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 3,
+            "target": "pad",
+            "x": 158,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 30843,
+            "wall": 1797724781546,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 3,
+            "target": "pad on",
+            "x": 158,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 31029,
+            "wall": 1797724781733,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 3,
+            "target": "pad",
+            "x": 158,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 31029,
+            "wall": 1797724781733,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 3,
+            "target": "pad",
+            "x": 158,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          }
+        ],
+        "after": {
+          "hits": 0,
+          "index": 0
+        }
+      },
+      {
+        "note": 1,
+        "lane": 0,
+        "how": "adb input tap 84 2095 (css 28.0,674.2)",
+        "before": 0,
+        "after": 1,
+        "index": 1,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 33591,
+            "wall": 1797724784295,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 33596,
+            "wall": 1797724784300,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0
+            }
+          },
+          {
+            "t": 33865,
+            "wall": 1797724784569,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.185
+            }
+          },
+          {
+            "t": 33866,
+            "wall": 1797724784569,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.185
+            }
+          }
+        ]
+      },
+      {
+        "note": 2,
+        "lane": 0,
+        "how": "adb input tap 84 2095 (css 28.0,674.2)",
+        "before": 1,
+        "after": 2,
+        "index": 2,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 37525,
+            "wall": 1797724788228,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 1
+            }
+          },
+          {
+            "t": 37526,
+            "wall": 1797724788229,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1
+            }
+          },
+          {
+            "t": 37767,
+            "wall": 1797724788470,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1.188
+            }
+          },
+          {
+            "t": 37767,
+            "wall": 1797724788470,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1.188
+            }
+          }
+        ]
+      },
+      {
+        "note": 3,
+        "lane": 4,
+        "how": "adb input tap 606 2095 (css 201.9,674.2)",
+        "before": 2,
+        "after": 3,
+        "index": 3,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 42065,
+            "wall": 1797724792769,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 2
+            }
+          },
+          {
+            "t": 42066,
+            "wall": 1797724792769,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2
+            }
+          },
+          {
+            "t": 42211,
+            "wall": 1797724792915,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2.065
+            }
+          },
+          {
+            "t": 42211,
+            "wall": 1797724792915,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2.065
+            }
+          }
+        ]
+      },
+      {
+        "note": 4,
+        "lane": 4,
+        "how": "adb input tap 606 2095 (css 201.9,674.2)",
+        "before": 3,
+        "after": 4,
+        "index": 4,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 50315,
+            "wall": 1797724801019,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 3
+            }
+          },
+          {
+            "t": 50316,
+            "wall": 1797724801020,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3
+            }
+          },
+          {
+            "t": 50608,
+            "wall": 1797724801312,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3.278
+            }
+          },
+          {
+            "t": 50608,
+            "wall": 1797724801312,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3.278
+            }
+          }
+        ]
+      },
+      {
+        "note": 5,
+        "lane": 5,
+        "how": "adb input tap 735 2095 (css 245.1,674.2)",
+        "before": 4,
+        "after": 5,
+        "index": 5,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 54634,
+            "wall": 1797724805338,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 4
+            }
+          },
+          {
+            "t": 54635,
+            "wall": 1797724805339,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4
+            }
+          },
+          {
+            "t": 54957,
+            "wall": 1797724805660,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4.185
+            }
+          },
+          {
+            "t": 54957,
+            "wall": 1797724805661,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4.185
+            }
+          }
+        ]
+      },
+      {
+        "note": 6,
+        "lane": 5,
+        "how": "adb input tap 735 2095 (css 245.1,674.2)",
+        "before": 5,
+        "after": 6,
+        "index": 6,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 58757,
+            "wall": 1797724809461,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 5
+            }
+          },
+          {
+            "t": 58758,
+            "wall": 1797724809462,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5
+            }
+          },
+          {
+            "t": 59011,
+            "wall": 1797724809715,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5.093
+            }
+          },
+          {
+            "t": 59012,
+            "wall": 1797724809715,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5.093
+            }
+          }
+        ]
+      },
+      {
+        "note": 7,
+        "lane": 4,
+        "how": "adb input tap 606 2095 (css 201.9,674.2)",
+        "before": 6,
+        "after": 7,
+        "index": 7,
+        "mode": "done",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 62118,
+            "wall": 1797724812821,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 6
+            }
+          },
+          {
+            "t": 62125,
+            "wall": 1797724812829,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6
+            }
+          },
+          {
+            "t": 62269,
+            "wall": 1797724812973,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6
+            }
+          },
+          {
+            "t": 62270,
+            "wall": 1797724812973,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6
+            }
+          }
+        ]
+      }
+    ],
+    "CDP-touch": [
+      {
+        "note": 1,
+        "lane": 0,
+        "how": "CDP touch css 28.0,674.2",
+        "before": 0,
+        "after": 1,
+        "index": 1,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 17011,
+            "wall": 1797724838367,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 17015,
+            "wall": 1797724838372,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0
+            }
+          },
+          {
+            "t": 17586,
+            "wall": 1797724838942,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.371
+            }
+          },
+          {
+            "t": 17586,
+            "wall": 1797724838942,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.371
+            }
+          }
+        ]
+      },
+      {
+        "note": 2,
+        "lane": 0,
+        "how": "CDP touch css 28.0,674.2",
+        "before": 1,
+        "after": 2,
+        "index": 2,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 20925,
+            "wall": 1797724842282,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 1
+            }
+          },
+          {
+            "t": 20926,
+            "wall": 1797724842282,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1
+            }
+          },
+          {
+            "t": 21340,
+            "wall": 1797724842696,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1.278
+            }
+          },
+          {
+            "t": 21340,
+            "wall": 1797724842696,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 1.278
+            }
+          }
+        ]
+      },
+      {
+        "note": 3,
+        "lane": 4,
+        "how": "CDP touch css 201.9,674.2",
+        "before": 2,
+        "after": 3,
+        "index": 3,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 24576,
+            "wall": 1797724845932,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 2
+            }
+          },
+          {
+            "t": 24577,
+            "wall": 1797724845933,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2
+            }
+          },
+          {
+            "t": 25213,
+            "wall": 1797724846569,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2.463
+            }
+          },
+          {
+            "t": 25213,
+            "wall": 1797724846569,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 2.463
+            }
+          }
+        ]
+      },
+      {
+        "note": 4,
+        "lane": 4,
+        "how": "CDP touch css 201.9,674.2",
+        "before": 3,
+        "after": 4,
+        "index": 4,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 31281,
+            "wall": 1797724852637,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 3
+            }
+          },
+          {
+            "t": 31282,
+            "wall": 1797724852638,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3
+            }
+          },
+          {
+            "t": 31890,
+            "wall": 1797724853246,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3.466
+            }
+          },
+          {
+            "t": 31890,
+            "wall": 1797724853246,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 3.466
+            }
+          }
+        ]
+      },
+      {
+        "note": 5,
+        "lane": 5,
+        "how": "CDP touch css 245.1,674.2",
+        "before": 4,
+        "after": 5,
+        "index": 5,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 35131,
+            "wall": 1797724856487,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 4
+            }
+          },
+          {
+            "t": 35132,
+            "wall": 1797724856488,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4
+            }
+          },
+          {
+            "t": 35541,
+            "wall": 1797724856897,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4.237
+            }
+          },
+          {
+            "t": 35541,
+            "wall": 1797724856897,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 4.237
+            }
+          }
+        ]
+      },
+      {
+        "note": 6,
+        "lane": 5,
+        "how": "CDP touch css 245.1,674.2",
+        "before": 5,
+        "after": 6,
+        "index": 6,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 38462,
+            "wall": 1797724859818,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 5
+            }
+          },
+          {
+            "t": 38463,
+            "wall": 1797724859819,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 5,
+            "target": "pad target on good-tap",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5
+            }
+          },
+          {
+            "t": 39090,
+            "wall": 1797724860446,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5.466
+            }
+          },
+          {
+            "t": 39090,
+            "wall": 1797724860446,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 5,
+            "target": "pad",
+            "x": 245,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 5.466
+            }
+          }
+        ]
+      },
+      {
+        "note": 7,
+        "lane": 4,
+        "how": "CDP touch css 201.9,674.2",
+        "before": 6,
+        "after": 7,
+        "index": 7,
+        "mode": "done",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 41900,
+            "wall": 1797724863256,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 6
+            }
+          },
+          {
+            "t": 41900,
+            "wall": 1797724863257,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 4,
+            "target": "pad target on good-tap",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6
+            }
+          },
+          {
+            "t": 42415,
+            "wall": 1797724863771,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6.371
+            }
+          },
+          {
+            "t": 42415,
+            "wall": 1797724863771,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 4,
+            "target": "pad",
+            "x": 202,
+            "y": 674,
+            "state": {
+              "hits": 7,
+              "index": 7,
+              "mode": "run",
+              "lane": null,
+              "beat": null,
+              "at": 6.371
+            }
+          }
+        ]
+      }
+    ],
+    "keyboard": [
+      {
+        "note": 1,
+        "lane": 0,
+        "how": "adb keyevent 29 (a)",
+        "before": 0,
+        "after": 1,
+        "index": 1,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 16428,
+            "wall": 1797724887099,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "a",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 16428,
+            "wall": 1797724887099,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "a",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          }
+        ]
+      },
+      {
+        "note": 2,
+        "lane": 0,
+        "how": "adb keyevent 29 (a)",
+        "before": 1,
+        "after": 2,
+        "index": 2,
+        "mode": "run",
+        "guideHidden": false,
+        "events": [
+          {
+            "t": 20060,
+            "wall": 1797724890732,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "a",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 1
+            }
+          },
+          {
+            "t": 20060,
+            "wall": 1797724890732,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "a",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 1
+            }
+          }
+        ]
+      },
+      {
+        "note": 3,
+        "lane": 4,
+        "how": "adb keyevent 38 (j)",
+        "before": 2,
+        "after": 3,
+        "index": 3,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 23582,
+            "wall": 1797724894254,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 2
+            }
+          },
+          {
+            "t": 23583,
+            "wall": 1797724894254,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 2,
+              "index": 2,
+              "mode": "run",
+              "lane": 4,
+              "beat": 2,
+              "at": 2
+            }
+          }
+        ]
+      },
+      {
+        "note": 4,
+        "lane": 4,
+        "how": "adb keyevent 38 (j)",
+        "before": 3,
+        "after": 4,
+        "index": 4,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 30221,
+            "wall": 1797724900892,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 3
+            }
+          },
+          {
+            "t": 30221,
+            "wall": 1797724900893,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 3,
+              "index": 3,
+              "mode": "run",
+              "lane": 4,
+              "beat": 3,
+              "at": 3
+            }
+          }
+        ]
+      },
+      {
+        "note": 5,
+        "lane": 5,
+        "how": "adb keyevent 39 (k)",
+        "before": 4,
+        "after": 5,
+        "index": 5,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 34019,
+            "wall": 1797724904690,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "k",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 4
+            }
+          },
+          {
+            "t": 34021,
+            "wall": 1797724904692,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "k",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 4,
+              "index": 4,
+              "mode": "run",
+              "lane": 5,
+              "beat": 4,
+              "at": 4
+            }
+          }
+        ]
+      },
+      {
+        "note": 6,
+        "lane": 5,
+        "how": "adb keyevent 39 (k)",
+        "before": 5,
+        "after": 6,
+        "index": 6,
+        "mode": "run",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 37367,
+            "wall": 1797724908039,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "k",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 5
+            }
+          },
+          {
+            "t": 37367,
+            "wall": 1797724908039,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "k",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 5,
+              "index": 5,
+              "mode": "run",
+              "lane": 5,
+              "beat": 5,
+              "at": 5
+            }
+          }
+        ]
+      },
+      {
+        "note": 7,
+        "lane": 4,
+        "how": "adb keyevent 38 (j)",
+        "before": 6,
+        "after": 7,
+        "index": 7,
+        "mode": "done",
+        "guideHidden": true,
+        "events": [
+          {
+            "t": 41064,
+            "wall": 1797724911736,
+            "phase": "capture-before",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 6
+            }
+          },
+          {
+            "t": 41064,
+            "wall": 1797724911736,
+            "phase": "bubble-after",
+            "type": "keydown",
+            "pointerType": null,
+            "detail": 0,
+            "key": "j",
+            "padLane": null,
+            "target": "BODY",
+            "x": null,
+            "y": null,
+            "state": {
+              "hits": 6,
+              "index": 6,
+              "mode": "run",
+              "lane": 4,
+              "beat": 6,
+              "at": 6
+            }
+          }
+        ]
+      }
+    ],
+    "switch": [
+      {
+        "how": [
+          "adb input tap 84 2095 (css 28.0,674.2)",
+          "CDP touch css 28.0,674.2"
+        ],
+        "after": 1,
+        "events": [
+          {
+            "t": 13340,
+            "wall": 1797724932456,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 0,
+              "index": 0,
+              "mode": "run",
+              "lane": 0,
+              "beat": 0,
+              "at": 0
+            }
+          },
+          {
+            "t": 13341,
+            "wall": 1797724932456,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad target on good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0
+            }
+          },
+          {
+            "t": 13513,
+            "wall": 1797724932629,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0
+            }
+          },
+          {
+            "t": 13513,
+            "wall": 1797724932629,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad good-tap",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0
+            }
+          },
+          {
+            "t": 13775,
+            "wall": 1797724932891,
+            "phase": "capture-before",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.278
+            }
+          },
+          {
+            "t": 13862,
+            "wall": 1797724932978,
+            "phase": "bubble-after",
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "detail": 0,
+            "key": null,
+            "padLane": 0,
+            "target": "pad on",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.278
+            }
+          },
+          {
+            "t": 14473,
+            "wall": 1797724933589,
+            "phase": "capture-before",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.929
+            }
+          },
+          {
+            "t": 14474,
+            "wall": 1797724933590,
+            "phase": "bubble-after",
+            "type": "click",
+            "pointerType": "touch",
+            "detail": 1,
+            "key": null,
+            "padLane": 0,
+            "target": "pad",
+            "x": 28,
+            "y": 674,
+            "state": {
+              "hits": 1,
+              "index": 1,
+              "mode": "run",
+              "lane": 0,
+              "beat": 1,
+              "at": 0.929
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ads": {
+    "hasMizuAds": true,
+    "ageBlocked": false,
+    "cases": {
+      "nostock": {
+        "taken": false,
+        "nav": 1,
+        "oldLast": 1797724818638,
+        "t0": 1797724938638,
+        "schedule": {
+          "seen": [
+            "ちょうちょう",
+            "むすんでひらいて",
+            "かえるの合唱"
+          ],
+          "last": 1797724818638
+        },
+        "adBusy": false,
+        "song": "かえるの合唱"
+      },
+      "asyncfail": {
+        "taken": true,
+        "nav": 1,
+        "oldLast": 1797724820495,
+        "t0": 1797724940496,
+        "schedule": {
+          "seen": [],
+          "last": 1797724940496
+        },
+        "adBusy": false,
+        "song": "かえるの合唱"
+      },
+      "shownclosed": {
+        "taken": true,
+        "nav": 1,
+        "oldLast": 1797724822297,
+        "t0": 1797724942297,
+        "schedule": {
+          "seen": [],
+          "last": 1797724942297
+        },
+        "adBusy": false,
+        "song": "かえるの合唱"
+      }
+    }
+  },
+  "elapsed_s": 180.8
+}

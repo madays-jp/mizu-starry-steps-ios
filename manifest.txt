@@ -1,0 +1,4 @@
+versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.0
+      android.permission.INTERNET
+      android.permission.INTERNET: granted=true

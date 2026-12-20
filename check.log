@@ -1,0 +1,308 @@
++ SDK=/usr/local/lib/android/sdk
++ export PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/opt/hostedtoolcache/node/22.24.0/x64/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:/opt/hostedtoolcache/node/22.24.0/x64/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ pip install --quiet websocket-client
++ export ANDROID_USER_HOME=/home/runner/.android
++ ANDROID_USER_HOME=/home/runner/.android
++ mkdir -p /home/runner/.android/avd
++ echo no
++ avdmanager create avd -n mizu -k 'system-images;android-35;google_apis;x86_64' --force
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Do you wish to create a custom hardware profile? [no] ++ find /home/runner -path '*mizu.avd/config.ini'
+++ head -n 1
++ CFG=/home/runner/.android/avd/mizu.avd/config.ini
++ echo 'AVD config: /home/runner/.android/avd/mizu.avd/config.ini'
+AVD config: /home/runner/.android/avd/mizu.avd/config.ini
++ avdmanager list avd
++ head -n 20
+Available Android Virtual Devices:
+    Name: mizu
+    Path: /home/runner/.android/avd/mizu.avd
+  Target: Google APIs (Google Inc.)
+          Based on: Android 15.0 ("VanillaIceCream") Tag/ABI: google_apis/x86_64
+  Sdcard: 512 MB
++ cat
++ timeout 300 adb wait-for-device
++ nohup emulator -avd mizu -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -cores 4 -memory 6144 -no-metrics -noaudio -camera-back none -camera-front none -netdelay none -netspeed full -prop persist.sys.language=ja -prop persist.sys.country=JP -prop persist.sys.locale=ja-JP
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+++ seq 1 90
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 1: '
+boot 1: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 2: '
+boot 2: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ B=
++ echo 'boot 3: '
+boot 3: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=
++ echo 'boot 4: '
+boot 4: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ B=
++ echo 'boot 5: '
+boot 5: 
++ '[' '' = 1 ']'
++ sleep 5
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=1
++ echo 'boot 6: 1'
+boot 6: 1
++ '[' 1 = 1 ']'
++ break
++ adb shell getprop ro.build.version.release
+15
++ adb shell getprop persist.sys.locale
+
++ adb shell getprop persist.sys.language
+
++ adb shell settings get system system_locales
+null
++ adb root
+restarting adbd as root
++ timeout 300 adb wait-for-device
++ adb shell setprop persist.sys.locale ja-JP
++ adb shell setprop persist.sys.language ja
++ adb shell setprop persist.sys.country JP
++ adb shell settings put system system_locales ja-JP
++ adb shell settings put global hide_error_dialogs 1
++ adb shell setprop sys.boot_completed 0
++ adb shell stop
++ adb shell start
+++ seq 1 60
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 1: 0'
+reboot 1: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 2: 0'
+reboot 2: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 3: 0'
+reboot 3: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 4: 0'
+reboot 4: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 5: 0'
+reboot 5: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 6: 0'
+reboot 6: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ B=0
++ echo 'reboot 7: 0'
+reboot 7: 0
++ '[' 0 = 1 ']'
++ sleep 5
++ for i in $(seq 1 60)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ B=1
++ echo 'reboot 8: 1'
+reboot 8: 1
++ '[' 1 = 1 ']'
++ break
++ adb shell getprop persist.sys.locale
+ja-JP
++ adb shell settings get system system_locales
+null
++ adb shell wm size
+Physical size: 1080x2400
++ adb shell wm density
+Physical density: 420
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put global hide_error_dialogs 1
++ adb shell input keyevent 82
++ sleep 15
++ adb shell input keyevent 4
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
+Broadcasting: Intent { act=android.intent.action.CLOSE_SYSTEM_DIALOGS flg=0x400000 }
+Broadcast completed: result=0
++ sleep 5
++ adb shell input keyevent 4
+++ seq 1 24
++ for i in $(seq 1 24)
+++ timeout 10 adb shell service check package
+++ tr -d '\r'
++ P='Service package: found'
+++ tr -d '\r'
+++ timeout 10 adb shell service check activity
++ A='Service activity: found'
+++ timeout 10 adb shell service check window
+++ tr -d '\r'
++ W='Service window: found'
+++ timeout 10 adb shell cat /proc/loadavg
+++ tr -d '\r'
++ echo 'settle 1: Service package: found / Service activity: found / Service window: found load=21.20 5.88 2.02 33/2282 4814'
+settle 1: Service package: found / Service activity: found / Service window: found load=21.20 5.88 2.02 33/2282 4814
++ case "$P$A$W" in
++ break
++ sleep 90
++ adb shell input keyevent 4
++ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
+Broadcasting: Intent { act=android.intent.action.CLOSE_SYSTEM_DIALOGS flg=0x400000 }
+Broadcast completed: result=0
++ timeout 15 adb shell cat /proc/loadavg
+6.75 5.45 2.25 1/2433 5595
++ timeout 15 adb shell getprop sys.boot_completed
+1
++ sleep 5
++ python3 tools/emulator-check/check.py android/app/build/outputs/apk/debug/app-debug.apk
+STAGE 23:59:07.815Z +0.0s  install start
+Performing Streamed Install
+Success
+
+STAGE 23:59:08.072Z +0.3s  install done
+STAGE 23:59:10.357Z +2.5s  wm size/density: Physical size: 1080x2400 / Physical density: 420
+Override density: 480
+STAGE 23:59:10.394Z +2.6s  logcat streaming started (pid 3773)
+STAGE 23:59:10.394Z +2.6s  am start
+[23:59:12.573Z +4.8s] screenshot 00a-splash.png 366553 bytes
+[23:59:19.592Z +11.8s] [PASS] launch: pid=5717
+[23:59:20.315Z +12.5s] screenshot 00-launch.png 1248906 bytes
+CDP page: https://localhost/
+[23:59:24.231Z +16.4s] screenshot 01-first-launch.png 1248906 bytes
+[23:59:24.231Z +16.4s] [INFO] first launch state: {"href": "https://localhost/", "lang": "ja", "navigatorLanguage": "ja-JP", "docTitle": "ミズーと星色ステップ｜みんなの50曲", "innerWidth": 360, "innerHeight": 752, "devicePixelRatio": 3, "ageGate": true, "bannerVar": "", "hallVar": "66px", "hallHidden": true, "tabsRect": null, "bannerEventH": 0, "adLoaded": false, "adSize": null, "adFailed": "", "mizuBannerState": null, "h1": ["きらきら星", "まどを えらぶ", "50曲をきく", "星あつめ", "特別ゲキムズ曲", "ミズーと\n星色ステップ"], "visibleText": "MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム 生年月日を入力してください 広告の表示方法を決めるための確認です。生年月日そのものは保存されず、生まれた年と判定結果だけがこの端末に保存されます。 年（西暦） 月 月 1 2 3 4 5 6 7 8 9 10 11 12 日 日 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 決定", "interactive": [{"id": "", "t": "ド\nL", "top": 633, "bottom": 715, "left": 7, "right": 49, "pos": ""}, {"id": "", "t": "レ\nR", "top": 633, "bottom": 715, "left": 51, "right": 92, "pos": ""}, {"id": "", "t": "ミ\nL", "top": 633, "bottom": 715, "left": 94, "right": 136, "pos": ""}, {"id": "", "t": "ファ\nR", "top": 633, "bottom": 715, "left": 138, "rig
+[23:59:24.231Z +16.4s] [PASS] age gate on first launch: present=True
+[23:59:24.260Z +16.4s] [PASS] age gate passable: 
+[23:59:27.266Z +19.5s] [PASS] japanese device opens in japanese (no language tap): nav=ja-JP lang=ja title='ミズーと星色ステップ｜みんなの50曲' text='MIZU • STARRY STEPS 01 / 50 きらきら星 あった おと 0 / 7 ド L レ R ミ L ファ R ソ L ラ R シ L ド↑ R どのおとも おして 音をためせるよ MA DAYS おとを おいかけよう！ ミズーと 星色ステップ STARRY STEPS ♪ おとで あそぶ › 星あかりの回廊 ↗ ♪ 50曲をきく・クレジット 絵50枚をみる 音 ON ほかのゲーム'
+[23:59:27.361Z +19.5s] [INFO] device / build identity: {"api": "35", "release": "15", "webview": "versionName=124.0.6367.219", "wm": "Physical size: 1080x2400 / Physical density: 420\nOverride density: 480", "model": "sdk_gphone64_x86_64", "run": "https://github.com/madays-jp/mizu-starry-steps-ios/actions/runs/50556205695", "sha": "48725ae5b914022ad7f2e0194d2c97aed60a30b1"}
+[23:59:29.056Z +21.2s] screenshot 02-cover.png 3289911 bytes
+[23:59:29.059Z +21.2s] [INFO] instrument OS: installed
+[23:59:31.521Z +23.7s] [PASS] OS tap calibration OS: device (270, 600)->css {'x': 90, 'y': 176, 'pointerType': 'touch'}, (810, 1800)->css {'x': 270, 'y': 576, 'pointerType': 'touch'}; scale x=3.000 y=3.000 offsetPx x=0.0 y=72.0 (status/insets included)
+[23:59:31.532Z +23.7s] [PASS] stage1 panel OS (DOM navigation only, not input under test): clicked 259x50@588 {'mode': 'menu', 'title': 'きらきら星'}
+[23:59:36.374Z +28.6s] [PASS] stage1 run OS: clicked 281x37@387 mode=run study=True guideRun=True notes=7 beats=0.979 inner=360x752 dpr=3
+[23:59:38.453Z +30.6s] [PASS] OS-tap guide note 1 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble='『ド』が線にきたよ\n下の『ド』をおして！'
+[23:59:42.151Z +34.3s] screenshot 03-os-guide-note1.png 1872143 bytes
+[23:59:44.508Z +36.7s] [PASS] OS-tap wrong pad OS tap = +0 (design: miss notice, note keeps waiting): adb input tap 474 2095 (css 158.1,674.2) wrongLane=3 hits=0 index=0 events=[{"t": 30841, "wall": 1797724781544, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 3, "target": "pad", "x": 158, "y": 674, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 30843, "wall": 1797724781546, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 3, "target": "pad on", "x": 158, "y": 674, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 31029, "wall": 1797724781733, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 3, "target": "pad", "
+[23:59:48.176Z +40.4s] [PASS] OS-tap note 1 strict +1: adb input tap 84 2095 (css 28.0,674.2) lane=0 HIT 0->1 (after settle) index=1 mode=run events=[{"t": 33591, "wall": 1797724784295, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target", "x": 28, "y": 674, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 33596, "wall": 1797724784300, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target on good-tap", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0}}, {"t": 33865, "wall": 1797724784569, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 0, "target": "pad on good-tap", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0.185}}, {"t": 33866, "wall": 1797724784569, "phase": "bubble-after", "ty
+[23:59:48.425Z +40.6s] [PASS] OS-tap guide note 2 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble=''
+[23:59:52.577Z +44.8s] [PASS] OS-tap note 2 strict +1: adb input tap 84 2095 (css 28.0,674.2) lane=0 HIT 1->2 (after settle) index=2 mode=run events=[{"t": 37525, "wall": 1797724788228, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 1}}, {"t": 37526, "wall": 1797724788229, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target on good-tap", "x": 28, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 1}}, {"t": 37767, "wall": 1797724788470, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 0, "target": "pad good-tap", "x": 28, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 1.188}}, {"t": 37767, "wall": 1797724788470, "phase": "bubble-after", "type"
+[23:59:52.926Z +45.1s] [PASS] OS-tap guide note 3 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=4 lane=4 bubble=''
+[23:59:56.912Z +49.1s] [PASS] OS-tap note 3 strict +1: adb input tap 606 2095 (css 201.9,674.2) lane=4 HIT 2->3 (after settle) index=3 mode=run events=[{"t": 42065, "wall": 1797724792769, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 2}}, {"t": 42066, "wall": 1797724792769, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad on good-tap", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 2}}, {"t": 42211, "wall": 1797724792915, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad on good-tap", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 2.065}}, {"t": 42211, "wall": 1797724792915, "phase": "bubble-after", "type": "click
+[23:59:56.912Z +49.1s] [PASS] OS-tap guide gone after 3 notes: guideHidden=True fingerHidden=False index=3
+[00:00:00.614Z +52.8s] screenshot 03-os-after-note3.png 2134479 bytes
+[00:00:05.430Z +57.6s] [PASS] OS-tap note 4 strict +1: adb input tap 606 2095 (css 201.9,674.2) lane=4 HIT 3->4 (after settle) index=4 mode=run events=[{"t": 50315, "wall": 1797724801019, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 3}}, {"t": 50316, "wall": 1797724801020, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad on good-tap", "x": 202, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 3}}, {"t": 50608, "wall": 1797724801312, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 3.278}}, {"t": 50608, "wall": 1797724801312, "phase": "bubble-after", "type": "click", "pointerT
+[00:00:09.350Z +61.5s] [PASS] OS-tap note 5 strict +1: adb input tap 735 2095 (css 245.1,674.2) lane=5 HIT 4->5 (after settle) index=5 mode=run events=[{"t": 54634, "wall": 1797724805338, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target", "x": 245, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 4}}, {"t": 54635, "wall": 1797724805339, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target on good-tap", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 4}}, {"t": 54957, "wall": 1797724805660, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 5, "target": "pad", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 4.185}}, {"t": 54957, "wall": 1797724805661, "phase": "bubble-after", "type": "cli
+[00:00:13.170Z +65.4s] [PASS] OS-tap note 6 strict +1: adb input tap 735 2095 (css 245.1,674.2) lane=5 HIT 5->6 (after settle) index=6 mode=run events=[{"t": 58757, "wall": 1797724809461, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 5}}, {"t": 58758, "wall": 1797724809462, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target on good-tap", "x": 245, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 5}}, {"t": 59011, "wall": 1797724809715, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 5, "target": "pad on good-tap", "x": 245, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 5.093}}, {"t": 59012, "wall": 1797724809715, "phase": "bubble-after", 
+[00:00:18.655Z +70.8s] [PASS] OS-tap note 7 strict +1: adb input tap 606 2095 (css 201.9,674.2) lane=4 HIT 6->7 (after settle) index=7 mode=done events=[{"t": 62118, "wall": 1797724812821, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target", "x": 202, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 6}}, {"t": 62125, "wall": 1797724812829, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target on good-tap", "x": 202, "y": 674, "state": {"hits": 7, "index": 7, "mode": "run", "lane": null, "beat": null, "at": 6}}, {"t": 62269, "wall": 1797724812973, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad on good-tap", "x": 202, "y": 674, "state": {"hits": 7, "index": 7, "mode": "run", "lane": null, "beat": null, "at": 6}}, {"t": 62270, "wall": 1797724812973, "phase": "bubble-
+[00:00:18.938Z +71.1s] [PASS] OS-tap 7 notes complete: hits=7 mode=done count='7 / 7' method=os
+[00:00:22.126Z +74.3s] screenshot 03-os-done.png 2262110 bytes
+[00:00:29.132Z +81.3s] [INFO] instrument CDP: installed
+[00:00:31.597Z +83.8s] [PASS] OS tap calibration CDP: device (270, 600)->css {'x': 90, 'y': 176, 'pointerType': 'touch'}, (810, 1800)->css {'x': 270, 'y': 576, 'pointerType': 'touch'}; scale x=3.000 y=3.000 offsetPx x=0.0 y=72.0 (status/insets included)
+[00:00:31.815Z +84.0s] [PASS] stage1 panel CDP (DOM navigation only, not input under test): clicked 259x50@588 {'mode': 'menu', 'title': 'きらきら星'}
+[00:00:33.135Z +85.3s] [PASS] stage1 run CDP: clicked 281x37@387 mode=run study=True guideRun=True notes=7 beats=0.979 inner=360x752 dpr=3
+[00:00:35.999Z +88.2s] [PASS] CDP-touch guide note 1 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble='『ド』が線にきたよ\n下の『ド』をおして！'
+[00:00:38.838Z +91.0s] screenshot 04-cdp-guide-note1.png 1883594 bytes
+[00:00:42.426Z +94.6s] [PASS] CDP-touch note 1 strict +1: CDP touch css 28.0,674.2 lane=0 HIT 0->1 (after settle) index=1 mode=run events=[{"t": 17011, "wall": 1797724838367, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target", "x": 28, "y": 674, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 17015, "wall": 1797724838372, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target on good-tap", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0}}, {"t": 17586, "wall": 1797724838942, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 0, "target": "pad", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0.371}}, {"t": 17586, "wall": 1797724838942, "phase": "bubble-after", "type": "click"
+[00:00:42.560Z +94.7s] [PASS] CDP-touch guide note 2 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble=''
+[00:00:46.073Z +98.3s] [PASS] CDP-touch note 2 strict +1: CDP touch css 28.0,674.2 lane=0 HIT 1->2 (after settle) index=2 mode=run events=[{"t": 20925, "wall": 1797724842282, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 1}}, {"t": 20926, "wall": 1797724842282, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target on good-tap", "x": 28, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 1}}, {"t": 21340, "wall": 1797724842696, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 0, "target": "pad", "x": 28, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 1.278}}, {"t": 21340, "wall": 1797724842696, "phase": "bubble-after", "type": "click"
+[00:00:46.200Z +98.4s] [PASS] CDP-touch guide note 3 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=4 lane=4 bubble=''
+[00:00:49.790Z +102.0s] [PASS] CDP-touch note 3 strict +1: CDP touch css 201.9,674.2 lane=4 HIT 2->3 (after settle) index=3 mode=run events=[{"t": 24576, "wall": 1797724845932, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target", "x": 202, "y": 674, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 2}}, {"t": 24577, "wall": 1797724845933, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target on good-tap", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 2}}, {"t": 25213, "wall": 1797724846569, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 2.463}}, {"t": 25213, "wall": 1797724846569, "phase": "bubble-after", "type": "cli
+[00:00:49.791Z +102.0s] [PASS] CDP-touch guide gone after 3 notes: guideHidden=True fingerHidden=False index=3
+[00:00:52.985Z +105.2s] screenshot 04-cdp-after-note3.png 2147751 bytes
+[00:00:56.569Z +108.8s] [PASS] CDP-touch note 4 strict +1: CDP touch css 201.9,674.2 lane=4 HIT 3->4 (after settle) index=4 mode=run events=[{"t": 31281, "wall": 1797724852637, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target", "x": 202, "y": 674, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 3}}, {"t": 31282, "wall": 1797724852638, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target on good-tap", "x": 202, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 3}}, {"t": 31890, "wall": 1797724853246, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 3.466}}, {"t": 31890, "wall": 1797724853246, "phase": "bubble-after", "type": "cli
+[00:01:00.197Z +112.4s] [PASS] CDP-touch note 5 strict +1: CDP touch css 245.1,674.2 lane=5 HIT 4->5 (after settle) index=5 mode=run events=[{"t": 35131, "wall": 1797724856487, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target", "x": 245, "y": 674, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 4}}, {"t": 35132, "wall": 1797724856488, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target on good-tap", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 4}}, {"t": 35541, "wall": 1797724856897, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 5, "target": "pad", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 4.237}}, {"t": 35541, "wall": 1797724856897, "phase": "bubble-after", "type": "cli
+[00:01:03.473Z +115.7s] [PASS] CDP-touch note 6 strict +1: CDP touch css 245.1,674.2 lane=5 HIT 5->6 (after settle) index=6 mode=run events=[{"t": 38462, "wall": 1797724859818, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target", "x": 245, "y": 674, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 5}}, {"t": 38463, "wall": 1797724859819, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 5, "target": "pad target on good-tap", "x": 245, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 5}}, {"t": 39090, "wall": 1797724860446, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 5, "target": "pad", "x": 245, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 5.466}}, {"t": 39090, "wall": 1797724860446, "phase": "bubble-after", "type": "cli
+[00:01:08.325Z +120.5s] [PASS] CDP-touch note 7 strict +1: CDP touch css 201.9,674.2 lane=4 HIT 6->7 (after settle) index=7 mode=done events=[{"t": 41900, "wall": 1797724863256, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target", "x": 202, "y": 674, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 6}}, {"t": 41900, "wall": 1797724863257, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 4, "target": "pad target on good-tap", "x": 202, "y": 674, "state": {"hits": 7, "index": 7, "mode": "run", "lane": null, "beat": null, "at": 6}}, {"t": 42415, "wall": 1797724863771, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 4, "target": "pad", "x": 202, "y": 674, "state": {"hits": 7, "index": 7, "mode": "run", "lane": null, "beat": null, "at": 6.371}}, {"t": 42415, "wall": 1797724863771, "phase": "bubble-after", 
+[00:01:08.966Z +121.2s] [PASS] CDP-touch 7 notes complete: hits=7 mode=done count='7 / 7' method=cdp
+[00:01:11.440Z +123.6s] screenshot 04-cdp-done.png 2268420 bytes
+[00:01:18.260Z +130.4s] [INFO] instrument KEY: installed
+[00:01:20.882Z +133.1s] [PASS] OS tap calibration KEY: device (270, 600)->css {'x': 90, 'y': 176, 'pointerType': 'touch'}, (810, 1800)->css {'x': 270, 'y': 576, 'pointerType': 'touch'}; scale x=3.000 y=3.000 offsetPx x=0.0 y=72.0 (status/insets included)
+[00:01:20.949Z +133.1s] [PASS] stage1 panel KEY (DOM navigation only, not input under test): clicked 259x50@588 {'mode': 'menu', 'title': 'きらきら星'}
+[00:01:22.092Z +134.3s] [PASS] stage1 run KEY: clicked 281x37@387 mode=run study=True guideRun=True notes=7 beats=0.979 inner=360x752 dpr=3
+[00:01:24.797Z +137.0s] [PASS] keyboard guide note 1 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble='『ド』が線にきたよ\n下の『ド』をおして！'
+[00:01:27.409Z +139.6s] screenshot 05-key-guide-note1.png 1844584 bytes
+[00:01:30.891Z +143.1s] [PASS] keyboard note 1 strict +1: adb keyevent 29 (a) lane=0 HIT 0->1 (after settle) index=1 mode=run events=[{"t": 16428, "wall": 1797724887099, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "a", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 16428, "wall": 1797724887099, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "a", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}]
+[00:01:31.159Z +143.3s] [PASS] keyboard guide note 2 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=0 lane=0 bubble=''
+[00:01:34.516Z +146.7s] [PASS] keyboard note 2 strict +1: adb keyevent 29 (a) lane=0 HIT 1->2 (after settle) index=2 mode=run events=[{"t": 20060, "wall": 1797724890732, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "a", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 1}}, {"t": 20060, "wall": 1797724890732, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "a", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 1}}]
+[00:01:34.733Z +146.9s] [PASS] keyboard guide note 3 fingertip==pad centre (parent+finger+pad positive): dx=0.0 dy=0.0 fingerLane=4 lane=4 bubble=''
+[00:01:37.886Z +150.1s] [PASS] keyboard note 3 strict +1: adb keyevent 38 (j) lane=4 HIT 2->3 (after settle) index=3 mode=run events=[{"t": 23582, "wall": 1797724894254, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 2}}, {"t": 23583, "wall": 1797724894254, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 2, "index": 2, "mode": "run", "lane": 4, "beat": 2, "at": 2}}]
+[00:01:37.886Z +150.1s] [PASS] keyboard guide gone after 3 notes: guideHidden=True fingerHidden=False index=3
+[00:01:41.145Z +153.3s] screenshot 05-key-after-note3.png 2147944 bytes
+[00:01:44.870Z +157.1s] [PASS] keyboard note 4 strict +1: adb keyevent 38 (j) lane=4 HIT 3->4 (after settle) index=4 mode=run events=[{"t": 30221, "wall": 1797724900892, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 3}}, {"t": 30221, "wall": 1797724900893, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 3, "index": 3, "mode": "run", "lane": 4, "beat": 3, "at": 3}}]
+[00:01:48.332Z +160.5s] [PASS] keyboard note 5 strict +1: adb keyevent 39 (k) lane=5 HIT 4->5 (after settle) index=5 mode=run events=[{"t": 34019, "wall": 1797724904690, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "k", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 4}}, {"t": 34021, "wall": 1797724904692, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "k", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 4, "index": 4, "mode": "run", "lane": 5, "beat": 4, "at": 4}}]
+[00:01:51.902Z +164.1s] [PASS] keyboard note 6 strict +1: adb keyevent 39 (k) lane=5 HIT 5->6 (after settle) index=6 mode=run events=[{"t": 37367, "wall": 1797724908039, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "k", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 5}}, {"t": 37367, "wall": 1797724908039, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "k", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 5, "index": 5, "mode": "run", "lane": 5, "beat": 5, "at": 5}}]
+[00:01:56.863Z +169.0s] [PASS] keyboard note 7 strict +1: adb keyevent 38 (j) lane=4 HIT 6->7 (after settle) index=7 mode=done events=[{"t": 41064, "wall": 1797724911736, "phase": "capture-before", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 6}}, {"t": 41064, "wall": 1797724911736, "phase": "bubble-after", "type": "keydown", "pointerType": null, "detail": 0, "key": "j", "padLane": null, "target": "BODY", "x": null, "y": null, "state": {"hits": 6, "index": 6, "mode": "run", "lane": 4, "beat": 6, "at": 6}}]
+[00:01:57.196Z +169.4s] [PASS] keyboard 7 notes complete: hits=7 mode=done count='7 / 7' method=key-adb
+[00:01:59.897Z +172.1s] screenshot 05-key-done.png 2268194 bytes
+[00:02:06.600Z +178.8s] [INFO] instrument SWITCH: installed
+[00:02:09.257Z +181.4s] [PASS] OS tap calibration SWITCH: device (270, 600)->css {'x': 90, 'y': 176, 'pointerType': 'touch'}, (810, 1800)->css {'x': 270, 'y': 576, 'pointerType': 'touch'}; scale x=3.000 y=3.000 offsetPx x=0.0 y=72.0 (status/insets included)
+[00:02:09.266Z +181.5s] [PASS] stage1 panel SWITCH (DOM navigation only, not input under test): clicked 259x50@588 {'mode': 'menu', 'title': 'きらきら星'}
+[00:02:10.240Z +182.4s] [PASS] stage1 run SWITCH: clicked 281x37@387 mode=run study=True guideRun=True notes=7 beats=0.979 inner=360x752 dpr=3
+[00:02:16.749Z +188.9s] [PASS] switch same pad OS tap -> immediate CDP touch stays +1: adb input tap 84 2095 (css 28.0,674.2) then CDP touch css 28.0,674.2 lane=0 (next note is the same lane) HIT 0->1 index=1 events=[{"t": 13340, "wall": 1797724932456, "phase": "capture-before", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target", "x": 28, "y": 674, "state": {"hits": 0, "index": 0, "mode": "run", "lane": 0, "beat": 0, "at": 0}}, {"t": 13341, "wall": 1797724932456, "phase": "bubble-after", "type": "pointerdown", "pointerType": "touch", "detail": 0, "key": null, "padLane": 0, "target": "pad target on good-tap", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0}}, {"t": 13513, "wall": 1797724932629, "phase": "capture-before", "type": "click", "pointerType": "touch", "detail": 1, "key": null, "padLane": 0, "target": "pad good-tap", "x": 28, "y": 674, "state": {"hits": 1, "index": 1, "mode": "run", "lane": 0, "beat": 1, "at": 0}}, {"t": 13513, "wall": 1797724932629, "phase": "bubble-after", "type": "c
+[00:02:19.404Z +191.6s] screenshot 06-switch.png 2014317 bytes
+[00:02:24.947Z +197.1s] [INFO] interstitial mock setup (in-device mock, NOT real SDK delivery): {"hasMizuAds": true, "ageBlocked": false, "cases": {"nostock": {"taken": false, "nav": 1, "oldLast": 1797724818638, "t0": 1797724938638, "schedule": {"seen": ["ちょうちょう", "むすんでひらいて", "かえるの合唱"], "last": 1797724818638}, "adBusy": false, "song": "かえるの合唱"}, "asyncfail": {"taken": true, "nav": 1, "oldLast": 1797724820495, "t0": 1797724940496, "schedule": {"seen": [], "last": 1797724940496}, "adBusy": false, "song": "かえるの合唱"}, "shownclosed": {"taken": true, "nav": 1, "oldLast": 1797724822297, "t0": 1797724942297, "schedule": {"seen": [], "last": 1797724942297}, "adBusy": false, "song": "かえるの合唱"}}}
+[00:02:24.947Z +197.1s] [PASS] ad case A no stock (sync false): nav once, credit carried, last unchanged: {"taken": false, "nav": 1, "oldLast": 1797724818638, "t0": 1797724938638, "schedule": {"seen": ["ちょうちょう", "むすんでひらいて", "かえるの合唱"], "last": 1797724818638}, "adBusy": false, "song": "かえるの合唱"}
+[00:02:24.948Z +197.1s] [PASS] ad case B accepted then async SDK failure before display: nav once: {"taken": true, "nav": 1, "oldLast": 1797724820495, "t0": 1797724940496, "schedule": {"seen": [], "last": 1797724940496}, "adBusy": false, "song": "かえるの合唱"}
+[00:02:24.948Z +197.1s] [FAIL] ad case B credit (criterion: no display = 1 owed carried, last not advanced): seen=[] last=1797724940496 oldLast=1797724820495 -- CONSUMED without display (started=true path has no restore)
+[00:02:24.948Z +197.1s] [PASS] ad case C shown and closed (mock): nav once, credit cleared, last stamped: {"taken": true, "nav": 1, "oldLast": 1797724822297, "t0": 1797724942297, "schedule": {"seen": [], "last": 1797724942297}, "adBusy": false, "song": "かえるの合唱"} NOTE: B and C are indistinguishable at the showInterstitialNow(done) interface
+[00:02:28.001Z +200.2s] screenshot 07-ad-end.png 1930883 bytes
+[00:02:28.089Z +200.3s] [PASS] js errors (retest): none
+[00:02:28.371Z +200.6s] [PASS] js errors during drive: none
+[00:02:28.494Z +200.7s] [INFO] process after back button: pid=5717 foreground=True
+[00:02:31.813Z +204.0s] screenshot 99-final.png 1930883 bytes
+STAGE 00:02:31.950Z +204.1s  logcat analysed from stream (1197484 bytes)
+[00:02:31.979Z +204.2s] [PASS] logcat fatal: src=stream none
+[00:02:31.982Z +204.2s] [INFO] logcat console errors: 0 lines: []
+
+70 checks, 1 FAIL

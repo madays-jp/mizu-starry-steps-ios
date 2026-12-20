@@ -1,0 +1,4 @@
+2026-12-19T23:54:14Z
+48725ae5b914022ad7f2e0194d2c97aed60a30b1
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+crw-rw---- 1 root kvm 10, 232 Dec 19 23:48 /dev/kvm

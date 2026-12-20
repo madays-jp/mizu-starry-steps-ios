@@ -1,0 +1,1500 @@
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-20 00:01:34.476 W/TapAndPay( 2648): 	at java.lang.Thread.run(Thread.java:1012)
+12-20 00:01:34.482 I/NetworkScheduler.Stats( 2648): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 19 uptime_millis: 19 exec_start_elapsed_seconds: 342 [CONTEXT service_id=218 ]
+12-20 00:01:34.493 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:34.493 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:34.590 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:34.590 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:34.623 I/NetworkScheduler.Stats( 2648): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 342 [CONTEXT service_id=218 ]
+12-20 00:01:34.629 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(32)
+12-20 00:01:34.644 D/ActivityManager( 2200): sync unfroze 3659 com.google.android.gms.unstable for 6
+12-20 00:01:34.695 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:34.695 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:34.697 I/GMS_MM_Logger( 3659): Memory Metric Logging not allowed. Stopping.
+12-20 00:01:34.731 D/FileUtils( 2200): Rounded bytes from 6217900032 to 8000000000
+12-20 00:01:34.744 W/libc    ( 3659): Access denied finding property "persist.adb.tls_server.enable"
+12-20 00:01:34.744 W/libc    ( 3659): Access denied finding property "service.adb.tls.port"
+12-20 00:01:34.755 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-20 00:01:34.755 D/TrafficStats( 3659): tagSocket(98) with statsTag=0x1809, statsUid=-1
+12-20 00:01:34.740 W/binder:3659_3( 3659): type=1400 audit(0.0:59): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-20 00:01:34.740 W/binder:3659_3( 3659): type=1400 audit(0.0:60): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-20 00:01:34.790 W/GmsUrlRequestImpl( 2648): Content-Type header is overwritten.
+12-20 00:01:34.792 D/EGL_emulation( 5717): app_time_stats: avg=160.52ms min=41.58ms max=232.19ms count=7
+12-20 00:01:34.797 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-20 00:01:34.797 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:01:34.797 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbd46a92010
+12-20 00:01:34.797 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=168
+12-20 00:01:34.798 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:01:34.798 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbbb6a9fd10
+12-20 00:01:34.798 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=264
+12-20 00:01:34.799 D/TrafficStats( 2648): tagSocket(223) with statsTag=0x401, statsUid=10143
+12-20 00:01:34.800 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:34.800 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:34.846 W/GLSUser ( 2648): [AppCertManager] Exception while requesting key: 
+12-20 00:01:34.846 W/GLSUser ( 2648): java.util.concurrent.ExecutionException: bpcw: Parse Proto Exception with response code 400
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at etvr.s(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at etvr.get(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at yfw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):477)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at yfu.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):31)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at yfp.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at yfs.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):58)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at uou.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):56)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at java.lang.Thread.run(Thread.java:1012)
+12-20 00:01:34.846 W/GLSUser ( 2648): Caused by: bpcw: Parse Proto Exception with response code 400
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):80)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at bpgb.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):17)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at bpgp.onSucceeded(:com.google.android.gms@242335041@24.23.35 (190800-646585959):7)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at m.mw.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at m.lt.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):25)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	... 6 more
+12-20 00:01:34.846 W/GLSUser ( 2648): Caused by: fkhe: Protocol message contained an invalid tag (zero).
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkea.k(:com.google.android.gms@242335041@24.23.35 (190800-646585959):39)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkid.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):309)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkid.i(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkgi.fe(:com.google.android.gms@242335041@24.23.35 (190800-646585959):25)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkgc.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkdw.e(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkdw.d(:com.google.android.gms@242335041@24.23.35 (190800-646585959):3)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at fkdw.p(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at bpdw.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):68)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	at bpdw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-20 00:01:34.846 W/GLSUser ( 2648): 	... 10 more
+12-20 00:01:34.853 I/NetworkScheduler.Stats( 2648): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 240 uptime_millis: 240 exec_start_elapsed_seconds: 342 [CONTEXT service_id=218 ]
+12-20 00:01:34.903 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:34.903 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.007 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.008 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.115 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.115 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.265 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.265 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.370 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.370 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.403 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(2)
+12-20 00:01:35.481 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.481 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.586 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.586 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.690 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.690 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.795 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.795 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:35.842 D/EGL_emulation( 5717): app_time_stats: avg=131.15ms min=33.48ms max=187.26ms count=8
+12-20 00:01:35.900 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:35.901 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.002 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.003 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.106 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.106 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.214 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.214 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.323 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.323 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.432 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.433 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.535 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.535 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.640 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.640 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.744 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.744 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.848 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.849 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:36.918 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(2)
+12-20 00:01:36.950 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:36.950 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.049 D/EGL_emulation( 5717): app_time_stats: avg=150.85ms min=46.80ms max=230.50ms count=8
+12-20 00:01:37.058 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.058 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.160 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.160 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.324 W/BpBinder( 6341): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 00:01:37.324 W/ProcessState( 6341): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 00:01:37.324 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.324 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.359 I/hwservicemanager(  169): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 00:01:37.359 I/Gralloc4( 6341): mapper 4.x is not supported
+12-20 00:01:37.507 I/servicemanager(    0): Caller(pid=6341,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-20 00:01:37.431 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.431 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.535 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.535 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.638 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.641 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.751 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.752 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.864 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.864 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:37.970 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:37.970 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.074 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.074 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.098 D/EGL_emulation( 5717): app_time_stats: avg=174.81ms min=124.85ms max=227.17ms count=6
+12-20 00:01:38.181 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.181 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.285 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.285 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.369 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(19)
+12-20 00:01:38.390 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.390 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.494 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.495 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.598 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.598 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.702 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.703 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.807 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.807 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:38.910 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:38.910 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.022 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.022 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.129 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.135 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.236 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.236 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.243 D/EGL_emulation( 5717): app_time_stats: avg=163.58ms min=64.81ms max=259.37ms count=7
+12-20 00:01:39.340 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.344 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.443 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.443 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.546 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.547 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.650 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.651 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.676 I/GnssLocationProvider( 2200): WakeLock acquired by handleDownloadPsdsData()
+12-20 00:01:39.676 E/GnssPsdsDownloader( 2200): No Long-Term PSDS servers were specified in the GnssConfiguration
+12-20 00:01:39.754 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.755 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.796 D/OomAdjuster( 2200): Not killing cached processes
+12-20 00:01:39.867 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.867 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:39.979 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:39.979 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.086 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.087 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.196 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.196 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.301 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.301 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.316 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(21)
+12-20 00:01:40.340 D/EGL_emulation( 5717): app_time_stats: avg=137.11ms min=113.28ms max=165.40ms count=8
+12-20 00:01:40.403 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.403 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.431 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(4)
+12-20 00:01:40.512 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.512 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.619 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.619 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.633 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(28)
+12-20 00:01:40.634 D/EGL_emulation( 4522): app_time_stats: avg=40417.22ms min=40417.22ms max=40417.22ms count=1
+12-20 00:01:40.734 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.734 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.782 I/StylusModule( 2960): StylusModule.onUpdateToolType():770 Update tool type = 0
+12-20 00:01:40.835 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.835 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:40.938 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:40.938 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.047 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.047 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.094 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(1)
+12-20 00:01:41.155 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.155 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.258 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.258 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.363 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.363 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.406 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(18)
+12-20 00:01:41.426 D/EGL_emulation( 5717): app_time_stats: avg=135.68ms min=110.92ms max=151.48ms count=8
+12-20 00:01:41.467 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.467 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.576 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.576 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.686 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.689 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.790 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.790 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.894 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.894 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:41.999 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:41.999 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.102 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.103 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.206 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.206 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.311 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.311 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.418 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.418 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.462 D/EGL_emulation( 5717): app_time_stats: avg=129.36ms min=108.02ms max=155.24ms count=8
+12-20 00:01:42.523 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.523 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.627 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.628 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.732 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.732 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.835 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.835 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:42.855 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(28)
+12-20 00:01:42.943 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:42.943 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.050 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.050 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.155 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.155 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.261 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.261 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.366 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.366 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.470 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.471 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.506 D/EGL_emulation( 5717): app_time_stats: avg=130.47ms min=114.77ms max=144.63ms count=8
+12-20 00:01:43.605 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.605 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.714 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.714 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.822 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.822 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:43.923 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:43.925 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.026 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.027 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.058 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(25)
+12-20 00:01:44.131 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.131 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.234 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.234 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.342 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.342 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.445 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.445 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.547 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.547 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.549 D/EGL_emulation( 5717): app_time_stats: avg=130.32ms min=125.19ms max=136.57ms count=8
+12-20 00:01:44.550 I/StylusModule( 2960): StylusModule.onUpdateToolType():770 Update tool type = 0
+12-20 00:01:44.656 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.656 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.760 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.760 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.863 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.863 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:44.879 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(36)
+12-20 00:01:44.970 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:44.970 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.070 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.070 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.177 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.177 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.177 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(6)
+12-20 00:01:45.278 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.282 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.386 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.386 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.494 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.494 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.586 D/EGL_emulation( 5717): app_time_stats: avg=148.17ms min=108.39ms max=207.10ms count=7
+12-20 00:01:45.597 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.597 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.699 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.699 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.802 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.802 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:45.911 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:45.911 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.018 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.018 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.124 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.124 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.227 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.227 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.331 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.331 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.424 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(3)
+12-20 00:01:46.434 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.434 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.542 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.542 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.648 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.648 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.702 D/EGL_emulation( 5717): app_time_stats: avg=139.46ms min=60.22ms max=196.68ms count=8
+12-20 00:01:46.752 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.752 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.858 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.858 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:46.958 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:46.959 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.064 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.064 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.168 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.168 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.275 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.275 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.306 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(5)
+12-20 00:01:47.377 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.378 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.482 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.483 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.587 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.587 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.696 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.696 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.756 D/EGL_emulation( 5717): app_time_stats: avg=131.79ms min=60.06ms max=200.84ms count=8
+12-20 00:01:47.798 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.798 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:47.807 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(42)
+12-20 00:01:47.909 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:47.909 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.011 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.011 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.037 I/StylusModule( 2960): StylusModule.onUpdateToolType():770 Update tool type = 0
+12-20 00:01:48.114 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.114 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.221 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.221 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.285 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(15)
+12-20 00:01:48.326 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.326 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.436 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.436 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.470 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(17)
+12-20 00:01:48.539 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.539 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.650 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.650 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.756 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.756 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.848 D/EGL_emulation( 5717): app_time_stats: avg=136.46ms min=127.71ms max=147.20ms count=8
+12-20 00:01:48.859 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.859 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:48.966 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:48.966 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.068 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.068 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.174 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.174 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.278 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.278 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.391 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.402 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.503 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.504 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.590 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(7)
+12-20 00:01:49.610 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.610 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.620 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(1)
+12-20 00:01:49.716 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.716 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.752 D/OomAdjuster( 2200): Not killing cached processes
+12-20 00:01:49.824 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.827 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:49.855 D/ActivityManager( 2200): freezing 3659 com.google.android.gms.unstable
+12-20 00:01:49.895 D/EGL_emulation( 5717): app_time_stats: avg=130.84ms min=114.42ms max=143.95ms count=8
+12-20 00:01:49.930 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:49.930 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.034 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.035 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.146 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.146 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.221 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(40)
+12-20 00:01:50.250 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.250 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.354 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.354 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.461 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.461 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.567 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.567 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.672 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.672 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.774 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.776 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.878 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(11)
+12-20 00:01:50.887 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.887 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:50.943 D/EGL_emulation( 5717): app_time_stats: avg=130.94ms min=110.79ms max=159.28ms count=8
+12-20 00:01:50.992 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:50.992 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.104 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.104 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.206 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.206 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.323 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.323 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.432 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.432 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.534 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.535 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.621 I/StylusModule( 2960): StylusModule.onUpdateToolType():770 Update tool type = 0
+12-20 00:01:51.645 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.645 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.747 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.747 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.850 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.850 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:51.954 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:51.955 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.020 D/EGL_emulation( 5717): app_time_stats: avg=134.58ms min=118.64ms max=147.42ms count=8
+12-20 00:01:52.058 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.058 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.164 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.164 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.270 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.270 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.310 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(23)
+12-20 00:01:52.371 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.371 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.480 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.480 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.510 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(15)
+12-20 00:01:52.588 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.588 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.690 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.690 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.795 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.795 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:52.826 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(3)
+12-20 00:01:52.898 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:52.898 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.002 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.002 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.031 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(10)
+12-20 00:01:53.052 D/EGL_emulation( 5717): app_time_stats: avg=129.02ms min=111.65ms max=147.13ms count=8
+12-20 00:01:53.108 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.108 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.212 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.212 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.346 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.347 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.415 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(23)
+12-20 00:01:53.450 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.450 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.558 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.558 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.666 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.666 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.710 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(2)
+12-20 00:01:53.779 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.779 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.886 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.887 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:53.997 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:53.997 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.095 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.095 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.142 D/EGL_emulation( 5717): app_time_stats: avg=155.68ms min=116.32ms max=182.48ms count=7
+12-20 00:01:54.201 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.201 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.254 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(13)
+12-20 00:01:54.306 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.306 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.367 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(4)
+12-20 00:01:54.410 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.410 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.516 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.516 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.619 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.619 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.725 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.725 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.776 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(16)
+12-20 00:01:54.830 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.830 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:54.936 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:54.936 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.040 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.040 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.147 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.147 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.184 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(43)
+12-20 00:01:55.251 D/EGL_emulation( 5717): app_time_stats: avg=221.80ms min=155.91ms max=297.06ms count=5
+12-20 00:01:55.252 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.252 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.356 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.356 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.362 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(16)
+12-20 00:01:55.460 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.460 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.564 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.564 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.672 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.672 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.774 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.774 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.878 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.878 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:55.989 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:55.989 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.025 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(19)
+12-20 00:01:56.091 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.091 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.194 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.194 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.298 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.298 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.367 D/EGL_emulation( 5717): app_time_stats: avg=183.14ms min=23.36ms max=276.52ms count=6
+12-20 00:01:56.405 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.405 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.490 W/BpBinder( 6378): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 00:01:56.491 W/ProcessState( 6378): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 00:01:56.510 I/hwservicemanager(  169): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 00:01:56.511 I/Gralloc4( 6378): mapper 4.x is not supported
+12-20 00:01:56.660 I/servicemanager(    0): Caller(pid=6378,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-20 00:01:56.512 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.512 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.619 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.619 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.724 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.724 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.827 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.827 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:56.931 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:56.931 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.038 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.039 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.142 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.146 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.255 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.255 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.358 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.359 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.427 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(22)
+12-20 00:01:57.458 D/EGL_emulation( 5717): app_time_stats: avg=218.20ms min=136.24ms max=378.25ms count=5
+12-20 00:01:57.470 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.470 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.574 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.574 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.679 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.683 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.767 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(2)
+12-20 00:01:57.787 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.787 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:57.891 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:57.891 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.000 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.000 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.107 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.107 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.220 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.220 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.248 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(22)
+12-20 00:01:58.337 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.337 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.450 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.450 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.469 D/EGL_emulation( 5717): app_time_stats: avg=202.17ms min=156.24ms max=258.52ms count=5
+12-20 00:01:58.553 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.553 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.661 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.661 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.762 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.762 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.867 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.867 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:58.977 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:58.979 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.085 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.085 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.131 D/Capacitor( 5717): Handling local request: https://localhost/
+12-20 00:01:59.191 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.194 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.299 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.299 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.402 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.402 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.510 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.510 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.612 D/EGL_emulation( 5717): app_time_stats: avg=190.41ms min=142.34ms max=231.72ms count=6
+12-20 00:01:59.615 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.615 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.634 D/AAudio  ( 5717): AAudioStream_requestStop(s#1) called
+12-20 00:01:59.637 D/AAudioStream( 5717): setState(s#1) from 4 to 9
+12-20 00:01:59.637 D/AudioTrack( 5717): stop(15): called with 2091456 frames delivered
+12-20 00:01:59.638 D/AAudioStream( 5717): setState(s#1) from 9 to 10
+12-20 00:01:59.641 D/FileUtils( 2200): Rounded bytes from 6217900032 to 8000000000
+12-20 00:01:59.685 I/chromium( 5754): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-20 00:01:59.718 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.718 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.808 D/audioserver( 2127): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-20 00:01:59.822 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.822 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:01:59.933 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:01:59.933 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.016 I/AiAiEcho( 3043): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-20 00:02:00.017 I/AiAiEcho( 3043): EchoTargets: 
+12-20 00:02:00.017 I/AiAiEcho( 3043): Filtered by AiAi flag check: 
+12-20 00:02:00.017 I/AiAiEcho( 3043): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 00:02:00.017 I/AiAiEcho( 3043): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 00:02:00.018 I/AiAiEcho( 3043): #remoteViewsTwiddler: feature disabled.
+12-20 00:02:00.018 I/AiAiEcho( 3043): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-20 00:02:00.018 I/AiAiEcho( 3043): EchoTargets: 
+12-20 00:02:00.018 I/AiAiEcho( 3043): Filtered by AiAi flag check: 
+12-20 00:02:00.018 I/AiAiEcho( 3043): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 00:02:00.018 I/AiAiEcho( 3043): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 00:02:00.018 I/AiAiEcho( 3043): #remoteViewsTwiddler: feature disabled.
+12-20 00:02:00.019 I/AiAiEcho( 3043): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-20 00:02:00.020 I/AiAiEcho( 3043): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 00:02:00.038 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.038 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.041 W/PageIndicator( 4522): Total number of pages invalid: 0. Assuming 1 page.
+12-20 00:02:00.114 D/EGL_emulation( 4522): app_time_stats: avg=19479.59ms min=19479.59ms max=19479.59ms count=1
+12-20 00:02:00.147 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.147 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.246 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.246 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.271 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.279 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.280 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.342 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.342 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.343 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915725, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.343 V/Capacitor( 5717): callback: 64915725, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"interstitialAdLoaded"}
+12-20 00:02:00.343 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.345 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.345 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.346 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.346 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.346 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.347 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.349 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.349 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.350 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:00.350 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915726, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.351 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.351 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.351 V/Capacitor( 5717): callback: 64915726, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"interstitialAdFailedToLoad"}
+12-20 00:02:00.351 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915727, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.351 V/Capacitor( 5717): callback: 64915727, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"interstitialAdShowed"}
+12-20 00:02:00.352 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915728, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.352 V/Capacitor( 5717): callback: 64915728, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"interstitialAdDismissed"}
+12-20 00:02:00.352 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915729, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.352 V/Capacitor( 5717): callback: 64915729, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"interstitialAdFailedToShow"}
+12-20 00:02:00.352 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.352 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915730, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915730, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"bannerAdFailedToLoad"}
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915731, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915731, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"bannerAdSizeChanged"}
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915732, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915732, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"onRewardedVideoAdLoaded"}
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915733, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915733, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"onRewardedVideoAdFailedToLoad"}
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915734, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915734, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"onRewardedVideoAdReward"}
+12-20 00:02:00.353 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915735, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.353 V/Capacitor( 5717): callback: 64915735, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"onRewardedVideoAdDismissed"}
+12-20 00:02:00.354 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915736, pluginId: AdMob, methodName: addListener
+12-20 00:02:00.354 V/Capacitor( 5717): callback: 64915736, pluginId: AdMob, methodName: addListener, methodData: {"eventName":"onRewardedVideoAdFailedToShow"}
+12-20 00:02:00.354 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.354 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.354 I/chromium( 5754): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-20 00:02:00.454 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.455 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.562 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.562 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.667 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.667 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.743 D/EGL_emulation( 5717): app_time_stats: avg=224.69ms min=27.41ms max=561.05ms count=5
+12-20 00:02:00.775 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.775 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.880 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.880 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:00.982 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:00.982 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.086 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.086 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.190 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.190 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.294 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.294 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.398 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.398 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.502 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.502 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.606 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.606 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.710 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.710 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.814 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.814 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:01.918 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:01.918 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.022 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.022 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.126 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.126 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.230 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.230 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.334 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.334 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.530 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-20 00:02:02.438 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.438 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.542 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.542 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.637 E/WifiScoringParams( 2200): Invalid frequency(-1), using 5G as default rssi array
+12-20 00:02:02.646 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.646 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:02.686 D/android.hardware.audio@7.1-impl.ranchu( 2148): threadLoop: entering standby, frames: 7449536
+12-20 00:02:02.750 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:02.750 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:04.150 I/chromium( 5754): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-20 00:02:04.153 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:04.154 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915737, pluginId: AdMob, methodName: requestConsentInfo
+12-20 00:02:04.154 V/Capacitor( 5717): callback: 64915737, pluginId: AdMob, methodName: requestConsentInfo, methodData: {"tagForUnderAgeOfConsent":false}
+12-20 00:02:04.156 D/AAudio  ( 5717): AAudioStream_requestStart(s#1) called --------------
+12-20 00:02:04.156 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.156 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.157 D/AAudioStream( 5717): setState(s#1) from 10 to 3
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.157 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.157 D/audioserver( 2127): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-20 00:02:04.159 D/AAudio  ( 5717): AAudioStream_requestStart(s#1) returned 0 ---------
+12-20 00:02:04.161 I/CapacitorCookies( 5717): Getting cookies at: 'https://fundingchoicesmessages.google.com/a/consent'
+12-20 00:02:04.162 D/AudioStreamLegacy( 5717): onAudioDeviceUpdate(deviceId = 2)
+12-20 00:02:04.185 D/AAudioStream( 5717): setState(s#1) from 3 to 4
+12-20 00:02:04.187 D/EGL_emulation( 5717): app_time_stats: avg=1722.33ms min=255.84ms max=3188.81ms count=2
+12-20 00:02:04.208 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(33)
+12-20 00:02:04.225 D/UserMessagingPlatform( 5717): Action[clear]: {"keys":["UMP_eids"]}
+12-20 00:02:04.225 D/UserMessagingPlatform( 5717): Action[write]: {"UMP_consentModeValues":"4444","IABTCF_CmpSdkID":300,"IABTCF_gdprApplies":0}
+12-20 00:02:04.225 D/UserMessagingPlatform( 5717): Writing to storage: [UMP_consentModeValues] 4444
+12-20 00:02:04.225 D/UserMessagingPlatform( 5717): Writing to storage: [IABTCF_CmpSdkID] 300
+12-20 00:02:04.225 D/UserMessagingPlatform( 5717): Writing to storage: [IABTCF_gdprApplies] 0
+12-20 00:02:04.226 D/UserMessagingPlatform( 5717): Action[write]: {"IABGPP_GppSID":"7"}
+12-20 00:02:04.226 D/UserMessagingPlatform( 5717): Writing to storage: [IABGPP_GppSID] 7
+12-20 00:02:04.227 I/CapacitorCookies( 5717): Getting cookies at: 'https://fundingchoicesmessages.google.com/um/AGSKWxWqGEDT0R0AJ45A1bI3dd7H8b8p-6K-8hhBO_yYuIoObqCgCU0dldqVrR22ZJ-oHb7ccoAyIyk-49oOF2FXVeXvCqPs6UQ7m_RTTRaM9XWM1lzJn6dshM8VbNgHZu-4'
+12-20 00:02:04.259 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: {"status":"NOT_REQUIRED","isConsentFormAvailable":true,"canRequestAds":true,"privacyOptionsRequirementStatus":"REQUIRED"}
+12-20 00:02:04.260 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:04.264 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915738, pluginId: AdMob, methodName: initialize
+12-20 00:02:04.264 V/Capacitor( 5717): callback: 64915738, pluginId: AdMob, methodName: initialize, methodData: {"tagForChildDirectedTreatment":false,"tagForUnderAgeOfConsent":false}
+12-20 00:02:04.271 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: undefined
+12-20 00:02:04.271 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:04.272 I/chromium( 5754): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-20 00:02:04.272 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915739, pluginId: AdMob, methodName: prepareInterstitial
+12-20 00:02:04.272 V/Capacitor( 5717): callback: 64915739, pluginId: AdMob, methodName: prepareInterstitial, methodData: {"adId":"ca-app-pub-3940256099942544\/1033173712","isTesting":false}
+12-20 00:02:04.272 I/Capacitor/Console( 5717): File:  - Line 350 - Msg: [object Object]
+12-20 00:02:04.273 V/Capacitor/Plugin( 5717): To native (Capacitor plugin): callbackId: 64915740, pluginId: AdMob, methodName: prepareRewardVideoAd
+12-20 00:02:04.273 V/Capacitor( 5717): callback: 64915740, pluginId: AdMob, methodName: prepareRewardVideoAd, methodData: {"adId":"ca-app-pub-3940256099942544\/5224354917","isTesting":false}
+12-20 00:02:04.277 D/TelephonyManager( 2561): requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=372118 mSleepTimeMs=0 mIdleTimeMs=372092 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-20 00:02:04.278 D/OomAdjuster( 2200): Not killing cached processes
+12-20 00:02:04.281 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 100 100 983140 10209 0}
+12-20 00:02:04.282 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:02:04.282 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:02:04.282 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbd26a92710
+12-20 00:02:04.282 I/resolv  ( 2122): doQuery: rcode=0, ancount=1, return value=63
+12-20 00:02:04.283 I/Ads     ( 5717): This request is sent from a test device.
+12-20 00:02:04.289 I/resolv  ( 2122): res_nsend: used send_dg 51 terrno: 0
+12-20 00:02:04.289 I/resolv  ( 2122): doQuery: rcode=0, ancount=1, return value=51
+12-20 00:02:04.309 W/GooglePlayServicesUtil( 5717): Google Play services out of date for jp.madays.starrysteps.  Requires 254730000 but found 242335041
+12-20 00:02:04.310 I/Ads     ( 5717): This request is sent from a test device.
+12-20 00:02:04.331 W/Ads     ( 5717): Not retrying to fetch app settings
+12-20 00:02:04.333 W/GooglePlayServicesUtil( 5717): Google Play services out of date for jp.madays.starrysteps.  Requires 254730000 but found 242335041
+12-20 00:02:04.337 D/UserMessagingPlatform( 5717): Receive consent action: consent://consent/?action=configure_app_assets
+12-20 00:02:04.338 D/UserMessagingPlatform( 5717): Action[configure_app_assets]: {}
+12-20 00:02:04.341 I/Ads     ( 5717): Received log message: <Google:HTML> You are currently using version 262180000.262180000.0 of the SDK, which is out of date. Please consider updating your SDK to the most recent SDK version to get the latest features and bug fixes. The latest SDK can be installed from https://goo.gle/android-install-instructions. More information about the SDK deprecation schedule is available at https://developers.google.com/admob/android/deprecation.
+12-20 00:02:04.356 I/Ads     ( 5717): SDK version: afma-sdk-a-v262180000.262180000.0
+12-20 00:02:04.356 I/Ads     ( 5717): HTTP timeout: 60000 milliseconds.
+12-20 00:02:04.359 I/CapacitorCookies( 5717): Getting cookies at: 'https://googleads.g.doubleclick.net/mads/gma?submodel=sdk_gphone64_x86_64&adid_p=1&format=interstitial_mb&ini_pn=com.android.shell&omid_v=a.1.5.2-google_20241009&client_purpose_one=true&dv=241199801&ev=25.4.0&gl=JP&hl=ja&js=afma-sdk-a-v262180000.262180000.0&lv=262180000&ms=CoAC1k5P6Vaj8F8tbET-84OVYl-SPSNChjKFHmXEOlP0U9GhffXvQ3-3hmmcgYfEMsJi7Ps94WCD8s_i0Rfc_Wn1UX_stdvwwprhfRJtcHKH5WbIp-geNiFSuHT1QlIVokThNmniO5IyjXbclopMYz5qtBBMZG3YjhlcK3pEsiD_s0lzBpGSdExWTa6l6wQL6Uz5E9Mo2ECHT4QDQrGzFO_bxyG-CybQRknqMi8IGDqh-5xAUAGTvJTFkc12ztnGdYfCTON9XsOicrtaMMiq-sb5uXVX5mWtHdYpN-7kcy0MIRsLJ-m0Jb0KQUcblTiaLd9Z5oGPMJ5itceCwegfi6I1bAqAAlxqXvhxnqI0EsVTdcpnI0fdYSZfvdZvwJLtcs8yZGHe6zEW9gkAmAGqdQqycr8LlM11SjLdkxXCuBsP5B_QT-kc3ciFBidGZcl6jgjUg1jvis-pjRc7BpJoFLrlvUSJjpk1XuxdhdIZxXRkymfaeiHnT6XQDtsoAVtg6bB1h7z9yduMKXEJE_ywOMDp3afBn_wgx0k9xu3Z5Xb9PLqD70_iP3picB20tnIqq_ZZQv_y0XeYWsYunbRtIPEbYQ49dz7qZQItJ_5VhPH4rGAGl3PbMceVyelYuXWXqSHgz0434eCYPlFBeGym2W24ChIOnMHdDsFIwYd-6eDQSMOTAogSEBQ0Ta-nGXNlA8mJTxNtZjw&lft=0&vnm=1.0&plbs=0&plcs=0&risd=1&u_sd=3&request_id=232839547&target_api=36&carrier=310260&seq_num=7&eid=318530834&tfcd=0&_c_req_tfua=false&tfua=0&gdpr=0&gpp=DBABL~BAAAAAAAAg&gpp_sid=7&guci=0.0.0.0.0.0.0.128&adtest=on&sdk_apis=7%2C8&omid_p=Google%2Fafma-sdk-a-v262180000.262180000.0&cap=m&u_w=360&u_h=800&msid=jp.madays.starrysteps&an=1.android.jp.madays.starrysteps&u_audio=4&net=ed&u_so=p&loeid=44766145%2C44785828%2C318502621&preqs_in_session=6&preqs=6&time_in_session=159980&pcc=0&dload=1244&sst=1797724740000&output=html&region=mobile_app&u_tz=0&client=ca-app-pub-3940256099942544&slotname=1033173712&gsb=4g&lite=0&app_wp_code=ca-app-pub-3940256099942544&app_code=3347511713&num_ads=1&vpt=8&vfmt=18&vst=0&sdkv=o.262180000.262180000.0&sdmax=0&dmax=1&sdki=3c4d&stbg=1&bisch=true&blev=1&canm=true&mv=1801.com.android.vending&heap_free=3125614&heap_max=201326592&heap_total=23542526&wv_count=9&avail_mem_tier=0&avail_proc_tier=0&rdps=4800&caps=inlineVideo_interactiveVideo_mraid1_mraid2_mraid3_sdkVideo_exo3_th_autoplay_mediation_scroll_av_transparentBackground_sdkAdmobApiForAds_di_aso_sfv_dinm_dim_nav_navc_dinmo_ipdof_gls_xSeconds&session_idl=20&eo_idl=36&eo_id_tsl=10&is_lat=false&rdidl=36&idtypel=4&blob=ABPQqLEIiYhCP7lGt7E7OOk8eG0OU3lQL7mFd6i_bYHNpbmIxZiKiZ2vQQ6ypQNyUG02m7MI97GFcxS9metnqQ1mGjCJX6Q8awgz2tv35FyVyLaUFLGageZMUzKhDV5pzj2HR60VUg_Ze76ipvn3m8opeo4qoStox5ELixCoHhZHBmrYOwADi_q-zQZbPmrjYjNG4k8sxxbu234H2zGpsCst2jAeVIVxDM4G_z8LDgMMnrwo2LkoZsKYlMBpT9M6GuEo1Y7WKxClQgl0n2H5XHbSItSI4Z1D_wg1yP1fW5y62_0y_vKi5Msgmi_Xb8oi1A1A1-YBVJE1v89-XKDHkduNupjPKpqdqCChBHeLgzyk398ILB6Oh1YDKcsCZ3foLV-2E02gPjKMy1d04eo9lhgHN8i95aHBWnNgOxQpCoWAjfomOnZresvjbGJvNQ&jsv=sdk_20190107_RC02-production-sdk_20261214_RC00#caps=inlineVideo_interactiveVideo_mraid1_mraid2_mraid3_sdkVideo_exo3_th_autoplay_mediation_scroll_av_transparentBackground_sdkAdmobApiForAds_di_aso_sfv_dinm_dim_nav_navc_dinmo_ipdof_gls_xSeconds&eid=318530834&format=interstitial_mb&heap_free=3125614&heap_max=201326592&heap_total=23542526&js=afma-sdk-a-v262180000.262180000.0&msid=jp.madays.starrysteps&preqs=6&seq_num=7&target_api=36'
+12-20 00:02:04.360 D/UserMessagingPlatform( 5717): Wall html loaded.
+12-20 00:02:04.361 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 100 100 983140 10209 0}
+12-20 00:02:04.362 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:02:04.362 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbbb6a9b8d0
+12-20 00:02:04.362 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=269
+12-20 00:02:04.362 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:02:04.362 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbd46a94270
+12-20 00:02:04.362 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=173
+12-20 00:02:04.363 D/TrafficStats( 5717): tagSocket(300) with statsTag=0xffffffff, statsUid=-1
+12-20 00:02:04.378 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.378 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.378 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.378 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.379 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.379 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.379 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.379 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.380 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.380 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.380 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.380 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.380 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: IDFA_freqCapNumViews
+12-20 00:02:04.381 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdStoragePurposeConsentStatus
+12-20 00:02:04.381 I/Ads     ( 5717): SDK version: afma-sdk-a-v262180000.262180000.0
+12-20 00:02:04.382 I/Ads     ( 5717): HTTP timeout: 60000 milliseconds.
+12-20 00:02:04.383 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAnalyticsStoragePurposeConsentStatus
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_aaos
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_idfaFlowControl
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_TCString
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdPersonalizationPurposeConsentStatus
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: UMP_CoMoAdUserDataPurposeConsentStatus
+12-20 00:02:04.384 D/UserMessagingPlatform( 5717): Stored info not exists: IABTCF_AddtlConsent
+12-20 00:02:04.384 I/CapacitorCookies( 5717): Getting cookies at: 'https://googleads.g.doubleclick.net/mads/gma?submodel=sdk_gphone64_x86_64&adid_p=1&format=interstitial_mb&ini_pn=com.android.shell&omid_v=a.1.5.2-google_20241009&client_purpose_one=true&dv=241199801&ev=25.4.0&gl=JP&hl=ja&js=afma-sdk-a-v262180000.262180000.0&lv=262180000&ms=CoAC1kVP6Vaq8F8tZET-84iVYl-SPSNCjDKFHmbEOlP2U9Ghf_XvQ3y3hmmegYfEOMJi7PI94WCJ8s_i2xfc_WD1UX_mtdvwwprhfRhtcHKM5WbIrugeNiBSuHT2QlIVo0ThNmjiO5I6jXbcnIpMYzxqtBBEZG3YhhlcK3pEsiD3s0lzBJGSdE9WTa6t6wQL40z5E9ko2ECMT4QDSrGzFOfbxyG1CybQTEnqMiYIGDqg-5xAUwGTvJXFkc1_ztnGd4fCTOt9XsOocrtaMciq-s_5uXVe5mWtFtYpN-bkcy0EIRsLLum0Jb0KQUcRlTiaL99Z5oiPMJ5rtceCyOgfi6E1bAqAAk6ogrP2DnFmCUh0T7EvKBmVwdqo_V4QnSu3oPAf926t6P4t94hFSI209jcULmZ_qQNEGJHoaCX4xmlrI9eZI6aohvR0GrO5pfVSchNbVOzEAzMkhAAY-didX-J1NZoRls4oC0WsQEJhv4nx-RLjyzQT9b_IJzI5VzHBexK5asyckBypy8FaJRrEO_JNZS1nhgsmFtqhAfEeilcFVZPLGjZ1EEjRVKiVDGZMDCOCYLHKqo5rgnmB5Syb_yzwgsigBPamV4s30fnB4EaN-d8RyZNy_W5vOioQ63ZsPdyLRkpyvWBHU533oZ2tTyiaAMHw5zgZFzE07QQwPj7N-MzRjzYSENFrtcLxKqAaLetA-d4S9-c&lft=0&vnm=1.0&plbs=0&plcs=0&risd=1&u_sd=3&request_id=1600209112&target_api=36&carrier=310260&seq_num=8&eid=318530834&tfcd=0&_c_req_tfua=false&tfua=0&gdpr=0&gpp=DBABL~BAAAAAAAAg&gpp_sid=7&guci=0.0.0.0.0.0.0.128&adtest=on&sdk_apis=7%2C8&omid_p=Google%2Fafma-sdk-a-v262180000.262180000.0&cap=m&u_w=360&u_h=800&msid=jp.madays.starrysteps&an=1.android.jp.madays.starrysteps&u_audio=4&net=ed&u_so=p&rbv=1&loeid=44766145%2C44785828%2C318502621&preqs_in_session=7&preqs=7&time_in_session=160000&pcc=0&dload=1893&sst=1797724740000&output=html&region=mobile_app&u_tz=0&client=ca-app-pub-3940256099942544&slotname=5224354917&gsb=4g&lite=0&app_wp_code=ca-app-pub-3940256099942544&app_code=3347511713&num_ads=1&vpt=8&vfmt=18&vst=0&sdkv=o.262180000.262180000.0&sdmax=0&dmax=1&sdki=3c4d&stbg=1&bisch=true&blev=1&canm=true&mv=1801.com.android.vending&heap_free=2534046&heap_max=201326592&heap_total=23542526&wv_count=9&avail_mem_tier=0&avail_proc_tier=0&rdps=4800&caps=inlineVideo_interactiveVideo_mraid1_mraid2_mraid3_sdkVideo_exo3_th_autoplay_mediation_scroll_av_transparentBackground_sdkAdmobApiForAds_di_aso_sfv_dinm_dim_nav_navc_dinmo_ipdof_gls_xSeconds&session_idl=20&eo_idl=36&eo_id_tsl=10&is_lat=false&rdidl=36&idtypel=4&blob=ABPQqLE2pCvcQCJZQGK_RoUK6ZnNsKkln0wQgLeQjv1Q33DTSxpxxxOaXtF8DRVag-aQlXomWPWMMaj9yknRtfmi9g4USOjl5aMhCZnyBXQDLk5NBjD-Wu1_QTTrVA-SZolsOq2n4QYayb1MWyMhXDn2iX-GUiwBg9Tj3k1fJtDtjnPlWgCNI07SsgFMfCV6f27y1skUTW84TVXiLwlsKZlNRzgR0t7jVgMBXkpgL9R9dbewlytvXQEXouqbQ2zQhG5PcbWgzATc55K2iNFKbnbfjg9z-yINlfU-e2EkdJ1OhQ51-wpfpf208-3HaNatLQ6OZvHJymZiCBhCKhNC-Ubg-7ilf2qDMScgK2zHO5HLOI1wT6I_u_gAG0U3s75cYJuVdgplReWiQe-XoBJC6y8snl3Abphzl1klayqJdq0LypHU_xMMaq7LSO6ZTw&jsv=sdk_20190107_RC02-production-sdk_20261214_RC00#caps=inlineVideo_interactiveVideo_mraid1_mraid2_mraid3_sdkVideo_exo3_th_autoplay_mediation_scroll_av_transparentBackground_sdkAdmobApiForAds_di_aso_sfv_dinm_dim_nav_navc_dinmo_ipdof_gls_xSeconds&eid=318530834&format=interstitial_mb&heap_free=2534046&heap_max=201326592&heap_total=23542526&js=afma-sdk-a-v262180000.262180000.0&msid=jp.madays.starrysteps&preqs=7&seq_num=8&target_api=36'
+12-20 00:02:04.386 D/TrafficStats( 5717): tagSocket(349) with statsTag=0xffffffff, statsUid=-1
+12-20 00:02:04.427 D/UserMessagingPlatform( 5717): Receive consent action: consent://consent/?action=load_complete&args=%7B%22status%22%3A%22ok%22%7D
+12-20 00:02:04.429 D/UserMessagingPlatform( 5717): Action[load_complete]: {"status":"ok"}
+12-20 00:02:04.972 D/FileUtils( 2200): Rounded bytes from 6217900032 to 8000000000
+12-20 00:02:05.309 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 100 100 983140 10209 0}
+12-20 00:02:05.310 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:02:05.310 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:02:05.310 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbbb6a9df50
+12-20 00:02:05.310 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=271
+12-20 00:02:05.316 I/resolv  ( 2122): res_nsend: used send_dg 175 terrno: 0
+12-20 00:02:05.317 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=175
+12-20 00:02:05.326 V/Capacitor/AdMob( 5717): Notifying listeners for event interstitialAdLoaded
+12-20 00:02:05.330 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/1033173712"}
+12-20 00:02:05.330 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/1033173712"}
+12-20 00:02:05.333 I/CapacitorCookies( 5717): Getting cookies at: 'https://googleads.g.doubleclick.net/pagead/interaction/?ai=Cqio1_Rona-foDeSKr9gPpeungAEAw4-H_N8JwI23ARABIMLs3CBgybafjeykgBCIAQGgAfvU0tcDqQL5PdMlVqylPqgDAaoE3wFP0KuqwkT-tEO9GcZnhlaDRmwRFp6T9D3oSh0btRJaGcEuTWyYrWa7J-BMNMSoZNNmLfJMkJr4V-xaBrPzaBrzM6JfvNxf-W4moawUJzPDXJbJktERmkVk0w9nmLhtDV6tW5pDZp1TiiV3iqeV04hNqnIbNm20nW5AfQe-eBSiVv91S3UeoEzVFB4yXGS3QKObL0Knsoy6qtDBpZeLZMg1ZWpIwP8L1g6NIi8j8xi6NMb4n66ZcdUcE2mr8tdojMNC7Xr580uT52KrsqsYaw9UHjWYQfh35KnK08IH1mtgwATPi7aG5wGIBaivteoFkAYBoAY5wAYLgAftqq0omAcBqAeo67ECqAf_nrECqAemvhuoB9XJG6gHoQGoB_PRG6gHltgbqAeo7bECqAeqm7ECqAffn7ECqAeO3BuoB_a4sQKoB-bUsQKoB4PbsQKoB6brsQLYBwGgCLXYPrAIAtIIMwiAYRABGN8DMgiKgoCAgICACDoPgECAwICAgICogAKog5AYSL39wTpYmo7JnNfgmANgAYAKAsgLAaIMHioGCgTw37ECmgETc2RrX2dwaG9uZTY0X3g4Nl82NKoNAlVT6g0TCOveyZzX4JgDFWTFCwUdpfUJEIIUJBoibW9iaWxlYXBwOjoyLWpwLm1hZGF5cy5zdGFycnlzdGVwc9AVAZgWAfgWAYAXAbIXHgoYCAASFHB1Yi0zOTQwMjU2MDk5OTQyNTQ0GAFQBLIYAyIBAA&sigh=rNgrG55G9cI&cid=CAQS0gIAogo4df7yZgoU6Q88xFLfxFZlDWn5hKFLcAcf-NCZnM34tp9CHWtj5Nj7hMLpfq0A-6l1wG4XUOJLxe-Q_vZKl6Ae0SvEZshQhPXYC26Z2Vj7tLJ7Tt8PTWb4RrveUHzZzehz1bI4YvFN7l1y7TbDQYT-p5JixiIMP_quopH7U2FD_GoxR5BBevJwtGoKJ9roKB1ugkY8zgsMGdqhe7bx4CQxqwrTvpH0ZW7j1nQRo2G2wd53hYYg-b2JAvPFVkfQ2_uA7JGdsYXv2O1Qcv7t5DVPv2QPTZGpUMHhWU7zxHsmorpB65YpyqY-EsgtlI0bzb5szH-8nEDyuc4aHi4x8xvtOaKzxXcu_jUDL24Z1kh-OzaQvqn98ah5RvA5gO-jynJxz8a9UaS1xLWXXZZLXD21KXP-l9jtROV3YOFfFKsbgp2t_iYDjCmm36RkIRM7HA&label=admob_mediation_request_fill_result&mediation_fill_status=4665218928925097.0.385.4665218928925097&ttr=386&smc_index=0'
+12-20 00:02:05.356 D/FileUtils( 2200): Rounded bytes from 6217900032 to 8000000000
+12-20 00:02:05.417 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 100 100 983140 10209 0}
+12-20 00:02:05.418 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:02:05.418 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:02:05.418 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbbb6a9b8d0
+12-20 00:02:05.418 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=269
+12-20 00:02:05.418 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbd46a94270
+12-20 00:02:05.418 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=173
+12-20 00:02:05.527 I/AAudio  ( 5717): AAudioStreamBuilder_openStream() called ----------------------------------------
+12-20 00:02:05.527 I/AudioStreamBuilder( 5717): rate   =  44100, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-20 00:02:05.527 I/AudioStreamBuilder( 5717): device =      0, sessionId = -1, perfMode = 11, callback: ON with frames = 4360
+12-20 00:02:05.527 I/AudioStreamBuilder( 5717): usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-20 00:02:05.527 I/AudioStreamBuilder( 5717): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-20 00:02:05.528 D/AudioStreamBuilder( 5717): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+12-20 00:02:05.528 D/ays.starrysteps( 5717): PlayerBase::PlayerBase()
+12-20 00:02:05.528 D/AudioStreamTrack( 5717): open(), request notificationFrames = 0, frameCount = 0
+12-20 00:02:05.530 W/AudioFlinger( 2127): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 00:02:05.530 I/cr_MediaCodecBridge( 5717): create MediaCodec video decoder, mime video/x-vnd.on2.vp9, decoder name c2.goldfish.vp9.decoder
+12-20 00:02:05.530 D/AudioFlinger( 2127): Client defaulted notificationFrames to 2006 for frameCount 4012
+12-20 00:02:05.532 D/CCodec  ( 5717): allocate(c2.goldfish.vp9.decoder)
+12-20 00:02:05.532 D/AudioStreamTrack( 5717): open() flags changed from 0x00000008 to 0x00000000
+12-20 00:02:05.532 D/AudioStreamTrack( 5717): open() perfMode changed from 11 to 10
+12-20 00:02:05.532 D/AAudioStream( 5717): setState(s#5) from 0 to 2
+12-20 00:02:05.533 I/AAudio  ( 5717): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#5 ----------------
+12-20 00:02:05.534 D/AAudio  ( 5717): AAudioStream_requestStart(s#5) called --------------
+12-20 00:02:05.534 D/AAudioStream( 5717): setState(s#5) from 2 to 3
+12-20 00:02:05.534 I/CCodec  ( 5717): setting up 'default' as default (vendor) store
+12-20 00:02:05.534 D/audioserver( 2127): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-20 00:02:05.534 I/GoldfishComponentStore(  397): in init
+12-20 00:02:05.534 D/AAudio  ( 5717): AAudioStream_requestStart(s#5) returned 0 ---------
+12-20 00:02:05.534 I/GoldfishComponentStore(  397): loading dll of path libcodec2_goldfish_vp9dec.so
+12-20 00:02:05.534 I/GoldfishComponentStore(  397): Create()
+12-20 00:02:05.535 I/C2GoldfishVpxDec(  397): platform store is 0x71443c20c928, reflector is 0x71441c2101a8
+12-20 00:02:05.535 I/GoldfishComponentStore(  397): created interface
+12-20 00:02:05.535 I/GoldfishComponentStore(  397): created component
+12-20 00:02:05.536 I/CCodec  ( 5717): Created component [c2.goldfish.vp9.decoder]
+12-20 00:02:05.536 D/CCodecConfig( 5717): read media type: video/x-vnd.on2.vp9
+12-20 00:02:05.537 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: algo.buffers.max-count.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: output.subscribed-indices.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-20 00:02:05.538 D/ReflectedParamUpdater( 5717): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-20 00:02:05.539 D/ReflectedParamUpdater( 5717): ignored struct field coded.color-format.locations
+12-20 00:02:05.540 D/CCodecConfig( 5717): ignoring local param raw.size (0xd2001800) as it is already supported
+12-20 00:02:05.540 D/CCodecConfig( 5717): ignoring local param default.color (0x5200180b) as it is already supported
+12-20 00:02:05.540 D/ReflectedParamUpdater( 5717): ignored struct field raw.hdr-static-info.mastering
+12-20 00:02:05.540 I/CCodecConfig( 5717): query failed after returning 13 values (BAD_INDEX)
+12-20 00:02:05.540 D/CCodecConfig( 5717): c2 config diff is Dict {
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.pl.level = 28680
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.pl.profile = 28672
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.vui.color.matrix = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.vui.color.primaries = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.vui.color.range = 2
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 coded.vui.color.transfer = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 default.color.matrix = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 default.color.primaries = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 default.color.range = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 default.color.transfer = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 input.buffers.max-size.value = 6291456
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 input.delay.value = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   Buffer input.hdr10-plus-info.value = {
+12-20 00:02:05.540 D/CCodecConfig( 5717):   }
+12-20 00:02:05.540 D/CCodecConfig( 5717):   string input.media-type.value = "video/x-vnd.on2.vp9"
+12-20 00:02:05.540 D/CCodecConfig( 5717):   Buffer output.hdr10-plus-info.value = {
+12-20 00:02:05.540 D/CCodecConfig( 5717):   }
+12-20 00:02:05.540 D/CCodecConfig( 5717):   string output.media-type.value = "video/raw"
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.color.matrix = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.color.primaries = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.color.range = 2
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.color.transfer = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.max-size.height = 240
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.max-size.width = 320
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.pixel-format.value = 35
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::i32 raw.rotation.flip = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::i32 raw.rotation.value = 0
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.sar.height = 1
+12-20 00:02:05.540 D/CCodecConfig( 5717):   c2::u32 raw.sar.width = 1
+12-20 00:02:05.541 W/ColorUtils( 5717): expected specified color aspects (2:0:0:0)
+12-20 00:02:05.543 D/AudioStreamLegacy( 5717): onAudioDeviceUpdate(deviceId = 2)
+12-20 00:02:05.544 I/MediaCodec( 5717): MediaCodec will operate in async mode
+12-20 00:02:05.545 D/SurfaceUtils( 5717): connecting to surface 0x71f7e228d7d0, reason connectToSurface
+12-20 00:02:05.545 I/MediaCodec( 5717): [c2.goldfish.vp9.decoder] setting surface generation to 5854215
+12-20 00:02:05.545 D/SurfaceUtils( 5717): disconnecting from surface 0x71f7e228d7d0, reason connectToSurface(reconnect)
+12-20 00:02:05.545 D/SurfaceUtils( 5717): connecting to surface 0x71f7e228d7c0, reason connectToSurface(reconnect-with-listener)
+12-20 00:02:05.547 D/CCodec  ( 5717): [c2.goldfish.vp9.decoder] buffers are bound to CCodec for this session
+12-20 00:02:05.547 D/CCodecConfig( 5717): no c2 equivalents for native-window
+12-20 00:02:05.547 D/CCodecConfig( 5717): no c2 equivalents for native-window-generation
+12-20 00:02:05.547 D/CCodecConfig( 5717): no c2 equivalents for flags
+12-20 00:02:05.548 D/CCodecConfig( 5717): config failed => CORRUPTED
+12-20 00:02:05.548 D/CCodecConfig( 5717): c2 config diff is   c2::u32 raw.max-size.height = 360
+12-20 00:02:05.548 D/CCodecConfig( 5717):   c2::u32 raw.max-size.width = 640
+12-20 00:02:05.548 D/CCodecConfig( 5717):   c2::u32 raw.size.height = 360
+12-20 00:02:05.548 D/CCodecConfig( 5717):   c2::u32 raw.size.width = 640
+12-20 00:02:05.548 W/Codec2Client( 5717): query -- param skipped: index = 1107298332.
+12-20 00:02:05.548 D/CCodec  ( 5717): client requested max input size 86400, which is smaller than what component recommended (6291456); overriding with component recommendation.
+12-20 00:02:05.548 W/CCodec  ( 5717): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-20 00:02:05.548 D/CCodec  ( 5717): encoding statistics level = 0
+12-20 00:02:05.549 D/CCodec  ( 5717): setup formats input: AMessage(what = 0x00000000) = {
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t height = 360
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t level = 256
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t max-input-size = 6291456
+12-20 00:02:05.549 D/CCodec  ( 5717):   string mime = "video/x-vnd.on2.vp9"
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t profile = 1
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t width = 640
+12-20 00:02:05.549 D/CCodec  ( 5717):   Rect crop(0, 0, 639, 359)
+12-20 00:02:05.549 D/CCodec  ( 5717): }
+12-20 00:02:05.549 D/CCodec  ( 5717): setup formats output: AMessage(what = 0x00000000) = {
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t android._color-format = 2135033992
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t android._video-scaling = 1
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t rotation-degrees = 0
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t color-standard = 4
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t color-range = 2
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t color-transfer = 3
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t sar-height = 1
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t sar-width = 1
+12-20 00:02:05.549 D/CCodec  ( 5717):   Rect crop(0, 0, 639, 359)
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t width = 640
+12-20 00:02:05.549 D/CCodec  ( 5717):   Buffer hdr10-plus-info = {
+12-20 00:02:05.549 D/CCodec  ( 5717):   }
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t height = 360
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t max-height = 360
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t max-width = 640
+12-20 00:02:05.549 D/CCodec  ( 5717):   string mime = "video/raw"
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t android._dataspace = 259
+12-20 00:02:05.549 D/CCodec  ( 5717):   int32_t color-format = 2130708361
+12-20 00:02:05.549 D/CCodec  ( 5717): }
+12-20 00:02:05.549 I/CCodecConfig( 5717): query failed after returning 13 values (BAD_INDEX)
+12-20 00:02:05.549 D/MediaCodec( 5717): keep callback message for reclaim
+12-20 00:02:05.549 I/C2GoldfishVpxDec(  397): calling init GoldfishVPX
+12-20 00:02:05.549 W/Codec2Client( 5717): query -- param skipped: index = 1342179345.
+12-20 00:02:05.549 W/Codec2Client( 5717): query -- param skipped: index = 2415921170.
+12-20 00:02:05.550 W/Codec2Client( 5717): query -- param skipped: index = 2684356609.
+12-20 00:02:05.550 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-20 00:02:05.550 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-20 00:02:05.551 I/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] Created output block pool with allocatorID 18 => poolID 20 - OK
+12-20 00:02:05.551 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] Configured output block pool ids 20 => OK
+12-20 00:02:05.551 D/Codec2-OutputBufferQueue( 5717): remote graphic buffer migration 0/0
+12-20 00:02:05.551 D/Codec2Client( 5717): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-20 00:02:05.551 D/Codec2Client( 5717): setOutputSurface -- generation=5854215 consumer usage=0x900
+12-20 00:02:05.552 D/C2BqBuffer(  397): local generation change 5854215 , bqId: 24554328031239 migrated buffers # 0
+12-20 00:02:05.552 D/Codec2Client( 5717): Surface configure completed
+12-20 00:02:05.557 W/ResourceManagerServiceUtils(  497): Ignoring request to add new resource entry with value <= 0
+12-20 00:02:05.559 D/BufferPoolAccessor2.0( 5717): bufferpool2 0x71f6b227dfc8 : 0(0 size) total buffers - 0(0 size) used buffers - 11/15 (recycle/alloc) - 4/22 (fetch/transfer)
+12-20 00:02:05.559 D/BufferPoolAccessor2.0( 5717): Destruction - bufferpool2 0x71f6b227dfc8 cached: 0/0M, 0/0% in use; allocs: 15, 73% recycled; transfers: 22, 82% unfetched
+12-20 00:02:05.560 D/SimpleC2Component(  397): Using output block pool with poolID 20 => got 20 - 0
+12-20 00:02:05.560 I/C2GoldfishVpxDec(  397): created decoder context w 640 h 360
+12-20 00:02:05.588 D/AAudioStream( 5717): setState(s#5) from 3 to 4
+12-20 00:02:05.619 D/CCodecConfig( 5717): c2 config diff is   c2::u32 raw.crop.height = 360
+12-20 00:02:05.619 D/CCodecConfig( 5717):   c2::u32 raw.crop.left = 0
+12-20 00:02:05.619 D/CCodecConfig( 5717):   c2::u32 raw.crop.top = 0
+12-20 00:02:05.619 D/CCodecConfig( 5717):   c2::u32 raw.crop.width = 640
+12-20 00:02:05.782 D/AAudio  ( 5717): AAudioStream_requestStop(s#5) called
+12-20 00:02:05.782 D/AAudioStream( 5717): setState(s#5) from 4 to 9
+12-20 00:02:05.782 D/AudioTrack( 5717): stop(19): called with 10030 frames delivered
+12-20 00:02:05.783 V/Capacitor/AdMob( 5717): Notifying listeners for event onRewardedVideoAdLoaded
+12-20 00:02:05.829 D/AAudioStream( 5717): setState(s#5) from 9 to 10
+12-20 00:02:05.830 I/CapacitorCookies( 5717): Getting cookies at: 'https://googleads.g.doubleclick.net/pagead/interaction/?ai=CWxaR_Rona4-XD6uMr9gPkYraiAUAj9rht8IIwI23ARABIMLs3CBgybafjeykgBCIAQGgAfvU0tcDqQL5PdMlVqylPqgDAcgDCKoE3wFP0DDatJt9dID2ICzZ0X-vA_LqUZHl9O71dPQ9_nH-5ijoc7noTyfTxH-6vLMdWl8UpmRjB2e_dheDGrWeiNy7jKjjESrrWUr-i1KIsp-bODrUc_8zmKbY2-BgCQOHq2NAHaerLGaBt9Y7dsZej8RVb4LPCkFWNHNOAEoiQNNuKX_6BsclOfMpuEvGBy_eYvqdOvCk3o7kL2WSpZNzNUlqFf2RutjXHYBJWUrAwvTyHT2K56gEmwdQJPMxiDFP93DS5y9eZPhzTHB40H_OJIj87Sex5DT-a-VQCpM30GlXwATXhJbzwQGIBbSaoPgDkAYBoAYcsAYBwAYLgAftqq0omAcBqAeo67ECqAf_nrECqAfNm7ECqAeZnbECqAemvhuoB9XJG6gHoQGoB63KG6gHrs0bqAfz0RuoB5bYG6gHqO2xAqgHqpuxAqgH35-xAqgHjtwbqAf2uLECqAfm1LECqAeD27ECqAem67ECuAebt4r1_ILEpgzAB4rVA8AH6NQD2AcB-gcTY29tLmxhYnBpeGllcy5mbG9vZKAItdg-sAgCuAgB0ggzCIBhEAEY3wMyCIqCgICAgIAIOg-AQIDAgICAgKiAAqiDkBhIvf3BOljs0cqc1-CYA2ABgAoCyAsBogweKgYKBPDfsQKaARNzZGtfZ3Bob25lNjRfeDg2XzY0qg0CVVPqDRMIi4zLnNfgmAMVK8YLBR0RhRZRuBOxA4IUJBoibW9iaWxlYXBwOjoyLWpwLm1hZGF5cy5zdGFycnlzdGVwc9AVAZgWAcoWTwoTY29tLmxhYnBpeGllcy5mbG9vZBoyCJvDj-6OhJL7pwEQ48uZ1YSS39YjGAEgASoVanAubWFkYXlzLnN0YXJyeXN0ZXBzMAQguPwDKAH4FgGAFwGyFx4KGAgAEhRwdWItMzk0MDI1NjA5OTk0MjU0NBgBUASyGAMiAQA&sigh=dO_amEbjmzI&cid=CAQS0gIAogo4dTGE1B_zee1I1UM_t6uHuTEOG22F3azSMnAmvCqSrtsXpBEatLiMfBcBJqFvgjUkDay6Ckc3N0kca2al94cy3e_HiZIrgDdKCKwwWAaomJ0YjXij6s41XWXWF41AqnvTGNnjvmkQzPLJqX_DgYKL5QOocD6MUtDzXBayumXzAzLlC4w1sHg7k59K3NW2QvZPxRrlY0NN1Rw7XTCwbR5tuBFx57m72kTcBOe_oIb3Xslh0_fp-i531kNgtzkr0SW9EdS6QU62BrPS7cs1zEYqpW07xiep2k1dS5Q2BuVsssfK877LEg6BGkdP6uH86ZR7yX2fIw_XrRmMORpTJ7UbZPU2rq6nWDtb-k6Amo3mvrAjFSrmJU88sFqKsD_IAYg1jau0IdWewdfhw_crzNuwS4y_wUzJnPXqOTLp1EFtLxOdh-ioQ4DU9Y7xa6Jucg&label=admob_mediation_request_fill_result&mediation_fill_status=6877926149710223.0.458.6877926149710223&ttr=458&smc_index=0'
+12-20 00:02:05.879 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/5224354917"}
+12-20 00:02:05.879 I/Capacitor/Console( 5717): File:  - Line 334 - Msg: {"adUnitId":"ca-app-pub-3940256099942544/5224354917"}
+12-20 00:02:05.951 W/cr_MediaCodecBridge( 5717): Releasing: c2.goldfish.vp9.decoder
+12-20 00:02:05.951 D/SurfaceUtils( 5717): connecting to surface 0x71f7e22871a0, reason connectToSurface
+12-20 00:02:05.951 I/MediaCodec( 5717): [c2.goldfish.vp9.decoder] setting surface generation to 5854216
+12-20 00:02:05.951 D/SurfaceUtils( 5717): disconnecting from surface 0x71f7e22871a0, reason connectToSurface(reconnect)
+12-20 00:02:05.951 D/SurfaceUtils( 5717): connecting to surface 0x71f7e2287190, reason connectToSurface(reconnect-with-listener)
+12-20 00:02:05.952 D/Codec2-OutputBufferQueue( 5717): remote graphic buffer migration 4/4
+12-20 00:02:05.952 D/Codec2Client( 5717): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-20 00:02:05.952 D/Codec2Client( 5717): setOutputSurface -- generation=5854216 consumer usage=0x900
+12-20 00:02:05.966 D/EGL_emulation( 5717): app_time_stats: avg=1778.71ms min=1778.71ms max=1778.71ms count=1
+12-20 00:02:05.970 D/C2BqBuffer(  397): local generation change 5854216 , bqId: 24554328031240 migrated buffers # 0
+12-20 00:02:05.970 D/Codec2Client( 5717): Surface configure completed
+12-20 00:02:05.970 D/SurfaceUtils( 5717): disconnecting from surface 0x71f7e228d7d0, reason disconnectFromSurface
+12-20 00:02:05.971 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 D/CCodecBufferChannel( 5717): [c2.goldfish.vp9.decoder#877] MediaCodec discarded an unknown buffer
+12-20 00:02:05.974 W/cr_MediaCodecBridge( 5717): Codec released
+12-20 00:02:05.975 D/C2BqBuffer(  397): configuring null producer: igbp_information(0)
+12-20 00:02:05.978 I/C2GoldfishVpxDec(  397): calling destroying GoldfishVPX ctx 0x71439c211430
+12-20 00:02:05.988 I/hw-BpHwBinder( 5717): onLastStrongRef automatically unlinking death recipients
+12-20 00:02:05.988 I/hw-BpHwBinder(  397): onLastStrongRef automatically unlinking death recipients
+12-20 00:02:05.988 D/SurfaceUtils( 5717): disconnecting from surface 0x71f7e22871a0, reason disconnectFromSurface
+12-20 00:02:05.990 I/GoldfishComponentStore(  397): in ~ComponentModule
+12-20 00:02:05.990 I/GoldfishComponentStore(  397): unloading dll
+12-20 00:02:06.031 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(98)
+12-20 00:02:06.032 D/audioserver( 2127): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-20 00:02:06.463 D/WifiNl80211Manager( 2200): Scan result ready event
+12-20 00:02:06.463 D/WifiNative( 2200): Scan result ready event
+12-20 00:02:06.465 I/HalDevMgr( 2200): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-20 00:02:08.921 D/EGL_emulation( 5717): app_time_stats: avg=978.87ms min=29.34ms max=2597.70ms count=3
+12-20 00:02:09.248 I/BistoHotwordHelper( 3064): (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-20 00:02:10.028 D/EGL_emulation( 5717): app_time_stats: avg=184.55ms min=138.80ms max=294.38ms count=6
+12-20 00:02:10.360 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(6)
+12-20 00:02:10.375 D/OomAdjuster( 2200): Not killing cached processes
+12-20 00:02:10.552 D/BufferPoolAccessor2.0( 5717): bufferpool2 0x71f6b2290328 : 0(0 size) total buffers - 0(0 size) used buffers - 9/13 (recycle/alloc) - 4/18 (fetch/transfer)
+12-20 00:02:10.554 D/BufferPoolAccessor2.0( 5717): evictor expired: 1, evicted: 1
+12-20 00:02:10.686 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(14)
+12-20 00:02:10.714 D/EGL_emulation( 4522): app_time_stats: avg=10599.62ms min=10599.62ms max=10599.62ms count=1
+12-20 00:02:10.829 D/AAudio  ( 5717): AAudioStream_requestStop(s#5) called
+12-20 00:02:10.829 D/AAudio  ( 5717): AAudioStream_close(s#5) called ---------------
+12-20 00:02:10.829 D/AAudioStream( 5717): setState(s#5) from 10 to 11
+12-20 00:02:10.830 D/AAudioStream( 5717): setState(s#5) from 11 to 12
+12-20 00:02:10.831 D/AAudioStream( 5717): ~AudioStream(s#5) mPlayerBase strongCount = 2
+12-20 00:02:10.831 D/AAudio  ( 5717): AAudioStream_close(s#5) returned 0 ---------
+12-20 00:02:10.831 D/audioserver( 2127): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-20 00:02:11.029 D/EGL_emulation( 5717): app_time_stats: avg=143.00ms min=124.69ms max=176.68ms count=7
+12-20 00:02:11.268 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(4)
+12-20 00:02:11.554 D/BufferPoolAccessor2.0( 5717): evictor expired: 1, evicted: 0
+12-20 00:02:12.111 D/EGL_emulation( 5717): app_time_stats: avg=135.23ms min=120.79ms max=162.04ms count=8
+12-20 00:02:12.786 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(3)
+12-20 00:02:13.128 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(1)
+12-20 00:02:13.207 D/EGL_emulation( 5717): app_time_stats: avg=156.55ms min=125.80ms max=184.27ms count=7
+12-20 00:02:14.174 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.174 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.282 D/EGL_emulation( 5717): app_time_stats: avg=153.48ms min=134.10ms max=235.38ms count=7
+12-20 00:02:14.279 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.282 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.383 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.383 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.427 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(20)
+12-20 00:02:14.486 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.486 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.591 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.591 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.696 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.696 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.799 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.799 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:14.903 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:14.903 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.007 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.007 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.114 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.115 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.221 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.224 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.327 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.328 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.340 D/EGL_emulation( 5717): app_time_stats: avg=151.15ms min=126.23ms max=218.03ms count=7
+12-20 00:02:15.419 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(3)
+12-20 00:02:15.430 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.431 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.537 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.537 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.638 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.638 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.693 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(24)
+12-20 00:02:15.743 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.743 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.847 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.847 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:15.952 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:15.952 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.062 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.063 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.066 W/BpBinder( 6449): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 00:02:16.066 W/ProcessState( 6449): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 00:02:16.106 I/hwservicemanager(  169): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 00:02:16.258 I/servicemanager(    0): Caller(pid=6449,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-20 00:02:16.108 I/Gralloc4( 6449): mapper 4.x is not supported
+12-20 00:02:16.169 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.170 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.270 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.274 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.374 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.377 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.390 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(9)
+12-20 00:02:16.479 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.479 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.495 D/EGL_emulation( 5717): app_time_stats: avg=164.20ms min=46.88ms max=240.30ms count=7
+12-20 00:02:16.585 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.585 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.687 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.687 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.791 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.791 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.898 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:16.900 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:16.946 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(44)
+12-20 00:02:17.006 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.006 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.107 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.107 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.183 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(5)
+12-20 00:02:17.218 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.218 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.241 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(4)
+12-20 00:02:17.319 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.319 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.430 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.430 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.499 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(6)
+12-20 00:02:17.534 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.535 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.584 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(29)
+12-20 00:02:17.605 D/EGL_emulation( 5717): app_time_stats: avg=158.47ms min=28.87ms max=350.85ms count=7
+12-20 00:02:17.634 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.635 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.742 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.742 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.842 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.842 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:17.950 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:17.951 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.059 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.059 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.167 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.167 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.274 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.274 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.375 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.375 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.499 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.499 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.533 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(1)
+12-20 00:02:18.606 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.606 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.634 D/EGL_emulation( 5717): app_time_stats: avg=205.68ms min=138.76ms max=290.15ms count=5
+12-20 00:02:18.710 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.710 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.813 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.813 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.915 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:18.915 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:18.982 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(48)
+12-20 00:02:19.018 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.018 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.127 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.127 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.235 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.235 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.339 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.339 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.444 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.444 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.514 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(8)
+12-20 00:02:19.550 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.550 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.654 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.654 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.675 D/EGL_emulation( 5717): app_time_stats: avg=130.17ms min=115.00ms max=148.81ms count=8
+12-20 00:02:19.754 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.754 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.860 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.860 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:19.962 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:19.962 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.068 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.068 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.068 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(4)
+12-20 00:02:20.172 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.178 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.282 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.282 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.386 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.386 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.490 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.491 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.598 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.598 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.699 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.699 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.749 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(25)
+12-20 00:02:20.750 D/EGL_emulation( 5717): app_time_stats: avg=133.29ms min=18.89ms max=296.91ms count=8
+12-20 00:02:20.804 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.804 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:20.903 I/resolv  ( 2122): GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-20 00:02:20.904 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, AAAA)
+12-20 00:02:20.904 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbbb6a9dbd0
+12-20 00:02:20.904 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=269
+12-20 00:02:20.906 I/resolv  ( 2122): res_nmkquery: (QUERY, IN, A)
+12-20 00:02:20.906 I/resolv  ( 2122): resolv_cache_lookup: FOUND IN CACHE entry=0x7fbd46a95f50
+12-20 00:02:20.906 I/resolv  ( 2122): doQuery: rcode=0, ancount=8, return value=173
+12-20 00:02:20.911 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:20.911 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.018 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.018 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.124 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.124 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.226 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.226 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.330 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.330 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.440 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.440 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.549 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.549 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.650 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.650 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.754 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.754 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.793 D/EGL_emulation( 5717): app_time_stats: avg=145.00ms min=23.62ms max=224.46ms count=7
+12-20 00:02:21.863 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.863 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:21.966 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:21.966 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.070 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.070 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.184 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.184 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.286 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.286 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.395 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.395 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.502 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.502 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.611 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.611 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.719 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.719 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.789 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(2)
+12-20 00:02:22.819 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.820 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:22.830 D/EGL_emulation( 5717): app_time_stats: avg=129.11ms min=38.65ms max=194.37ms count=8
+12-20 00:02:22.922 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:22.923 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.026 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.026 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.131 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.131 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.239 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.239 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.343 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.343 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.446 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.447 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.555 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.555 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.660 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.660 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.762 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.762 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.869 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.869 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:23.929 D/EGL_emulation( 5717): app_time_stats: avg=137.31ms min=114.78ms max=204.12ms count=8
+12-20 00:02:23.974 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:23.974 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.082 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.082 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.187 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.187 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.294 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.294 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.328 W/BpBinder( 6456): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 00:02:24.328 W/ProcessState( 6456): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 00:02:24.400 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.401 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.419 I/hwservicemanager(  169): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 00:02:24.420 I/Gralloc4( 6456): mapper 4.x is not supported
+12-20 00:02:24.566 I/servicemanager(    0): Caller(pid=6456,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-20 00:02:24.502 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.503 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.611 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.611 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.719 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.719 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.826 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.826 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.877 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(39)
+12-20 00:02:24.930 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:24.930 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:24.980 D/EGL_emulation( 5717): app_time_stats: avg=149.14ms min=24.09ms max=244.25ms count=7
+12-20 00:02:25.040 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.040 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.146 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.146 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.254 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.255 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.350 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(3)
+12-20 00:02:25.360 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.361 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.497 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.497 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.599 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.599 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.703 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.703 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.814 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.814 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.869 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(33)
+12-20 00:02:25.922 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:25.922 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:25.989 D/EGL_emulation( 5717): app_time_stats: avg=144.09ms min=127.34ms max=168.64ms count=7
+12-20 00:02:26.026 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.026 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.032 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(22)
+12-20 00:02:26.133 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.133 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.235 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.235 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.373 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.374 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.418 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(20)
+12-20 00:02:26.510 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.510 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.614 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.614 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.726 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.726 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.834 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.834 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.937 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:26.937 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:26.990 D/EGL_emulation( 5717): app_time_stats: avg=143.04ms min=130.11ms max=154.88ms count=7
+12-20 00:02:27.042 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.042 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.142 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.142 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.246 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.247 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.350 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.350 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.459 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.459 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.565 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.565 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.667 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.667 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.710 D/AutofillManager( 2950): Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-20 00:02:27.774 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.774 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.874 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.875 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:27.979 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:27.979 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.053 W/BpBinder( 6468): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 00:02:28.055 W/ProcessState( 6468): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 00:02:28.098 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.098 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.111 I/hwservicemanager(  169): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 00:02:28.112 I/Gralloc4( 6468): mapper 4.x is not supported
+12-20 00:02:28.261 I/servicemanager(    0): Caller(pid=6468,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-20 00:02:28.149 D/EGL_emulation( 5717): app_time_stats: avg=144.83ms min=54.15ms max=209.17ms count=8
+12-20 00:02:28.198 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.198 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.304 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.304 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.346 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(1)
+12-20 00:02:28.408 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.408 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.515 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.515 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.619 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.619 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.722 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.723 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.742 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(14)
+12-20 00:02:28.831 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.831 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:28.940 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:28.941 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.042 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.043 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.146 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.146 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.254 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.255 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.277 D/EGL_emulation( 5717): app_time_stats: avg=140.96ms min=105.59ms max=174.87ms count=8
+12-20 00:02:29.324 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(40)
+12-20 00:02:29.354 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.354 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.470 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.470 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.582 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.582 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.599 D/AF::Track( 2127): interceptBuffer: took 5570us to intercept 0 tracks
+12-20 00:02:29.687 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.687 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.790 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.790 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.898 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:29.898 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:29.979 I/system_server( 2200): Background concurrent mark compact GC freed 22MB AllocSpace bytes, 61(1352KB) LOS objects, 47% free, 26MB/50MB, paused 1.074ms,1.581ms total 256.579ms
+12-20 00:02:29.980 I/BpBinder( 2200): onLastStrongRef automatically unlinking death recipients: 
+12-20 00:02:29.980 I/BpBinder( 2200): onLastStrongRef automatically unlinking death recipients: 
+12-20 00:02:29.980 I/BpBinder( 2200): onLastStrongRef automatically unlinking death recipients: 
+12-20 00:02:29.991 W/system_server( 2200): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+12-20 00:02:30.002 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.003 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.095 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(6)
+12-20 00:02:30.110 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.111 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.213 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.213 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.310 D/EGL_emulation( 5717): app_time_stats: avg=147.55ms min=121.96ms max=190.16ms count=7
+12-20 00:02:30.316 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.317 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.419 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.419 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.523 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.523 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.658 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.658 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.764 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.764 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.873 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.873 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:30.937 D/AudioFlinger( 2127): mixer(0x7eb8394fa8e0) throttle end: throttle time(14)
+12-20 00:02:30.974 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:30.974 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
+12-20 00:02:31.175 I/logd    (    0): logdr: UID=0 GID=0 PID=6474 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 00:02:31.081 W/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-20 00:02:31.081 E/android.hardware.audio@7.1-impl.ranchu( 2148): pcmWrite:260 failure: -1
