@@ -2767,7 +2767,22 @@ function play(k){
   for(let i=0;i<(exact?4:2);i++)sparkles.push([k,now,Math.random(),Math.random(),exact,i]);
  }
 }
+/* 2026-12-21: a finger held on the clear celebration (panel hidden for
+   joyClearAt) had its release synthesized click press the unseen
+   つぎのまどへ when the result panel appeared under it (320px real CDP
+   touch). Hall arrival opening the intro panel by timer is the same
+   shape. Clicks whose press began before the panel/browse appeared are
+   ignored, captured before the ad layer so a stale clear exit never
+   counts; keyboard (detail 0) and fresh taps pass. Pads are untouched. */
+let panelLastDownAt=0,panelShownAt=0;
+document.addEventListener('pointerdown',()=>{panelLastDownAt=Date.now()},true);
+document.addEventListener('click',e=>{
+ if(e.detail>0&&panelShownAt&&panelLastDownAt<panelShownAt&&e.target&&e.target.closest&&e.target.closest('#panel,#browse')){
+  e.preventDefault();e.stopImmediatePropagation();
+ }
+},true);
 function textPanel(tag,title,desc,primary,secondary){
+ panelShownAt=Date.now();
  $('#flip-peek').hidden=true;
  updateHelperPanel();panel.removeAttribute('data-rainbow');delete panel.dataset.maxRainbow;delete panel.dataset.newMaxRainbow;
  panel.classList.toggle('results-panel',mode==='done');
@@ -2801,7 +2816,7 @@ function finish(){const oldFloor=maxOpenFloor(),priorManten=windowNo<LONG?rankFo
  }
  if(turnCrowd>0&&!red.matches&&joyArt.complete&&joyArt.naturalWidth){
   panel.hidden=true;$('#browse').hidden=true;const resultMark=turnAt;
-  setTimeout(()=>{if(mode==='done'&&turnAt===resultMark){panel.hidden=false;$('#browse').hidden=false;refreshFlipPeek()}},joyClearAt*1000);
+  setTimeout(()=>{if(mode==='done'&&turnAt===resultMark){panelShownAt=Date.now();panel.hidden=false;$('#browse').hidden=false;refreshFlipPeek()}},joyClearAt*1000);
  }
  refreshFlipPeek();
  hint.textContent=isExtreme(windowNo)?'ゲキムズの きろくは べつに のこるよ':maxRainbow&&!priorMaxRainbow&&maxRainbowCount()%5===0?'新しい特別ゲキムズ曲が ひらいたよ！':isHidden(windowNo)?'MAXの いちばんいい きろくは べつに のこるよ':mainSong&&clear&&pendingWindowFlips.has(windowNo)?'裏の窓から MAXに ちょうせん！':nextBlocked?'まどの いちばんいい きろくを のこすよ':'絵をみてから つぎへ すすめるよ'
