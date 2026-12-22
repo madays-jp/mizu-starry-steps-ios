@@ -1247,7 +1247,14 @@ for(let i=0;i<30;i++){
 }
 const previousKey='mizu.starrysteps.world-scenes.familiar30.take1';
 const extendedKey='mizu.starrysteps.world-scenes.familiar50.take1';
-const record30=readJSON(previousKey),record50=readJSON(extendedKey);
+// Missing records and temporary read errors must not share the first-save path.
+let progressReadFailed=false;
+function readProgress(k){
+ let raw;
+ try{raw=localStorage.getItem(k)}catch(_){progressReadFailed=true;return null}
+ try{return JSON.parse(raw)}catch(_){return null}
+}
+const record30=readJSON(previousKey),record50=readProgress(extendedKey);
 for(let i=3;i<LONG;i++)pack[i]={...pack[i],...newMaps[i]};
 stored={last:shortRecord.last,best:Array(LONG).fill(null),masks:Array(LONG).fill(null)};
 for(let i=0;i<3;i++){stored.best[i]=shortRecord.best[i];stored.masks[i]=shortRecord.masks[i]}
@@ -1337,13 +1344,14 @@ function cleanCollection(raw){
  }
  return data;
 }
-let collection=cleanCollection(readJSON(COLLECTION_KEY));
+const savedCollection=readProgress(COLLECTION_KEY);
+let collection=cleanCollection(savedCollection);
 function persistCollection(next=collection){
  try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(next));collection=next;return true}
  catch(_){return false}
 }
 function migrateCollection(){
- if(readJSON(COLLECTION_KEY)?.v===1)return;
+ if(progressReadFailed||savedCollection?.v===1)return;
  for(let i=0;i<LONG;i++){
   const prior=i===AUTUMN_ID?autumnSaved:{best:record50?.best?.[i],mask:record50?.masks?.[i]};
   if(prior?.best===pack[i].size&&validBest(prior.best,prior.mask,pack[i].size))collection.full[campaignChartKeys[i]]=2;
@@ -2739,7 +2747,7 @@ function consumePassed(now){
 }
 function arrangedLeadLength(i,S,dur){return i===5?Math.max(.10,S*dur*.72):Math.max(.23,S*dur*.86)}
 function play(k){
- if(['hold','boot','gallery','cover','hall'].includes(mode))return;
+ if(progressReadFailed||['hold','boot','gallery','cover','hall'].includes(mode))return;
  const legacy=!classics[windowNo];
  try{unlock();landing(k)}catch(_){return}
  const sound=n=>{
@@ -2826,7 +2834,8 @@ pause.onclick=hold;
 $('#quit-run').onclick=()=>{ /* 2026-12-19: pause -> quit (was resume/restart only) */
  if(mode!=='hold')return;
  try{if(beatBus)beatBus.disconnect()}catch(_){}
- turnCrowd=0;mode='menu';panel.hidden=true;
+ // A later return from the hall should show the song intro, not a stale pause.
+ intro(windowNo,preflightFrom);panel.hidden=true;
  try{ctx&&ctx.resume()}catch(_){}
  if(isExtreme(windowNo))returnExtremeToHall();
  else if(isHidden(windowNo))returnMaxToHall();
@@ -4393,7 +4402,9 @@ function tryOfflineInterstitial(go){
  const song=adSongIds.get(windowNo);
  if(mode!=='done'||study||!song||!passedNow())return false;
  if(window.MizuAgeGate&&window.MizuAgeGate.interstitialBlocked&&window.MizuAgeGate.interstitialBlocked())return false;
- if(adBusy||offlineAdDialog.open||turnAt===lastReturnStamp)return true;
+ if(adBusy||offlineAdDialog.open)return true;
+ // Returning from the hall reopens this result. Navigate without counting it twice.
+ if(turnAt===lastReturnStamp)return false;
  lastReturnStamp=turnAt;
  const saved=readOfflineAdSchedule();
  const seen=saved.seen.length<AD_REQUIRED_SONGS&&!saved.seen.includes(song)?[...saved.seen,song]:saved.seen;
@@ -4423,7 +4434,15 @@ if('ResizeObserver' in window)new ResizeObserver(([r])=>{
  const h=r.borderBoxSize?.[0]?.blockSize??offlineBanner.getBoundingClientRect().height;
  if(h>0)$('#hall').style.setProperty('--offline-banner-height',h+'px')
 }).observe(offlineBanner);
-intro(pickStage());openCover();requestAnimationFrame(frame)
+if(progressReadFailed){
+ mode='read-error';underlay(true);
+ for(const e of document.querySelectorAll('main>header,#keys,#hint'))e.style.visibility='hidden';
+ textPanel('星色ステップ','読み込みエラー','記録を読み込めませんでした。少し待ってからお試しください。','もう一度読み込む','');
+ $('#alt').hidden=$('#browse').hidden=$('#credits-main').hidden=true;
+ $('#start').dataset.progressRetry='';
+ $('#start').onclick=()=>location.reload();
+ setSceneFocus('#start')
+}else{intro(pickStage());openCover();requestAnimationFrame(frame)}
 </script><!-- ================================================================
   STORE DIFF (app build only): Android neutral age gate. (Starry Steps: storage keys renamed; otherwise the shared block, same as mizu-daruma.)
   Google Play Families policy: the Play build confirms the
