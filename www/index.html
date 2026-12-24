@@ -2008,7 +2008,7 @@ function concertKey(midi,length,vel,t=ctx.currentTime,bus){
  if(!concertPiano.length){pluck(midiHz(midi),vel*.50,length,t,bus??concertDry??master);return}
  const a=concertPiano.reduce((x,y)=>Math.abs(x.m-midi)<=Math.abs(y.m-midi)?x:y);
  const osc=ctx.createBufferSource(),amp=ctx.createGain(),eq=ctx.createBiquadFilter();
- let signal=a.signal; if(bus?._focus&&a.m>=69&&signal.numberOfChannels===2){if(!a.focus){const r=signal.getChannelData(1),m=ctx.createBuffer(1,r.length,signal.sampleRate),v=m.getChannelData(0),g=a.m===72?.80:.76;for(let j=0;j<r.length;j++)v[j]=g*r[j];a.focus=m}signal=a.focus}osc.buffer=signal;osc.playbackRate.value=2**((midi-a.m)/12);
+ let signal=a.signal; if(((bus?._focus&&a.m>=69)||(bus?._focus72&&a.m===72))&&signal.numberOfChannels===2){if(!a.focus){const r=signal.getChannelData(1),m=ctx.createBuffer(1,r.length,signal.sampleRate),v=m.getChannelData(0),g=a.m===72?.80:.76;for(let j=0;j<r.length;j++)v[j]=g*r[j];a.focus=m}signal=a.focus}osc.buffer=signal;osc.playbackRate.value=2**((midi-a.m)/12);
  eq.type='lowpass';eq.frequency.value=2500+vel*7700;eq.Q.value=.22;
  const hold=Math.max(.06,length),release=.16+Math.min(.17,hold*.075);
  amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(vel,t+.006);
@@ -2036,7 +2036,7 @@ const chordBook={"C":[48,52,55,60],"F":[41,53,57,60],"G":[43,50,55,59],"d":[50,5
 // One small mix per performance: dry piano in front, a stereo chamber behind it.
 // All tails return THROUGH the current session fader, including on preview stop.
 const musicTimbralCache=new WeakMap();
-function openEnsemble(bus,i=-1){
+function openEnsemble(bus,i=-1,chartIndex=i){
  let bank=musicTimbralCache.get(ctx);
  if(!bank){
   const harmonic=partial=>ctx.createPeriodicWave(new Float32Array(partial.length+1),Float32Array.from([0,...partial]));
@@ -2077,6 +2077,7 @@ function openEnsemble(bus,i=-1){
   node._hall=true;return node
  }
  hall.lead=section(0,.53,1.07);hall.lead._focus=[24,25,27,28].includes(i)||(i>=30&&i<LONG);hall.left=section(-.62,1.02);hall.right=section(.61,1.05);
+ hall.lead._focus72=chartIndex===13; // Haru ga Kita, regular chart only. Keep MAX unchanged.
  hall.middle=section(.03,.79);hall.low=section(0,.19);hall.pluck=section(-.39,.75);hall.high=section(.49,.86);
  return hall
 }
@@ -2728,7 +2729,7 @@ function landing(k){tapTimes[k]=ctx.currentTime;lastPitch=k;hitsounds.push([k,pi
  keyNodes[k].classList.add('on');clearTimeout(keyNodes[k].anim);keyNodes[k].anim=setTimeout(()=>keyNodes[k].classList.remove('on'),158);}
 function start(st){$('#flip-peek').hidden=true;stopExcerpt();if(!['menu','done','hold'].includes(mode)||!paintAsset||paintAsset.i!==windowNo||onDarkStage(windowNo)&&!stageOpen(windowNo))return;$('#browse').hidden=true;$('#credits-main').hidden=true;const was=mode;mode='boot';guideRun=firstStageFresh();guidePraiseUntil=0;guideKey='';study=(!!st||guideRun)&&isTutorial(windowNo);refreshWindow();
  try{unlock().then(()=>classics[windowNo]&&(windowNo<BOSS||onDarkStage(windowNo))?initConcert():null).then(()=>audioId(windowNo)===5?Promise.all([loadRecordedBand(),loadStageLead()]):null).then(()=>{
-  if(beatBus)beatBus.disconnect();beatBus=ctx.createGain();beatBus.connect(master);if(windowNo<LONG||onDarkStage(windowNo))openEnsemble(beatBus,isExtreme(windowNo)?0:audioId(windowNo));
+  if(beatBus)beatBus.disconnect();beatBus=ctx.createGain();beatBus.connect(master);if(windowNo<LONG||onDarkStage(windowNo))openEnsemble(beatBus,isExtreme(windowNo)?0:audioId(windowNo),windowNo);
   bossCurrent=isBossTrack(windowNo)?bossSettings(ctx,beatBus):null;
   turnCrowd=0;turnAt=-Infinity;index=hits=combo=best=0;notes.forEach(n=>{n.done=n.colored=false}); tapTimes.fill(-100);readyBeats.length=0;lastPitch=-1;hitsounds.length=0;beats=study?Math.max(.80,windows[windowNo].tempo*1.37):windows[windowNo].tempo;scheduled=-3;mark=ctx.currentTime+(3*beats)+.035;at=-3;sparkles=[];pulse='';pulseUntil=0;beginAid(was);mode='run';panel.hidden=true;pause.hidden=false;paintCount();hint.textContent=study?'れんしゅう　•　おすまで まつよ':activeAid?'助け舟つき ・ ひかる線で おそう！':'ひかる線で おなじおとを おそう！'
  }).catch(()=>{mode=was;hint.textContent='音を出すには ブラウザでひらいてね';$('#credits-main').hidden=was==='hold'})}catch(_){mode=was;hint.textContent='音を出すには ブラウザでひらいてね';$('#credits-main').hidden=was==='hold'}}
