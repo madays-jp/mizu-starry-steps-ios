@@ -1400,7 +1400,7 @@ function recordCollection(i,mask){
   const earned=activeAid?1:2,k=campaignChartKeys[i];
   if(rankFor(i)<earned){
    const next={...collection,full:{...collection.full,[k]:earned}};
-   if(!persistCollection(next))collection=next;
+   if(!persistCollection(next)&&!persistCollection(next))collection=next;
   }
  }
 }
@@ -1446,7 +1446,13 @@ function keepPlayful(){
   try{localStorage.setItem(autumnSaveKey,JSON.stringify({best:stored.best[AUTUMN_ID],mask:stored.masks[AUTUMN_ID]}))}catch(_){}
  }
  // New panes and legacy panes are never written to the same best-record slot.
- try{localStorage.setItem(motifKey,JSON.stringify(motifSaved));localStorage.setItem(extendedKey,JSON.stringify(previous))}catch(_){}
+ // A transient motif write failure must not skip the main progress save.
+ for(const [key,value] of [[motifKey,motifSaved],[extendedKey,previous]]){
+  try{
+   const raw=JSON.stringify(value);
+   try{localStorage.setItem(key,raw)}catch(_){localStorage.setItem(key,raw)}
+  }catch(_){}
+ }
 }
 
 let longRecord={best:null,mask:null};
